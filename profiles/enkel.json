@@ -1,0 +1,22 @@
+{
+  "id": "enkel",
+  "appName": "Stockholms kartor",
+  "modes": {
+    "da-och-nu": ["tidslinje"],
+    "arkivet": ["kartboken", "kartmakarna"],
+    "mitt-stockholm": ["mina-gator", "slakten"]
+  },
+  "homeButtons": ["kartboken", "tidslinje", "kartmakarna", "mitt-stockholm"],
+  "features": {
+    "geolocation": false,
+    "editOwnPlaces": false,
+    "print": false,
+    "import": true,
+    "darkTheme": true
+  },
+  "startScreen": "dagens",
+  "textScale": 1.25,
+  "navigation": "big-buttons",
+  "allowedLicences": "all",
+  "defaultAreas": ["gamla-stan", "sodermalm", "ostermalm", "city"]
+}

@@ -1,0 +1,17 @@
+html {
+  font-size: calc(var(--font-size-base) * var(--text-scale));
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-family);
+  line-height: 1.5;
+}
+
+.home {
+  padding: 1.5rem 1rem;
+  max-width: 40rem;
+  margin: 0 auto;
+}

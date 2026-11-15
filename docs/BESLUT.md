@@ -2,6 +2,12 @@
 
 Svar vid varje GRIND, nyast överst.
 
+## 2026-11-15 – Steg 0 (tekniska val, ingen GRIND)
+- Profilen väljs utan `.env`-filer. `vite.config.ts` läser `--mode` och pekar aliaset `@profile` på `profiles/<id>.json`. Okänt läge ger `standard`. Skäl: `.gitignore` har `.env*` och appen har inga hemligheter.
+- Byggen hamnar i `dist/standard` och `dist/enkel`, så att de inte skriver över varandra.
+- Vite 8 i stället för 7: `@vitejs/plugin-react` 6 kräver Vite 8. React stannar på 18.3 enligt stacken.
+- `npm audit` visar måttliga varningar i `workbox-build` (beroende till `vite-plugin-pwa`). De gäller bara byggverktyget, inget skickas till webbläsaren. Ingen `--force`, som skulle nedgradera PWA-pluginen.
+
 ## 2026-11-15 – GRIND 0 (spec-granskning av Fable)
 - Alla Fables punkter införs (Måste 1–7, Bör 8–12, Kan vänta). Spec v1.1.
 - Kartbilder: alternativ B. Alla 476 kartor får zoombild ca 3000 px, renderad lokalt (steg 1b), lagras utanför git och laddas upp till hostingen. `huvudfil` öppnas bara som original.

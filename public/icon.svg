@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Placeholder icon; the real icon is made in step 7. -->
+  <rect width="512" height="512" rx="96" fill="#f6f1e7"/>
+  <rect x="112" y="140" width="288" height="56" rx="12" fill="#2a2420" opacity="0.35"/>
+  <rect x="112" y="228" width="288" height="56" rx="12" fill="#2a2420" opacity="0.6"/>
+  <rect x="112" y="316" width="288" height="56" rx="12" fill="#2a2420"/>
+</svg>

@@ -1,0 +1,23 @@
+{
+  "id": "standard",
+  "appName": "Tidslager",
+  "modes": {
+    "har": ["bilder-harifran", "kartan-under-fotterna", "promenader", "pa-vag-forbi"],
+    "da-och-nu": ["tidslinje", "tona", "forsvunnet"],
+    "arkivet": ["kartboken", "kartmakarna", "kartdetektiven", "utskrift"],
+    "mitt-stockholm": ["mina-gator", "slakten", "minnen", "sparat"]
+  },
+  "homeButtons": [],
+  "features": {
+    "geolocation": true,
+    "editOwnPlaces": true,
+    "print": true,
+    "import": true,
+    "darkTheme": true
+  },
+  "startScreen": "dagens",
+  "textScale": 1,
+  "navigation": "bottom-tabs",
+  "allowedLicences": "all",
+  "defaultAreas": ["gamla-stan", "sodermalm", "ostermalm", "city"]
+}

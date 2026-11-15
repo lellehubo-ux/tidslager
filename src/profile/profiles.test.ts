@@ -1,0 +1,86 @@
+import { describe, expect, it } from 'vitest';
+import standardJson from '../../profiles/standard.json';
+import enkelJson from '../../profiles/enkel.json';
+import type { BranchId, FeatureId, ModeId, Profile } from '../types';
+
+// JSON imports widen string literals, so the checks below verify the Profile shape at runtime.
+const standard = standardJson as Profile;
+const enkel = enkelJson as Profile;
+
+const MODE_IDS: ModeId[] = ['har', 'da-och-nu', 'arkivet', 'mitt-stockholm'];
+const BRANCH_IDS: BranchId[] = [
+  'bilder-harifran', 'kartan-under-fotterna', 'promenader', 'pa-vag-forbi',
+  'tidslinje', 'tona', 'forsvunnet',
+  'kartboken', 'kartmakarna', 'kartdetektiven', 'utskrift',
+  'mina-gator', 'slakten', 'minnen', 'sparat',
+];
+const FEATURE_IDS: FeatureId[] = ['geolocation', 'editOwnPlaces', 'print', 'import', 'darkTheme'];
+const AREA_IDS = ['gamla-stan', 'sodermalm', 'ostermalm', 'city'];
+
+describe.each([
+  ['standard', standard],
+  ['enkel', enkel],
+])('profile %s', (id, profile) => {
+  it('has the id matching its file', () => {
+    expect(profile.id).toBe(id);
+  });
+
+  it('uses only known modes and branches', () => {
+    for (const [mode, branches] of Object.entries(profile.modes)) {
+      expect(MODE_IDS).toContain(mode);
+      for (const branch of branches ?? []) expect(BRANCH_IDS).toContain(branch);
+    }
+  });
+
+  it('declares every feature flag as a boolean', () => {
+    expect(Object.keys(profile.features).sort()).toEqual([...FEATURE_IDS].sort());
+    for (const value of Object.values(profile.features)) expect(typeof value).toBe('boolean');
+  });
+
+  it('has home buttons that point to modes or branches the profile has', () => {
+    const available = new Set<string>([
+      ...Object.keys(profile.modes),
+      ...Object.values(profile.modes).flat(),
+    ]);
+    for (const button of profile.homeButtons) expect(available.has(button)).toBe(true);
+  });
+
+  it('lists only area ids in defaultAreas, never streets or addresses', () => {
+    for (const area of profile.defaultAreas) expect(AREA_IDS).toContain(area);
+  });
+
+  it('starts on Dagens tidsresa and shows all licences in v1', () => {
+    expect(profile.startScreen).toBe('dagens');
+    expect(profile.allowedLicences).toBe('all');
+  });
+});
+
+describe('standard profile', () => {
+  it('has all four modes with bottom tabs and normal text', () => {
+    expect(Object.keys(standard.modes).sort()).toEqual([...MODE_IDS].sort());
+    expect(standard.navigation).toBe('bottom-tabs');
+    expect(standard.textScale).toBe(1);
+    expect(standard.homeButtons).toEqual([]);
+  });
+});
+
+describe('enkel profile (SPEC §2, §4)', () => {
+  it('has three modes and no location mode', () => {
+    expect(enkel.modes).toEqual({
+      'da-och-nu': ['tidslinje'],
+      arkivet: ['kartboken', 'kartmakarna'],
+      'mitt-stockholm': ['mina-gator', 'slakten'],
+    });
+  });
+
+  it('has no location features and no editing', () => {
+    expect(enkel.features.geolocation).toBe(false);
+    expect(enkel.features.editOwnPlaces).toBe(false);
+  });
+
+  it('uses big buttons, larger text and the four home buttons in order', () => {
+    expect(enkel.navigation).toBe('big-buttons');
+    expect(enkel.textScale).toBe(1.25);
+    expect(enkel.homeButtons).toEqual(['kartboken', 'tidslinje', 'kartmakarna', 'mitt-stockholm']);
+  });
+});
