@@ -4,3 +4,5 @@ data/raw/
 private/
 .env*
 *.local
+data/zoom/
+data/kartor-filer.json

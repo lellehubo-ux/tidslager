@@ -1,8 +1,10 @@
 # Byggsekvens – Tidslager
 
-Version 1.0, 2026-11-15. En session per steg. Varje steg slutar med tester, commit och en spårbarhetsrad. GRIND = Claude stannar och frågar Lelle, och svaret loggas i `docs/BESLUT.md`.
+Version 1.1, 2026-11-15 (v1.0 + GRIND 0). En session per steg. Varje steg slutar med tester, commit och en spårbarhetsrad. GRIND = Claude stannar och frågar Lelle, och svaret loggas i `docs/BESLUT.md`.
 
 Modellval: Sonnet för byggstegen. Opus för steg 0 och steg 9 (georeferering). Fable granskar vid varje grind (se nedan).
+
+**Minsta julversion (`enkel`, frys 2026-12-20):** Dagens tidsresa, Kartboken med zoombilder, Kartmakarna, Platsens tidslinje, Mina gator. Släkten ingår om underlag finns 2026-12-04, som GEDCOM eller manuell lista. Annars döljs grenen i `profiles/enkel.json` och byggs efter jul.
 
 ## Fable vid grindarna
 
@@ -10,76 +12,87 @@ Vid varje GRIND, innan frågan ställs till Lelle, körs subagenten `fable-grind
 
 1. Kör grindvakten med grindens nummer och eventuellt fokus.
 2. Spara utlåtandet ordagrant i `docs/FABLE-GRANSKNING.md`, nyast överst.
-3. Visa Lelle en kort sammanfattning ihop med grindfrågan.
-4. Lelle väljer vilka förbättringar som genomförs. Byggsessionen genomför dem, kör testerna igen och loggar valet i BESLUT.md. Fable ändrar aldrig filer själv.
+3. Visa Lelle en kort sammanfattning ihop med grindfrågan. Ställ Fables frågor till Lelle en i taget.
+4. Lelle väljer vilka förbättringar som genomförs. Byggsessionen genomför dem, kör testerna igen och loggar valet i BESLUT.md. Fable ändrar aldrig filer själv. Avböjer Lelle en punkt under "Måste åtgärdas" loggas det i BESLUT.md som en medveten avvikelse.
 5. Vid UNDERKÄND går bygget inte vidare förrän punkterna under "Måste åtgärdas" är klara.
 
-## GRIND 0 – Granskning av spec-paketet (före steg 0)
-Fable granskar CLAUDE.md, SPEC.md, types.ts och BYGGSEKVENS.md mot varandra och mot datan (stickprov i `data/raw/poster.jsonl`). Lelle godkänner ändringarna i specen innan steg 0 börjar.
+## GRIND 0 – Granskning av spec-paketet (före steg 0) – KLAR 2026-11-15
+Fable granskade CLAUDE.md, SPEC.md, types.ts och BYGGSEKVENS.md mot varandra och mot datan. Ändringarna är införda i v1.1.
 
 ## Steg 0 – Repo och skelett (v47)
 Läs: CLAUDE.md, SPEC.md §2, §5, §6.
-- Skapa Vite + React + TS-projekt, `vite-plugin-pwa`, Vitest, mappstruktur enligt CLAUDE.md, `.gitignore` med `data/raw/`, `private/`, `node_modules/`, `dist/`.
-- Profilerna `profiles/standard.json` och `profiles/enkel.json` enligt types.ts. Välj profil vid bygget: `npm run build -- --mode enkel`.
+- Skapa Vite + React + TS-projekt, `vite-plugin-pwa`, Vitest, mappstruktur enligt CLAUDE.md, `.gitignore` med `data/raw/`, `data/zoom/`, `data/kartor-filer.json`, `private/`, `node_modules/`, `dist/`, `.env*`.
+- Profilerna `profiles/standard.json` och `profiles/enkel.json` enligt types.ts (med `features` och `homeButtons`). Välj profil vid bygget: `npm run build -- --mode enkel`.
 - `npm run dev` ska visa en tom startskärm i båda profilerna.
 **GRIND 1:** visa mappstrukturen och fråga om appnamnet för `enkel`. Förslag: "Stockholms kartor".
 
 ## Steg 1 – Datalagret (v47)
 Läs: SPEC.md §5, types.ts.
-- `scripts/build-data.mjs` läser `data/raw/poster.jsonl` och skriver katalogerna till `public/data/`.
-- Årtolkning av `tid` med tester för minst: "1733", "1802 till 1803", "14 oktober 1903", "1 januari 1995", "1900 till 1950", "-".
-- Områdesmönster för v1, mot titel, sökord, plats och beskrivning:
+- `scripts/build-data.mjs` läser `data/raw/poster.jsonl` och skriver katalogerna till `public/data/` enligt SPEC §5 (ingen fil över 500 KB, testat).
+- Årtolkning av `tid` (reserv `skapad`) med tester för minst: "1733", "1802 till 1803", "14 oktober 1903", "1 januari 1995", "1900 till 1950", "-", "600 till 800", "-3700 till -2500" och tom sträng. Label är alltid `tid` ordagrant.
+- Områdesmönster för v1, med Unicode-helord (SPEC §5), mot `titel`, `sokord`, `plats_kvarter`, `plats_ovriga` och `beskrivning`. En post kan tillhöra flera områden.
   - gamla-stan: `gamla stan|staden mellan broarna|stadsholmen|riddarholm`
-  - sodermalm: `södermalm|katarina|maria församling|maria magdalena|slussen|mariaberget`
+  - sodermalm: `södermalm|katarina (församling|kyrka|kyrkogård|berget|hissen|bangata)|katarinavägen|katarinahissen|maria församling|maria magdalena|slussen|mariaberget`
   - ostermalm: `östermalm|ladugårdsland|ladugårdsgärde|hedvig eleonora`
-  - city: `norrmalm|klara|city|jakob|adolf fredrik|brunkeberg|hötorg`
-- Gatuindex med helordsmatchning och test för fällan Bältgatan/Storabältgatan.
-- Skriv `public/data/rapport.txt` med antal per typ, område och gata, samt årtal som inte gick att tolka.
-- Kontrollsiffror (räknade 2026-11-14, ska stämma ungefär): 476 kartor; kartor per område Söder 47, Östermalm 35, Gamla stan 30, City 26; Valhallavägen 326 poster, Artillerigatan 160, Eriksbergsgatan 34, Kattgränd 9, Bältgatan 2.
-**GRIND 2:** visa rapporten. Fråga om hosting: privat repo + Cloudflare Pages (gratis) eller GitHub Pro + Pages.
+  - city: `norrmalm|klara (församling|kyrka|sjö|strand|vattugränd|norra kyrkogata|södra kyrkogata)|klarabergs|klarakvarteren|stockholm city|cityomr|citykärn|cityomvandl|citysaner|jakobs (kyrka|torg|gata|kyrkogård)|jakobsgatan|s:t jakob|adolf fredrik|brunkeberg|hötorg`
+- Gatuindex med helordsmatchning. Test: Bältgatan ger exakt posterna 26744 och 33237; posterna 7552 och 7574 (Storabältgatan) får inte ingå; ett test visar att `/\bÖstermalm\b/` misslyckas på "på Östermalm", så att ingen återinför `\b`.
+- `scripts/probe-files.mjs`: HEAD mot de 476 kartornas `huvudfil` (strypt, max 2 per sekund), skriver `data/kartor-filer.json` (bytes, content-type, status). Byggskriptet läser den och sätter `fullKind` och `fullBytes`. Döda länkar (minst en känd: `1729nr_ordning.jpg`) listas i rapporten.
+- Skriv `public/data/rapport.txt` med antal per typ, område och gata, årtal som inte gick att tolka och döda huvudfiler.
+- Kontrollsiffror. Gator (2026-11-15, Unicode-helord): Valhallavägen 326 poster, Artillerigatan 160, Eriksbergsgatan 34, Kattgränd 9, Bältgatan 2 (Storabältgatan 2, får inte räknas). Kartor: 476. Kartor per område med v1.0-mönstren mot alla fem fälten: Söder 80, Östermalm 70, Gamla stan 58, City 54. Mönstren ovan är skärpta, så siffrorna räknas om i steget och förs in här vid GRIND 2.
+**GRIND 2:** visa rapporten. Fråga om hosting: privat repo + Cloudflare Pages (gratis) eller GitHub Pro + Pages, och var zoombilderna (300–500 MB, utanför git) ska ligga.
+
+## Steg 1b – Zoombilder till kartorna (v47–48)
+Läs: SPEC.md §5 Zoombilder.
+- `scripts/rendera-kartor.mjs` körs på Lelles dator. Hämtar de 476 huvudfilerna strypt (1 per sekund, som `hamta.mjs`), renderar PDF till JPG med ca 3000 px långsida och skalar ned större JPG/PNG. Resultat i `data/zoom/<id>.jpg` (gitignored). Verktyg: prova först Poppler (`pdftoppm`); fungerar det inte, pdf.js i Node. Rapportera valet.
+- Skriptet kan avbrytas och återupptas (hoppar över färdiga filer) och skriver en sammanställning: antal, total storlek och misslyckade.
+- Uppladdning till hostingen enligt GRIND 2. Byggskriptet sätter `zoom` för kartor som har en zoombild.
+- Licens: formatbyte och nedskalning av CC-BY-NC-ND-kartor till privat bruk är inte bearbetning. Licensen visas oförändrad.
 
 ## Steg 2 – Appskal och designsystem (v47–48)
-Läs: SPEC.md §4.
+Läs: SPEC.md §4, §6.
 - Tokens för ljust och mörkt tema, typografi med Jost, textskala från profil.
-- Navigering: `bottom-tabs` (standard) och `big-buttons` (enkel), Tillbaka-knapp, rubrikrad.
-- Bildkomponent: förhandsbild först, sedan huvudfil, vänligt fel. **Testa direkt om bilder från stockholmskallan.stockholm.se laddas från localhost och från den riktiga domänen.** Rapportera resultatet.
+- Navigering: `bottom-tabs` (standard) och `big-buttons` (enkel, knappar från `profile.homeButtons`), Tillbaka-knapp, rubrikrad.
+- Bildkomponent: `bild` först, sedan zoombilden, vänligt fel. **Bekräfta i webbläsare att bilder från stockholmskallan.stockholm.se (302 → sklivedata.blob.core.windows.net) laddas från localhost och från den riktiga domänen.** Rapportera resultatet.
 - Startskärm med Dagens tidsresa från tre provberättelser i `content/dagens/`.
-**GRIND 3:** Lelle provar på telefonen via lokalt nätverk (`npm run dev -- --host`). Fable-grindvakten gör en oberoende tillgänglighetsgranskning av `enkel` mot SPEC §4 (fokus för grinden).
+- **Första deploy av skalet** enligt GRIND 2 och installationstest som PWA på Chromebook, så att hosting, ikon och Chromebook är provade i v48.
+**GRIND 3:** Lelle provar på telefonen via lokalt nätverk (`npm run dev -- --host`) och på Chromebook via deployen. Fable-grindvakten gör en oberoende tillgänglighetsgranskning av `enkel` mot SPEC §4 (fokus för grinden).
 
 ## Steg 3 – Arkivet (v48)
 Läs: SPEC.md §3 Kartboken, Kartmakarna.
-- Kartboken: lista, filter på område, kartvy med pinch zoom och alla källfält.
-- Kartmakarna: gruppering och normalisering av `upphov`, sidor för makare med minst 3 kartor.
-- Utkast till texter i `content/kartmakare/` bara från fakta i posterna och temasidorna, markerade `approved: false`.
+- Kartboken: lista, filter på område, kartvy med zoombild, pinch zoom, alla källfält och "Öppna originalet".
+- Kartmakarna: normalisering av `upphov`. Dela på `/\)\s*,\s*/`, slug på efternamn + förnamn, så att "Bentzer, Alfred" och "Alfred Bentzer (1856-1915)" blir en. Påhlman har tre varianter och Bentzer två, och båda ska bli en vardera (test). Uteslut "Okänd". Märk myndigheter och kontor `kind: 'institution'`. Sidor för personer med minst 3 kartor och en sida "Kartverk och kontor" för myndigheterna.
+- Utkast till texter i `content/kartmakare/` (typen `MakerText`) bara från fakta i posterna och temasidorna, markerade `approved: false`.
+**GRIND 4:** Lelle provar Kartboken och Kartmakarna på Chromebook (deployen). Fable granskar steg 1b–3.
 
 ## Steg 4 – Dagens tidsresa, kurering (v48–49)
 - En subagent tar fram 30 berättelser ur posterna, med tyngdpunkt på hans fyra områden. Bara fakta från postens egna fält, med källänk. Alla `approved: false`.
 - Lelle godkänner i en enkel lista (`npm run kurera` öppnar en lokal sida med godkänn/avvisa).
 
 ## Steg 5 – Då och nu: Platsens tidslinje (v49)
-- Tidslinje per område med kartor och foton blandade, gruppering per årtionde, äldst först.
-**GRIND 4:** Lelle provar Kartboken och tidslinjen på Chromebook eller liknande.
+- Tidslinje per område med kartor och foton blandade, gruppering per årtionde, äldst först, ett årtionde laddat i taget.
+**Fable-kontroll (ingen fråga till Lelle):** grindvakten granskar steg 4–5. Utlåtandet loggas. Vid UNDERKÄND stannar bygget och Lelle tillfrågas.
 
 ## Steg 6 – Mitt Stockholm och Släkten (v50)
-Läs: SPEC.md §3 Mina gator, Släkten; types.ts privata typer.
-- Dold importsida `/#/import` som tar emot JSON och sparar i IndexedDB.
-- Mina gator: album per gata och kartor från tiden.
-- Släkten: personkort och platser kopplade till församlingskartor, foton och gator.
-- `scripts/gedcom-till-json.mjs` körs lokalt på Lelles dator: GEDCOM in, `private/slakt.json` ut, levande personer bortfiltrerade (född efter 1930 utan dödsdatum, och alla utan födelseår). Skriptet skriver aldrig personuppgifter till konsolen, bara antal.
-**GRIND 5:** Fable-granskning av integriteten (fokus för grinden): inget privat i git, i `public/` eller i loggar.
+Läs: SPEC.md §3 Mina gator, Släkten, §6; types.ts privata typer.
+- **2026-12-04:** Lelle meddelar vilket underlag som finns (GEDCOM, manuell lista, bilagor). Omfånget för jul bestäms och loggas i BESLUT.md.
+- Dold importsida `/#/import` som tar emot JSON och bilagor och sparar i IndexedDB, med `navigator.storage.persist()`. Visar bara antal.
+- Mina gator: platser från `mina-platser.json` (gator nu, exakta adresser och fler platser senare), album per gata och kartor från tiden.
+- Släkten: personkort, bilagor och platser kopplade till församlingskartor, foton och gator. Ska fungera från några få till hundratals personer (sökning när fler än 20).
+- `scripts/gedcom-till-json.mjs` körs lokalt på Lelles dator: GEDCOM in, `private/slakt.json` ut, levande personer bortfiltrerade (född efter 1930 utan dödsdatum, och alla utan födelseår). Skriptet skriver aldrig personuppgifter till konsolen, bara antal. Om GEDCOM saknas: en mall `private/slakt-mall.json` (`source: 'manual'`) som Lelle fyller i, och samma filter körs på den.
+**GRIND 5:** Fable-granskning av integriteten (fokus för grinden): inget privat i git, i `public/`, i `dist/`, i service worker-cachen eller i loggar.
 
 ## Steg 7 – Driftsättning och frys av julklappen (v51)
 - Deploy enligt GRIND 2. PWA-ikon, namn och startskärm för `enkel`.
-- Test på Android och Chromebook: installera som ikon, öppna utan nät (skalet ska fungera), bildladdning.
-- Frys: tagga `enkel-v1.0` och gör bara buggrättningar därefter.
-- A3-tryckfil för en karta över en av hans platser, om filupplösningen räcker.
+- Test på Android och Chromebook: installera som ikon, öppna utan nät (skalet ska fungera), bildladdning, import.
+- A3-tryckfil för en karta över en av hans platser, ur zoombilden eller huvudfilen.
 **GRIND 6:** Lelle godkänner julversionen.
+- Frys efter godkännandet: tagga `enkel-v1.0` och gör bara buggrättningar därefter.
 
 ## Steg 8 – Här, version 1 (bara standard, v51 eller januari)
-- Geolocation → omvänd geokodning (Nominatim, cache, strypning) → bilder från gatan. Fallback: välj gata.
+- Geolocation → omvänd geokodning (Nominatim, cache, strypning, policykrav i SPEC §3) → bilder från gatan. Fallback: välj gata.
 
 ## Steg 9 – Georeferering (januari 2027)
-- Börjar med nätverkstestet (HAR) av Jämför kartor. Väg A: befintliga lager. Väg B: egen georeferering av 1855, 1909 och 1733 med kontrollpunkter i QGIS eller GDAL, egna tiles.
+- Börjar med nätverkstestet (HAR) av Jämför kartor, inklusive om koordinater för `pa_karta`-poster går att hämta. Väg A: befintliga lager. Väg B: egen georeferering av 1855, 1909 och 1733 med kontrollpunkter i QGIS eller GDAL, egna tiles.
 **GRIND 7:** välj väg A eller B.
 - Därefter: Kartan under fötterna, Tona mellan åren, Försvunnet Stockholm, Promenader, kartprickar i Mitt Stockholm.
 

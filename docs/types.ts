@@ -1,11 +1,12 @@
-// Tidslager data types. Spec v1.0, 2026-11-15.
+// Tidslager data types. Spec v1.1, 2026-11-15.
 // Source record shape: one line of data/raw/poster.jsonl (tolka.mjs v2.1).
+// RawPost verified against the data 2026-11-15: 28 fields, present in all posts.
 
 export interface RawPost {
   id: number;
   url: string;                 // https://stockholmskallan.stockholm.se/post/{id}
   titel: string;
-  typ: 'Foto' | 'Text' | 'Karta' | 'Bildkonst' | 'Ritning' | 'Föremål' | 'Film' | 'Ljud' | 'Litteraturtips';
+  typ: 'Foto' | 'Text' | 'Karta' | 'Bildkonst' | 'Ritning' | 'Föremål' | 'Film & rörlig bild' | 'Ljud' | 'Litteraturtips';
   typ_kod: number;
   institution: string;         // e.g. Stadsarkivet, Stadsmuseet
   upphov: string;              // creator, free text, e.g. "Tillaeus, Petrus"
@@ -15,17 +16,26 @@ export interface RawPost {
   pa_karta: boolean;           // has a map position on the site; coordinates NOT in data
   sokord: string[];
   beskrivning: string;
-  licens: 'CC-BY' | 'CC-BY-NC' | 'CC-BY-NC-ND' | 'Fri/PD' | 'Litteraturtips' | 'Endast visning' | 'Undervisning' | string;
+  licens: 'CC-BY' | 'CC-BY-NC' | 'CC-BY-NC-ND' | 'Fri/PD' | 'Litteraturtips (förlagets rätt)' | 'Endast visning' | 'Undervisning' | string;
   rattigheter: string;
-  bild: string;                // preview image URL
+  bild: string;                // preview image URL, always JPG/PNG (about 1024 px for PDF maps)
   bild_alt: string;
-  huvudfil: string;            // original file URL (image or PDF)
+  huvudfil: string;            // original file URL: maps are PDF 334, JPG 141, PNG 1
   uppdaterad: string;
+  upphov_detalj: string;
+  skapad: string;              // creation date, fallback when tid is "-"; differs from tid in 73/476 maps
+  utgiven_av: string;
+  objekt_id: string;
+  fakta: Record<string, string>; // Upphov / Skapad / Utgiven av / Objekt-ID
+  kallhanvisning: string;      // citation instruction from the source
+  licens_text: string;
+  dokument: { url: string; namn: string }[]; // filled for 416/476 maps ("Öppna planen" = PDF)
+  nad: string;
 }
 
 // ---- Generated catalogue (public/data) ----
 
-export interface Year { from: number | null; to: number | null; label: string } // parsed from tid
+export interface Year { from: number | null; to: number | null; label: string } // parsed from tid (fallback skapad); label = tid verbatim
 
 export interface Item {
   id: number;
@@ -34,10 +44,14 @@ export interface Item {
   year: Year;
   creator: string;
   institution: string;
+  objectId: string;            // objekt_id, required by the source's citation rule
   licence: string;
   description: string;         // verbatim from beskrivning, may be ''
-  thumb: string;
-  full: string;
+  thumb: string;               // bild
+  zoom?: string;               // about 3000 px JPG rendered by scripts/rendera-kartor.mjs (maps only)
+  full: string;                // huvudfil, opened as original in a new tab, never in <img>
+  fullKind: 'image' | 'pdf' | 'unknown';
+  fullBytes?: number;          // from scripts/probe-files.mjs
   alt: string;
   sourceUrl: string;
   areas: string[];             // area ids, e.g. 'gamla-stan'
@@ -45,7 +59,15 @@ export interface Item {
   blocks: string[];            // kvarter
 }
 
-export interface MapMaker { slug: string; name: string; lived?: string; mapIds: number[]; textRef?: string }
+export interface MapMaker {
+  slug: string;
+  name: string;
+  kind: 'person' | 'institution'; // persons get own pages, institutions go to "Kartverk och kontor"
+  variants: string[];          // raw upphov strings merged into this maker
+  lived?: string;
+  mapIds: number[];
+  textRef?: string;
+}
 
 export interface Area { id: string; name: string; pattern: string; itemIds: number[] }
 
@@ -62,6 +84,13 @@ export interface DailyStory {
   areas?: string[];
 }
 
+export interface MakerText {
+  slug: string;                // MapMaker.slug
+  text: string;                // facts only from posts and temasidor
+  sourceUrls: string[];
+  approved: boolean;
+}
+
 // ---- Profiles (profiles/*.json, no personal data) ----
 
 export type ModeId = 'har' | 'da-och-nu' | 'arkivet' | 'mitt-stockholm';
@@ -71,21 +100,38 @@ export type BranchId =
   | 'kartboken' | 'kartmakarna' | 'kartdetektiven' | 'utskrift'
   | 'mina-gator' | 'slakten' | 'minnen' | 'sparat';
 
+export type FeatureId = 'geolocation' | 'editOwnPlaces' | 'print' | 'import' | 'darkTheme';
+
 export interface Profile {
   id: 'standard' | 'enkel' | string;
   appName: string;
   modes: Partial<Record<ModeId, BranchId[]>>;
+  homeButtons: Array<ModeId | BranchId>; // enkel: ['kartboken','tidslinje','kartmakarna','mitt-stockholm'], standard: []
+  features: Record<FeatureId, boolean>;  // enkel: editOwnPlaces false, geolocation false
   startScreen: 'dagens';
   textScale: number;           // 1 standard, 1.25 enkel
   navigation: 'bottom-tabs' | 'big-buttons';
   allowedLicences: string[] | 'all';
-  editable: boolean;           // false in enkel: no editing of own places
-  defaultAreas: string[];
+  defaultAreas: string[];      // area ids only, never streets or addresses
 }
 
 // ---- Private, imported on device into IndexedDB (private/*.json, gitignored) ----
 
-export interface MyPlaces { streets: { name: string; yearsLived?: string; note?: string }[] }
+export interface MyPlaces {
+  places: MyPlace[];           // streets now; exact addresses and more places may be added later
+}
+
+export interface MyPlace {
+  id: string;
+  kind: 'gata' | 'adress' | 'kvarter' | 'byggnad' | 'plats';
+  name: string;                // e.g. "Artillerigatan" or "Artillerigatan 12"
+  street?: string;             // street name used for matching
+  number?: string;             // house number, for exact addresses
+  block?: string;              // kvarter
+  parish?: string;             // församling
+  years?: string;              // e.g. "1952–1960"
+  note?: string;
+}
 
 export interface FamilyFile {
   source: 'gedcom' | 'manual';
@@ -99,6 +145,7 @@ export interface Person {
   born?: string; died?: string;
   relation?: string;           // e.g. "farfars far", from the recipient's perspective
   places: PersonPlace[];
+  attachments?: Attachment[];
   note?: string;
 }
 
@@ -110,4 +157,11 @@ export interface PersonPlace {
   street?: string;
   address?: string;
   sourceNote?: string;         // e.g. husförhörslängd, rotemansarkivet
+}
+
+export interface Attachment {
+  file: string;                // file name in private/bilagor/, imported as a blob
+  kind: 'dokument' | 'foto' | 'annat';
+  caption?: string;
+  sourceNote?: string;
 }

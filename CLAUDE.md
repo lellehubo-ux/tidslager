@@ -1,6 +1,6 @@
 # CLAUDE.md – Tidslager
 
-Spec version 1.0, 2026-11-15. Read this file at the start of every session. Read only the docs the current build step names.
+Spec version 1.1, 2026-11-15 (after GRIND 0). Read this file at the start of every session. Read only the docs the current build step names.
 
 ## What this is
 
@@ -20,8 +20,9 @@ Lelle builds through natural language only and does not write code. He works on 
 - Vite + React 18 + TypeScript (strict). No server. Static build.
 - PWA via `vite-plugin-pwa` (installable icon, offline shell).
 - Styling: CSS custom properties from `src/theme/tokens.json`, no CSS framework. Font Jost (Google Fonts) with system fallback.
-- Map images: plain `<img>` with pinch zoom first (`react-zoom-pan-pinch`). MapLibre GL only from step 9 (georeferenced layers).
-- Data build: Node 20 scripts in `scripts/`, no dependencies beyond what is needed. Tests: Vitest.
+- Map images: plain `<img>` with pinch zoom first (`react-zoom-pan-pinch`), showing the ~3000 px zoom image (SPEC §5), never `huvudfil`. MapLibre GL only from step 9 (georeferenced layers).
+- Data build: Node 20+ scripts in `scripts/`, no dependencies beyond what is needed. Tests: Vitest.
+- Profile build: `--mode enkel` also switches Vite `.env.*` files. Never put secrets in any `.env.*`; the app has none.
 - No AI or paid API calls at runtime. If an AI feature is ever added, it must have prompt caching on static prefixes, model choice per subtask, retry cap with backoff, a kill switch and usage logging.
 
 ## Hard rules
@@ -30,9 +31,9 @@ Lelle builds through natural language only and does not write code. He works on 
 2. **Licence travels with the item.** Every catalogue item carries `licens`. The profile decides which licences are shown. Default for both profiles in v1: all, since use is private. A future commercial profile must filter NC and NC-ND.
 3. **Private data never in the repo.** Genealogy, personal places, memories and anything about the gift recipient live in `private/` (gitignored) and are imported on the device into IndexedDB. Never commit them, never put them in `public/`, never log them.
 4. **Simplicity in `enkel`.** One task per screen, body text ≥ 20 px, touch targets ≥ 56 px, text on every button, a large Back button on every screen, no popups, no hidden gestures, no login. See SPEC.md §4.
-5. **Profile is the only switch.** No `if (profile === 'enkel')` scattered in components. Components read capabilities from the profile object (`modes`, `textScale`, `features`).
+5. **Profile is the only switch.** No `if (profile === 'enkel')` scattered in components. Components read capabilities from the profile object (`modes`, `homeButtons`, `textScale`, `features`).
 6. **Swedish UI, English code.** UI strings in `src/i18n/sv.json`. Code, comments and identifiers in English.
-7. **No long dash (—) in UI text.** Use – or rephrase.
+7. **No long dash (—) in UI text.** Use – or rephrase. Applies to the app's own strings and curated texts; source texts from Stockholmskällan are shown unchanged.
 
 ## Repo layout
 
@@ -42,10 +43,11 @@ tidslager/
   docs/            SPEC.md, BYGGSEKVENS.md, types.ts, BESLUT.md (log of GRIND answers)
   scripts/         build-data.mjs and helpers
   data/raw/        poster.jsonl (gitignored, 66 MB)
+  data/zoom/       rendered map zoom images (gitignored, 300–500 MB, uploaded to hosting separately)
   public/data/     generated catalogue JSON (committed)
   content/         curated texts: dagens/, kartmakare/, platser/ (committed)
   profiles/        standard.json, enkel.json (no personal data)
-  private/         gitignored: slakt.json, mina-platser.json
+  private/         gitignored: slakt.json, mina-platser.json, bilagor/
   src/
 ```
 
