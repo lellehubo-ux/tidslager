@@ -2,6 +2,12 @@
 
 Svar vid varje GRIND, nyast överst.
 
+## 2026-11-19 – GRIND 1 (steg 0, Fable: GODKÄND MED ÄNDRINGAR)
+- Appnamn för `enkel`: **"Kartor"**. Det får plats under ikonen, så profilen behöver inget fält `shortName`.
+- Offline: bara katalogens indexfiler förcachas. Övriga katalogfiler cachas vid första användning (StaleWhileRevalidate). SPEC §6 är uppdaterad.
+- `enkel` är alltid ljus (`darkTheme: false`), och `standard` följer systemet. SPEC §4 är uppdaterad.
+- Fables punkter som är genomförda: 1 (bildcachen använder regex i `src/pwa/cacheRules.ts`), 2 (`darkTheme` styr temat), 3 (PNG-ikoner 192/512, platshållare), 4 (`crossOrigin` inskrivet i steg 2), 5 (CLAUDE.md rättad) och 6 (test för `appName`). Kan vänta-punkterna står i BYGGSEKVENS steg 2.
+
 ## 2026-11-15 – Steg 0 (tekniska val, ingen GRIND)
 - Profilen väljs utan `.env`-filer. `vite.config.ts` läser `--mode` och pekar aliaset `@profile` på `profiles/<id>.json`. Okänt läge ger `standard`. Skäl: `.gitignore` har `.env*` och appen har inga hemligheter.
 - Byggen hamnar i `dist/standard` och `dist/enkel`, så att de inte skriver över varandra.

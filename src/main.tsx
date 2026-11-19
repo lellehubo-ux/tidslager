@@ -5,7 +5,7 @@ import { profile } from './profile';
 import { applyTheme } from './theme/applyTheme';
 import './index.css';
 
-applyTheme(document.documentElement, profile.textScale);
+applyTheme(document.documentElement, profile);
 
 const container = document.getElementById('root');
 if (!container) throw new Error('Root element #root is missing in index.html');

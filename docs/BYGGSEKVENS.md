@@ -52,7 +52,8 @@ Läs: SPEC.md §5 Zoombilder.
 Läs: SPEC.md §4, §6.
 - Tokens för ljust och mörkt tema, typografi med Jost, textskala från profil.
 - Navigering: `bottom-tabs` (standard) och `big-buttons` (enkel, knappar från `profile.homeButtons`), Tillbaka-knapp, rubrikrad.
-- Bildkomponent: `bild` först, sedan zoombilden, vänligt fel. **Bekräfta i webbläsare att bilder från stockholmskallan.stockholm.se (302 → sklivedata.blob.core.windows.net) laddas från localhost och från den riktiga domänen.** Rapportera resultatet.
+- Bildkomponent: `bild` först, sedan zoombilden, vänligt fel. **Bekräfta i webbläsare att bilder från stockholmskallan.stockholm.se (302 → sklivedata.blob.core.windows.net) laddas från localhost och från den riktiga domänen.** Rapportera resultatet. Bilder laddas med `crossOrigin="anonymous"` så att service workern cachar riktiga svar, inte opaka. Bekräfta i DevTools att cachen `bilder` får status 200, inte 0, och ta sedan bort `0` ur `cacheableResponse` i vite.config.ts.
+- Småpunkter från Fable GRIND 1: ikonen dubbelt i precache (`includeAssets` + glob), manifestet saknar `id` och `description` (och `base`/`scope` om hostingen hamnar på en undersökväg), `<meta name="theme-color">` och `description` i index.html, lyssnare för temabyte under körning, körtidsvalidering `assertProfile` av profilen.
 - Startskärm med Dagens tidsresa från tre provberättelser i `content/dagens/`.
 - **Första deploy av skalet** enligt GRIND 2 och installationstest som PWA på Chromebook, så att hosting, ikon och Chromebook är provade i v48.
 **GRIND 3:** Lelle provar på telefonen via lokalt nätverk (`npm run dev -- --host`) och på Chromebook via deployen. Fable-grindvakten gör en oberoende tillgänglighetsgranskning av `enkel` mot SPEC §4 (fokus för grinden).

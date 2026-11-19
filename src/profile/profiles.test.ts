@@ -25,6 +25,11 @@ describe.each([
     expect(profile.id).toBe(id);
   });
 
+  it('has a non-empty appName', () => {
+    expect(typeof profile.appName).toBe('string');
+    expect(profile.appName.trim().length).toBeGreaterThan(0);
+  });
+
   it('uses only known modes and branches', () => {
     for (const [mode, branches] of Object.entries(profile.modes)) {
       expect(MODE_IDS).toContain(mode);
@@ -76,6 +81,14 @@ describe('enkel profile (SPEC §2, §4)', () => {
   it('has no location features and no editing', () => {
     expect(enkel.features.geolocation).toBe(false);
     expect(enkel.features.editOwnPlaces).toBe(false);
+  });
+
+  it('is always light (GRIND 1)', () => {
+    expect(enkel.features.darkTheme).toBe(false);
+  });
+
+  it('is called Kartor (GRIND 1)', () => {
+    expect(enkel.appName).toBe('Kartor');
   });
 
   it('uses big buttons, larger text and the four home buttons in order', () => {

@@ -1,6 +1,6 @@
 {
   "id": "enkel",
-  "appName": "Stockholms kartor",
+  "appName": "Kartor",
   "modes": {
     "da-och-nu": ["tidslinje"],
     "arkivet": ["kartboken", "kartmakarna"],
@@ -12,7 +12,7 @@
     "editOwnPlaces": false,
     "print": false,
     "import": true,
-    "darkTheme": true
+    "darkTheme": false
   },
   "startScreen": "dagens",
   "textScale": 1.25,

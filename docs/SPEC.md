@@ -31,7 +31,7 @@ Varje gren är en egen route och en egen mapp i `src/modes/<läge>/<gren>/`. En 
 
 ## 4. Design
 
-- Två teman, ljust och mörkt, följer systemet. Färger och typografi bara som tokens i `src/theme/tokens.json`. Kartbilderna är huvudsaken. Gränssnittet är lugnt och varmt, med papper och bläck snarare än teknik.
+- Två teman, ljust och mörkt, följer systemet när profilen tillåter det (`features.darkTheme`). `enkel` är alltid ljus (GRIND 1). Färger och typografi bara som tokens i `src/theme/tokens.json`. Kartbilderna är huvudsaken. Gränssnittet är lugnt och varmt, med papper och bläck snarare än teknik.
 - **standard:** mobil först. Nederkant med fyra lägesknappar, startskärm som kort. Desktop: två kolumner.
 - **enkel:** ingen nederkant med flikar. Startskärmen visar Dagens tidsresa och under den 4 stora knappar med text: Kartboken, Platser (= Platsens tidslinje), Kartmakarna, Mitt Stockholm. Varje skärm har en stor Tillbaka-knapp överst till vänster och rubrik med var man är. Textskala 1.25, touchytor ≥ 56 px, kontrast WCAG AA minst, gärna AAA för brödtext. Inga svepgester som enda väg, inga modala dialoger, inga inställningar synliga.
 - Laddning: visa `bild` direkt och byt till zoombilden när den laddats. Fel vid bildladdning visar en vänlig text, aldrig en tom ruta.
@@ -51,7 +51,7 @@ Varje gren är en egen route och en egen mapp i `src/modes/<läge>/<gren>/`. En 
 
 - Repot är privat (`lellehubo-ux/tidslager`), eftersom produkten kan bli säljbar. GitHub Pages kräver i så fall en betald GitHub-plan. Alternativet är Cloudflare Pages, som är gratis med privat repo. Valet görs vid GRIND 2, och ska också lösa var zoombilderna (300–500 MB, utanför git) ligger.
 - Bilder från Stockholmskällan direktlänkas. Mätt 2026-11-15: filadresserna svarar 302 till `sklivedata.blob.core.windows.net` och sedan 200 med `Access-Control-Allow-Origin: *`. Bekräftas i webbläsare i steg 2. Service worker och eventuell CSP tillåter båda värdnamnen.
-- PWA: skalet och `public/data/*` förcachas. Bilder från `stockholmskallan.stockholm.se`, `sklivedata.blob.core.windows.net` och zoombildernas värd cachas vid körning, CacheFirst, max 300 poster, 60 dagar.
+- PWA: skalet och katalogens indexfiler (`kartor.json`, `kartmakare.json`, `omraden/*/index.json`, `gator/index.json`) förcachas. Övriga katalogfiler cachas vid första användning, StaleWhileRevalidate (GRIND 1). Mönstren ligger i `src/pwa/cacheRules.ts`. Bilder från `stockholmskallan.stockholm.se`, `sklivedata.blob.core.windows.net` och zoombildernas värd cachas vid körning, CacheFirst, max 300 poster, 60 dagar.
 - Privata data importeras på enheten: en dold importsida (`/#/import`) finns i båda byggena men länkas inte från gränssnittet. Den tar emot `slakt.json`, `mina-platser.json` och bilagor och sparar i IndexedDB (bilagor som blobbar). Efter import anropas `navigator.storage.persist()`, och sidan visar antal importerade poster, aldrig innehåll. Privata filer skickas aldrig över nätet och loggas aldrig. Lelle gör importen på svärfars enhet vid överlämningen och behåller en kopia av importfilerna i `private/` för ominstallation.
 
 ## 7. Öppna frågor som påverkar senare steg

@@ -22,7 +22,7 @@ Lelle builds through natural language only and does not write code. He works on 
 - Styling: CSS custom properties from `src/theme/tokens.json`, no CSS framework. Font Jost (Google Fonts) with system fallback.
 - Map images: plain `<img>` with pinch zoom first (`react-zoom-pan-pinch`), showing the ~3000 px zoom image (SPEC §5), never `huvudfil`. MapLibre GL only from step 9 (georeferenced layers).
 - Data build: Node 20+ scripts in `scripts/`, no dependencies beyond what is needed. Tests: Vitest.
-- Profile build: `--mode enkel` also switches Vite `.env.*` files. Never put secrets in any `.env.*`; the app has none.
+- Profile build: `--mode enkel` selects `profiles/enkel.json` through the `@profile` alias in vite.config.ts. No `.env.*` files are used; `.env*` is gitignored and the app has no secrets.
 - No AI or paid API calls at runtime. If an AI feature is ever added, it must have prompt caching on static prefixes, model choice per subtask, retry cap with backoff, a kill switch and usage logging.
 
 ## Hard rules
