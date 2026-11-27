@@ -1,0 +1,114 @@
+Tidslager datarapport
+Poster: 34096   Kartor: 476
+
+Poster per typ
+   23979  Foto
+    4650  Text
+    1807  Litteraturtips
+    1208  Bildkonst
+     864  Ritning
+     689  Föremål
+     476  Karta
+     219  Film & rörlig bild
+     204  Ljud
+
+Poster med bild i områdesfiler (Karta, Foto, Bildkonst, Ritning)
+    1721  Gamla stan
+    3360  Södermalm
+    2222  Östermalm
+    4056  City
+
+Kartor per område (alla fem fält, kontrollsiffror att föra in i BYGGSEKVENS; v1.0-mönster: Söder 80, Östermalm 70, Gamla stan 58, City 54)
+      54  Gamla stan
+      80  Södermalm
+      48  Östermalm
+      48  City
+
+Frågor till GRIND 2: träffar som missas av strikt helord (bara genitiv eller sammansättning, t.ex. "Östermalms", "Södermalmstorg")
+  Gamla stan: 312 poster, varav 4 kartor, kommer inte med
+  Södermalm: 99 poster, varav 0 kartor, kommer inte med
+  Östermalm: 191 poster, varav 1 kartor, kommer inte med
+  City: 108 poster, varav 2 kartor, kommer inte med
+
+Kontrollgator (förväntat i parentes)
+  valhallavagen: 326 (326)
+  artillerigatan: 160 (160)
+  eriksbergsgatan: 34 (34)
+  kattgrand: 9 (9)
+  baltgatan: 2 (2) (under 5 poster, ingen egen gatufil)
+  Gator med minst 5 poster: 531
+
+Topp 40 gator
+     636  Drottninggatan
+     490  Karlavägen
+     481  Sveavägen
+     437  Hötorget
+     412  Kungsgatan
+     392  Götgatan
+     389  Strandvägen
+     382  Skeppsbron
+     377  Hamngatan
+     327  Hantverkargatan
+     326  Valhallavägen
+     278  Hornsgatan
+     275  Jarlsgatan
+     264  Malmskillnadsgatan
+     260  Samuelsgatan
+     255  Linnégatan
+     245  Turegatan
+     243  Regeringsgatan
+     242  Brännkyrkagatan
+     242  Östermalmsgatan
+     229  Vasagatan
+     222  Storgatan
+     221  Nybrogatan
+     216  Klarabergsgatan
+     195  Skeppargatan
+     194  Västerlånggatan
+     177  Sibyllegatan
+     175  Sturegatan
+     168  Stortorget
+     160  Artillerigatan
+     147  Nygatan
+     145  Riddargatan
+     142  Sergelgatan
+     141  Odengatan
+     141  Paulsgatan
+     140  Tegelbacken
+     139  Stureplan
+     138  Bastugatan
+     137  Humlegårdsgatan
+     134  Bantorget
+
+Årtal som inte gick att tolka: 1492 (visas som "okänt årtionde")
+     776  Foto
+     555  Litteraturtips
+      69  Text
+      41  Bildkonst
+      32  Föremål
+      17  Ritning
+       2  Karta
+  Varav med text i tid som inte tolkades: 0
+
+Kartmakare: 98 (59 personer, 39 institutioner)
+   144  August Emanuel Påhlman [person]
+    24  Alfred Bentzer [person]
+    20  Stadsingenjörskontoret, Stockholms stad [institution]
+    19  Stadsmätningsavdelningen i Stockholm [institution]
+    18  Stockholms stadsbyggnadskontor [institution]
+    15  Alfred Rudolf Lundgren [person]
+    15  Herman Markman [person]
+    15  Petrus Tillaeus [person]
+    14  Carl Jakob Küsel [person]
+    14  Henning Hellberg [person]
+    12  Topografiska corpsen [institution]
+     8  Nils Hanzon [person]
+     8  Upptäck staden, Kulturförvaltningen [institution]
+     7  Stadsbyggnadskontoret, stadsmätningsavdelningen, Stockholms stad [institution]
+     7  Stockholms stadsingenjörskontor [institution]
+  Kartor med upphov "Okänd": 63 (ingår inte bland kartmakarna)
+
+Huvudfiler probade: 476. Döda eller felande: 1
+  id 27670: status 404  https://stockholmskallan.stockholm.se/contentfiles/SSA/Kartor/1729nr_ordning.jpg
+
+Filer i public/data: 1182, totalt 22.1 MB. Största fil: omraden/city/1950.json (400 KB, gräns 500 KB).

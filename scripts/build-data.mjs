@@ -1,0 +1,92 @@
+// Builds the catalogue in public/data/ from data/raw/poster.jsonl (SPEC §5).
+// Usage: npm run build:data   (run `npm run probe:files` first to fill fullKind/fullBytes)
+import { existsSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { buildCatalogue } from './lib/catalogue.mjs';
+import { buildReport } from './lib/report.mjs';
+import { writeJson, writePaged } from './lib/write-json.mjs';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const rawPath = join(root, 'data/raw/poster.jsonl');
+const probePath = join(root, 'data/kartor-filer.json');
+const outDir = join(root, 'public/data');
+
+function readPosts() {
+  if (!existsSync(rawPath)) throw new Error(`Missing ${rawPath}. Place poster.jsonl in data/raw/ first.`);
+  const lines = readFileSync(rawPath, 'utf8').split('\n').filter((line) => line.trim() !== '');
+  return lines.map((line, index) => {
+    try {
+      return JSON.parse(line);
+    } catch (error) {
+      throw new Error(`poster.jsonl line ${index + 1} is not valid JSON: ${error.message}`);
+    }
+  });
+}
+
+function readProbe() {
+  if (!existsSync(probePath)) return {};
+  return JSON.parse(readFileSync(probePath, 'utf8'));
+}
+
+function listFiles(dir) {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
+    entry.isDirectory() ? listFiles(join(dir, entry.name)) : [join(dir, entry.name)],
+  );
+}
+
+function clean() {
+  for (const name of ['kartor.json', 'kartmakare.json', 'rapport.txt', 'kartor', 'omraden', 'gator']) {
+    rmSync(join(outDir, name), { recursive: true, force: true });
+  }
+}
+
+function main() {
+  const posts = readPosts();
+  const probe = readProbe();
+  const catalogue = buildCatalogue(posts, { probe });
+  catalogue.probe = probe;
+  clean();
+
+  writeJson(join(outDir, 'kartor.json'), catalogue.maps.map(({ list }) => list));
+  for (const { detail } of catalogue.maps) writeJson(join(outDir, 'kartor', `${detail.id}.json`), detail);
+  writeJson(join(outDir, 'kartmakare.json'), catalogue.makers);
+
+  for (const area of catalogue.areas) {
+    const dir = join(outDir, 'omraden', area.id);
+    const decades = [];
+    for (const [decade, items] of area.decades) {
+      const files = writePaged(dir, decade, { decade }, items);
+      decades.push({ decade, count: items.length, files });
+    }
+    writeJson(join(dir, 'index.json'), { id: area.id, name: area.name, pattern: area.pattern, total: area.total, decades });
+  }
+
+  writeJson(
+    join(outDir, 'gator', 'index.json'),
+    catalogue.streetIndex.map(({ slug, name, count }) => ({ slug, name, count })),
+  );
+  for (const street of catalogue.streets) {
+    writePaged(join(outDir, 'gator'), street.slug, { slug: street.slug, name: street.name, count: street.count }, street.items);
+  }
+
+  const files = listFiles(outDir).filter((file) => !file.endsWith('.gitkeep'));
+  const sizes = files.map((file) => ({ name: relative(outDir, file).replaceAll('\\', '/'), bytes: statSync(file).size }));
+  const largestFile = sizes.reduce((max, file) => (file.bytes > max.bytes ? file : max), sizes[0]);
+  const report = buildReport(catalogue, {
+    fileCount: sizes.length + 1,
+    totalBytes: sizes.reduce((sum, file) => sum + file.bytes, 0),
+    largestFile,
+    probeCount: Object.keys(probe).length,
+  });
+  writeFileSync(join(outDir, 'rapport.txt'), report);
+  console.log(report.split('\n').slice(0, 3).join('\n'));
+  console.log(`Wrote ${sizes.length} files to public/data. Largest: ${largestFile.name} (${(largestFile.bytes / 1024).toFixed(0)} KB).`);
+}
+
+try {
+  main();
+} catch (error) {
+  console.error(`build-data failed: ${error.message}`);
+  process.exitCode = 1;
+}

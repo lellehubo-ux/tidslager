@@ -1,0 +1,81 @@
+// RawPost -> Item (docs/types.ts) plus the detail fields shown on a post's own page.
+import { parseYear } from './parse-year.mjs';
+import { areasOf } from './areas.mjs';
+import { streetsOf } from './streets.mjs';
+
+/** Types that appear in omraden/* and gator/* (only posts that have an image). */
+export const IMAGE_TYPES = new Set(['Karta', 'Foto', 'Bildkonst', 'Ritning']);
+
+/** encodeURI that is safe on partly encoded URLs: the raw data mixes "%c3%a5" and bare spaces. */
+export function safeUrl(url) {
+  if (!url) return '';
+  try {
+    return encodeURI(decodeURI(url));
+  } catch {
+    return encodeURI(url); // malformed % sequence: encode as-is
+  }
+}
+
+function fullKind(url) {
+  if (/\.pdf($|\?)/i.test(url)) return 'pdf';
+  if (/\.(jpe?g|png|gif|webp|tiff?)($|\?)/i.test(url)) return 'image';
+  return 'unknown';
+}
+
+/**
+ * @param {import('../../docs/types').RawPost} post
+ * @param {{ probe?: Record<string, { bytes?: number, contentType?: string, status?: number }> }} [options]
+ */
+export function toItem(post, { probe = {} } = {}) {
+  const full = safeUrl(post.huvudfil);
+  const probed = probe[post.id];
+  const kindFromProbe = probed?.contentType
+    ? probed.contentType.includes('pdf')
+      ? 'pdf'
+      : probed.contentType.startsWith('image/')
+        ? 'image'
+        : 'unknown'
+    : null;
+  return {
+    id: post.id,
+    type: post.typ,
+    title: post.titel,
+    year: parseYear(post.tid, post.skapad),
+    creator: post.upphov,
+    institution: post.institution,
+    objectId: post.objekt_id,
+    licence: post.licens,
+    description: post.beskrivning,
+    thumb: safeUrl(post.bild),
+    full,
+    fullKind: kindFromProbe ?? fullKind(full),
+    ...(probed?.bytes ? { fullBytes: probed.bytes } : {}),
+    alt: post.bild_alt,
+    sourceUrl: post.url,
+    areas: areasOf(post),
+    streets: [...streetsOf(post).keys()],
+    blocks: post.plats_kvarter ?? [],
+  };
+}
+
+/** Item without description, for list files. */
+export function toListItem(item) {
+  const { description: _description, ...rest } = item;
+  return rest;
+}
+
+/** Fields only the post's own file carries (citation rule, rights, documents). */
+export function toDetail(post, item) {
+  return {
+    ...item,
+    citation: post.kallhanvisning,
+    rights: post.rattigheter,
+    licenceText: post.licens_text,
+    documents: (post.dokument ?? []).map((doc) => ({ url: safeUrl(doc.url), name: doc.name ?? doc.namn })),
+    keywords: post.sokord ?? [],
+    places: post.plats_ovriga ?? [],
+    madeAt: post.skapad,
+    publishedBy: post.utgiven_av,
+    updated: post.uppdaterad,
+  };
+}

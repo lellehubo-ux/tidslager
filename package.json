@@ -14,7 +14,9 @@
     "preview": "vite preview",
     "preview:enkel": "vite preview --mode enkel",
     "typecheck": "tsc -b",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:data": "node scripts/build-data.mjs",
+    "probe:files": "node scripts/probe-files.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
