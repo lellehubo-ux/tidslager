@@ -16,7 +16,8 @@
     "typecheck": "tsc -b",
     "test": "vitest run",
     "build:data": "node scripts/build-data.mjs",
-    "probe:files": "node scripts/probe-files.mjs"
+    "probe:files": "node scripts/probe-files.mjs",
+    "render:maps": "node scripts/rendera-kartor.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

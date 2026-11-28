@@ -2,6 +2,12 @@
 
 Svar vid varje GRIND, nyast överst.
 
+## 2026-11-28 – Steg 1b (tekniska val, ingen GRIND)
+- Verktyg: Poppler (`pdftoppm`) renderar första sidan av PDF-kartorna till JPG (kvalitet 80, längsta sida 3000 px). `ffmpeg` skalar ned JPG/PNG över 3000 px. JPG som redan är högst 3000 px kopieras orörda, utan omkodning. Inga nya npm-beroenden.
+- Resultat: 475 av 476 kartor har zoombild, 440 MB i `data/zoom/` (största filen 4,4 MB). Post 27670 (död huvudfil) hoppas över. Inget misslyckades. 20 bilder är under 1 000 px långsida eftersom originalen är små. Kartan visas då i originalstorlek, utan uppskalning.
+- Katalogen sätter `zoom: "<id>.jpg"` på de 475. Basadressen läggs i `src/` i steg 2, när uppladdningsadressen är känd.
+- Uppladdning till `tidslager-zoom` är inte gjord. Pages på gratisplan kräver publik repo, och det gör 440 MB licensierat kartmaterial (bl.a. CC-BY-NC-ND) publikt. Väntar på Lelles godkännande.
+
 ## 2026-11-28 – GRIND 2 (steg 1, Fable: GODKÄND MED ÄNDRINGAR)
 - Områden: alla områdesnamn tar bestämd form, genitiv och sammansättningar ("Riddarholmen", "Östermalms", "Södermalmstorg"). Kartor: Söder 80, Östermalm 70, Gamla stan 58, City 50. Ersätter punkten om strikta helord längre ned.
 - Foton i områdes- och gatufiler får ingen beskrivning i v1. Titel, upphov, institution och länk till posten räcker.

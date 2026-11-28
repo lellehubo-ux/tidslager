@@ -29,6 +29,13 @@ function readProbe() {
   return JSON.parse(readFileSync(probePath, 'utf8'));
 }
 
+/** Ids of maps that have a rendered zoom image in data/zoom/ (step 1b). */
+function readZoomIds() {
+  const dir = join(root, 'data/zoom');
+  if (!existsSync(dir)) return new Set();
+  return new Set(readdirSync(dir).filter((name) => /^\d+\.jpg$/.test(name)).map((name) => Number(name.replace('.jpg', ''))));
+}
+
 function listFiles(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
     entry.isDirectory() ? listFiles(join(dir, entry.name)) : [join(dir, entry.name)],
@@ -44,7 +51,7 @@ function clean() {
 function main() {
   const posts = readPosts();
   const probe = readProbe();
-  const catalogue = buildCatalogue(posts, { probe });
+  const catalogue = buildCatalogue(posts, { probe, zoomIds: readZoomIds() });
   catalogue.probe = probe;
   clean();
 

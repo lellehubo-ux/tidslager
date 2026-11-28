@@ -26,7 +26,7 @@ function fullKind(url) {
  * @param {import('../../docs/types').RawPost} post
  * @param {{ probe?: Record<string, { bytes?: number, contentType?: string, status?: number }> }} [options]
  */
-export function toItem(post, { probe = {} } = {}) {
+export function toItem(post, { probe = {}, zoomIds = new Set() } = {}) {
   const full = safeUrl(post.huvudfil);
   const probed = probe[post.id];
   const kindFromProbe = probed?.contentType
@@ -49,6 +49,8 @@ export function toItem(post, { probe = {} } = {}) {
     licence: post.licens,
     description: post.beskrivning,
     thumb: safeUrl(post.bild),
+    // File name only; the host base URL lives in src/ so hosting can change without regenerating.
+    ...(post.typ === 'Karta' && zoomIds.has(post.id) ? { zoom: `${post.id}.jpg` } : {}),
     full,
     fullKind: dead ? 'unknown' : (kindFromProbe ?? fullKind(full)),
     ...(dead ? { fullDead: true } : {}),

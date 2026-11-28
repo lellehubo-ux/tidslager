@@ -55,6 +55,11 @@ describe('toItem', () => {
     expect(item.fullKind).toBe('unknown');
     expect(item.fullDead).toBe(true);
   });
+  it('sets zoom as a bare file name only for maps that have a rendered image', () => {
+    expect(toItem(raw, { zoomIds: new Set([27670]) }).zoom).toBe('27670.jpg');
+    expect(toItem(raw, { zoomIds: new Set([1]) }).zoom).toBeUndefined();
+    expect(toItem({ ...raw, typ: 'Foto' }, { zoomIds: new Set([27670]) }).zoom).toBeUndefined();
+  });
   it('uses the probed content type for a live file', () => {
     const item = toItem(raw, { probe: { 27670: { status: 200, contentType: 'image/jpeg', bytes: 5 } } });
     expect(item).toMatchObject({ fullKind: 'image', fullBytes: 5 });
