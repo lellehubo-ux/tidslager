@@ -2,14 +2,22 @@
 
 Svar vid varje GRIND, nyast överst.
 
+## 2026-11-28 – GRIND 2 (steg 1, Fable: GODKÄND MED ÄNDRINGAR)
+- Områden: alla områdesnamn tar bestämd form, genitiv och sammansättningar ("Riddarholmen", "Östermalms", "Södermalmstorg"). Kartor: Söder 80, Östermalm 70, Gamla stan 58, City 50. Ersätter punkten om strikta helord längre ned.
+- Foton i områdes- och gatufiler får ingen beskrivning i v1. Titel, upphov, institution och länk till posten räcker.
+- Hosting: **GitHub Pages med två repon**. Appen i `tidslager`, zoombilderna i en egen repo (`tidslager-zoom`) med Pages, som skickar CORS-huvud så att service workern kan cacha dem. `enkel` får `lellehubo-ux.github.io/...`, inte `*.pages.dev`. Detaljer kvar till steg 1b och 7: `enkel` som egen repo eller under `/enkel/` med `base`, och att Pages på privat repo kräver betalplan. Sajten blir publik även om repot är privat. Privata data ligger aldrig i repot.
+- Kartmakarnas rättning väntar till steg 3. Rapporten markerar listan som preliminär och steg 3-testet ska täcka strängarna i Fables punkt 6.
+- Lelle lät byggsessionen avgöra Fables övriga punkter. Genomförda: Måste 1 (områden), 2 (flerordiga gatunamn), 3 (`types.ts`: `MapDetail`, `ListItem`, `AreaIndex`, `PagedList`, `fullDead`), Bör 4 (död huvudfil: `fullKind: 'unknown'` och `fullDead`), 5 (Okänt), 7 (testfil läser råfilen i `beforeAll`, verifierat utan råfil), 8 (`zoom` som filnamn, basadress i `src/`) och 9 (filantalet exkl. rapport.txt). Ej gjorda: 6 (steg 3), 10–14 (kan vänta; 11 aliasOf, 12 långa intervall och 13 tom `alt` tas upp i steg 2 och 5).
+- Avvikelse mot BYGGSEKVENS: flerordiga gatunamn behåller prefixet (Birger Jarlsgatan, Stora och Lilla Nygatan, S:t blir Sankt). Därför är kontrollen "Bältgatan = 26744 och 33237" ändrad till Bältgatan 26744 och **Lilla Bältgatan 33237**, eftersom källan skriver "Lilla Bältgatan" i post 33237. Vill Lelle ha tillbaka den gamla kontrollen kan `Lilla` tas bort från prefixlistan i `scripts/lib/streets.mjs`.
+
 ## 2026-11-27 – Steg 1 (tekniska val, ingen GRIND ännu)
 - Gatumatchning tillåter genitiv-s ("Valhallavägens allé"). Utan det blir kontrollsiffrorna 324 och 159 i stället för 326 och 160. Storabältgatan förblir egen gata, Bältgatan ger exakt posterna 26744 och 33237.
-- Områdesmönstren är strikta Unicode-helord, men stammarna `klarabergs`, `cityomr`, `citykärn`, `cityomvandl`, `citysaner`, `hötorg`, `brunkeberg` och `adolf fredrik` får fortsätta med bokstäver (`\p{L}*`). Annars missas "Hötorget". Genitiv och sammansättningar av områdesnamnen ("Östermalms", "Södermalmstorg") räknas inte med. Antalet står i `public/data/rapport.txt` som fråga till GRIND 2.
+- (Ersatt vid GRIND 2, se ovan.) Områdesmönstren var först strikta helord med enstaka stammar.
 - Råfilens `huvudfil` är delvis redan procentkodad. `safeUrl` avkodar före kodning så att inget dubbelkodas. Dubbelkodning gav fem falska 404 i första probe-körningen.
 - Listfiler (`omraden/*`, `gator/*`) delas i sidor under 400 KB (`<namn>-2.json`, `pages` i första filen). Hårda gränsen 500 KB testas.
 - Gator indexeras med minst 5 poster över alla typer. Gatufilerna innehåller bara poster med bild i typerna Karta, Foto, Bildkonst, Ritning.
 - Kartmakare: personer och institutioner slås ihop på normaliserat namn ("Bentzer, Alfred" = "Alfred Bentzer (1856-1915)"). Upphov "Okänd" ingår inte. Institutioner med olika stavning ("Stockholms stadsbyggnadskontor" och "Stockholms stads byggnadskontor") slås inte ihop automatiskt, det hör till kureringen i steg 4.
-- `public/data` blev 1 181 filer, ca 22 MB. Största filen 400 KB.
+- `public/data` blev 1 207 filer efter GRIND 2, ca 22 MB. Största filen 400 KB.
 
 ## 2026-11-19 – GRIND 1 (steg 0, Fable: GODKÄND MED ÄNDRINGAR)
 - Appnamn för `enkel`: **"Kartor"**. Det får plats under ikonen, så profilen behöver inget fält `shortName`.

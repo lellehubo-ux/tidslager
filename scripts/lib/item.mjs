@@ -36,6 +36,8 @@ export function toItem(post, { probe = {} } = {}) {
         ? 'image'
         : 'unknown'
     : null;
+  // A probed file that does not answer 200 is dead: never offer "open original", skip it in step 1b.
+  const dead = probed !== undefined && probed.status !== 200;
   return {
     id: post.id,
     type: post.typ,
@@ -48,7 +50,8 @@ export function toItem(post, { probe = {} } = {}) {
     description: post.beskrivning,
     thumb: safeUrl(post.bild),
     full,
-    fullKind: kindFromProbe ?? fullKind(full),
+    fullKind: dead ? 'unknown' : (kindFromProbe ?? fullKind(full)),
+    ...(dead ? { fullDead: true } : {}),
     ...(probed?.bytes ? { fullBytes: probed.bytes } : {}),
     alt: post.bild_alt,
     sourceUrl: post.url,

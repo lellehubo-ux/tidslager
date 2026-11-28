@@ -48,10 +48,11 @@ export interface Item {
   licence: string;
   description: string;         // verbatim from beskrivning, may be ''
   thumb: string;               // bild
-  zoom?: string;               // about 3000 px JPG rendered by scripts/rendera-kartor.mjs (maps only)
+  zoom?: string;               // file name "<id>.jpg" of the ~3000 px JPG from scripts/rendera-kartor.mjs (maps only); the host base URL is configured once in src/, never stored in the catalogue
   full: string;                // huvudfil, opened as original in a new tab, never in <img>
   fullKind: 'image' | 'pdf' | 'unknown';
   fullBytes?: number;          // from scripts/probe-files.mjs
+  fullDead?: boolean;          // probe answered something other than 200: no "open original", no zoom image
   alt: string;
   sourceUrl: string;
   areas: string[];             // area ids, e.g. 'gamla-stan'
@@ -69,6 +70,41 @@ export interface MapMaker {
   textRef?: string;
 }
 
+// kartor/<id>.json: the item plus the fields the source's citation rule and rights text need.
+export interface MapDetail extends Item {
+  citation: string;            // kallhanvisning
+  rights: string;              // rattigheter
+  licenceText: string;         // licens_text
+  documents: { url: string; name: string }[];
+  keywords: string[];          // sokord
+  places: string[];            // plats_ovriga
+  madeAt: string;              // skapad
+  publishedBy: string;         // utgiven_av
+  updated: string;             // uppdaterad
+}
+
+// List files (kartor.json, omraden/*, gator/*) carry items without description (SPEC §5).
+export type ListItem = Omit<Item, 'description'>;
+
+// omraden/<id>/index.json. Posts without a parsable year sit in the decade 'okand'.
+export interface AreaIndex {
+  id: string;
+  name: string;
+  pattern: string;
+  total: number;
+  decades: { decade: string; count: number; files: string[] }[]; // files relative to the area folder
+}
+
+// Long lists are split into pages under 400 KB: the first file holds `pages` (names of the others,
+// "<name>-2.json" ...), the other files hold only `items`.
+export interface PagedList {
+  items: ListItem[];
+  pages?: string[];            // first file only
+}
+export type DecadeList = PagedList & { decade: string };               // omraden/<id>/<decade>.json
+export type StreetList = PagedList & { slug: string; name: string; count: number }; // gator/<slug>.json
+
+/** @deprecated Replaced by AreaIndex; the catalogue does not list item ids per area. */
 export interface Area { id: string; name: string; pattern: string; itemIds: number[] }
 
 export interface StreetIndexEntry { slug: string; name: string; count: number; aliasOf?: string }

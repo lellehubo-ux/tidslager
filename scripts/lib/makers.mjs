@@ -22,7 +22,7 @@ function personName(raw) {
 /** @returns {{ key: string, name: string, kind: 'person' | 'institution', lived?: string } | null} */
 export function normaliseCreator(raw) {
   const text = raw.trim();
-  if (!text || /^okänd/i.test(text)) return null;
+  if (!text || /^okän[dt]/i.test(text)) return null;
   const years = text.match(YEARS);
   const bare = text.replace(YEARS, '').trim();
   const isPerson = Boolean(years) || (/^[^,]+,\s*[^,]+$/.test(bare) && !ORG_WORDS.test(bare));

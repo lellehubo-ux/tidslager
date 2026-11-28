@@ -1,49 +1,33 @@
 // Area patterns for v1 (BYGGSEKVENS steg 1). Matched as Unicode whole words against
 // titel, sokord, plats_kvarter, plats_ovriga and beskrivning. A post can belong to several areas.
-// Entries ending in \p{L}* are deliberate stems (e.g. "cityomr" -> "cityområdet").
+// Place names end in \p{L}* so that definite forms, genitives and compounds count as the same
+// place ("Riddarholmen", "Östermalms", "Södermalmstorg"). Decided at GRIND 2 (2026-11-27).
 import { wholeWordPattern } from './whole-word.mjs';
+
+const L = '\\p{L}*';
 
 export const AREAS = [
   {
     id: 'gamla-stan',
     name: 'Gamla stan',
-    pattern: 'gamla stan|staden mellan broarna|stadsholmen|riddarholm',
+    pattern: `gamla stan${L}|staden mellan broarna|stadsholmen${L}|riddarholm${L}`,
   },
   {
     id: 'sodermalm',
     name: 'Södermalm',
-    pattern:
-      'södermalm|katarina (församling|kyrka|kyrkogård|berget|hissen|bangata)|katarinavägen|katarinahissen|maria församling|maria magdalena|slussen|mariaberget',
+    pattern: `södermalm${L}|katarina (församling|kyrka|kyrkogård|berget|hissen|bangata)|katarinavägen${L}|katarinahissen${L}|maria församling|maria magdalena|slussen${L}|mariaberget${L}`,
   },
   {
     id: 'ostermalm',
     name: 'Östermalm',
-    pattern: 'östermalm|ladugårdsland|ladugårdsgärde|hedvig eleonora',
+    pattern: `östermalm${L}|ladugårdsland${L}|ladugårdsgärde${L}|hedvig eleonora`,
   },
   {
     id: 'city',
     name: 'City',
-    pattern:
-      'norrmalm|klara (församling|kyrka|sjö|strand|vattugränd|norra kyrkogata|södra kyrkogata)|klarabergs\\p{L}*|klarakvarteren|stockholm city|cityomr\\p{L}*|citykärn\\p{L}*|cityomvandl\\p{L}*|citysaner\\p{L}*|jakobs (kyrka|torg|gata|kyrkogård)|jakobsgatan|s:t jakob|adolf fredrik\\p{L}*|brunkeberg\\p{L}*|hötorg\\p{L}*',
+    pattern: `norrmalm${L}|klara (församling|kyrka|sjö|strand|vattugränd|norra kyrkogata|södra kyrkogata)|klarabergs${L}|klarakvarteren|stockholm city|cityomr${L}|citykärn${L}|cityomvandl${L}|citysaner${L}|jakobs (kyrka|torg|gata|kyrkogård)|jakobsgatan${L}|s:t jakob|adolf fredrik${L}|brunkeberg${L}|hötorg${L}`,
   },
 ];
-
-// Diagnostics only: prefix matches ("Östermalms", "Södermalmstorg", "Gamla stans") that the strict
-// whole-word patterns above miss. Reported at GRIND 2 so Lelle can decide whether to widen them.
-export const LOOSE_PATTERNS = {
-  'gamla-stan': 'gamla stan|riddarholm|stadsholmen',
-  sodermalm: 'södermalm',
-  ostermalm: 'östermalm',
-  city: 'norrmalm',
-};
-const LOOSE = Object.entries(LOOSE_PATTERNS).map(([id, source]) => [id, new RegExp(`(?<![\\p{L}\\p{N}])(?:${source})\\p{L}+`, 'iu')]);
-
-/** @returns {string[]} area ids whose names occur only in a longer form (genitive or compound) */
-export function looseAreasOf(post) {
-  const texts = areaHaystacks(post).filter(Boolean);
-  const strict = new Set(areasOf(post));
-  return LOOSE.filter(([id, regex]) => !strict.has(id) && texts.some((text) => regex.test(text))).map(([id]) => id);
-}
 
 const COMPILED = AREAS.map((area) => ({ ...area, regex: wholeWordPattern(area.pattern) }));
 

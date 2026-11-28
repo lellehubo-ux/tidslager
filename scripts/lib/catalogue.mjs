@@ -1,5 +1,5 @@
 // Pure catalogue builder: raw posts in, in-memory catalogue out. build-data.mjs does the file writing.
-import { AREAS, looseAreasOf } from './areas.mjs';
+import { AREAS } from './areas.mjs';
 import { IMAGE_TYPES, toDetail, toItem, toListItem } from './item.mjs';
 import { buildMakers } from './makers.mjs';
 import { MIN_STREET_POSTS, streetsOf } from './streets.mjs';
@@ -72,12 +72,6 @@ export function buildCatalogue(posts, { probe = {} } = {}) {
     streetIndex,
     streetPosts,
     streets,
-    looseExtra: Object.fromEntries(
-      AREAS.map((a) => {
-        const extra = items.filter(({ post }) => looseAreasOf(post).includes(a.id));
-        return [a.id, { all: extra.length, maps: extra.filter(({ post }) => post.typ === 'Karta').length }];
-      }),
-    ),
     // Maps per area over all five fields, independent of whether they have an image.
     mapsPerArea: Object.fromEntries(AREAS.map((a) => [a.id, maps.filter(({ item }) => item.areas.includes(a.id)).length])),
   };

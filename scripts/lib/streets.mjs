@@ -1,8 +1,10 @@
 // Street extraction from titel, plats_ovriga and beskrivning. Names are whole capitalised words
 // ending in a street suffix (optional genitive -s, "Valhallavägens allé"), so "Storabältgatan" is its own street and never counts as "Bältgatan".
+// An optional leading word is part of the name ("Birger Jarlsgatan", "Stora Nygatan", "S:t Paulsgatan").
 const SUFFIXES = 'gatan|vägen|gränd|torget|backen|plan|bron|kajen';
+const PREFIXES = 'S:ta?|Sankt|Stora|Lilla|Norra|Södra|Östra|Västra|Gamla|Nya|Mäster|Birger|Övre|Nedre';
 const STREET = new RegExp(
-  `(?<![\\p{L}\\p{N}])(\\p{Lu}[\\p{L}]+(?:${SUFFIXES}))s?(?![\\p{L}\\p{N}])`,
+  `(?<![\\p{L}\\p{N}])((?:(?:${PREFIXES})\\s+)?\\p{Lu}[\\p{L}]+(?:${SUFFIXES}))s?(?![\\p{L}\\p{N}])`,
   'gu',
 );
 
@@ -29,7 +31,8 @@ export function streetsOf(post) {
   const texts = [post.titel, ...(post.plats_ovriga ?? []), post.beskrivning].filter(Boolean);
   const found = new Map();
   for (const text of texts) {
-    for (const [, name] of text.matchAll(STREET)) {
+    for (const [, matched] of text.matchAll(STREET)) {
+      const name = matched.replace(/\s+/g, ' ').replace(/^S:ta?\s/, 'Sankt ');
       if (NOT_STREETS.has(name.toLowerCase())) continue;
       const slug = slugify(name);
       if (!found.has(slug)) found.set(slug, name);

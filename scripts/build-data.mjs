@@ -74,7 +74,7 @@ function main() {
   const sizes = files.map((file) => ({ name: relative(outDir, file).replaceAll('\\', '/'), bytes: statSync(file).size }));
   const largestFile = sizes.reduce((max, file) => (file.bytes > max.bytes ? file : max), sizes[0]);
   const report = buildReport(catalogue, {
-    fileCount: sizes.length + 1,
+    fileCount: sizes.length,
     totalBytes: sizes.reduce((sum, file) => sum + file.bytes, 0),
     largestFile,
     probeCount: Object.keys(probe).length,

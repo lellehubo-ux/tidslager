@@ -4,7 +4,8 @@ const CONTROL_STREETS = {
   artillerigatan: 160,
   eriksbergsgatan: 34,
   kattgrand: 9,
-  baltgatan: 2,
+  baltgatan: 1,
+  'lilla-baltgatan': 1,
 };
 
 function countBy(list, key) {
@@ -36,12 +37,6 @@ export function buildReport(catalogue, { fileCount, totalBytes, largestFile, pro
     ),
   );
 
-  out.push('', 'Frågor till GRIND 2: träffar som missas av strikt helord (bara genitiv eller sammansättning, t.ex. "Östermalms", "Södermalmstorg")');
-  for (const area of areas) {
-    const extra = catalogue.looseExtra[area.id];
-    out.push(`  ${area.name}: ${extra.all} poster, varav ${extra.maps} kartor, kommer inte med`);
-  }
-
   out.push('', 'Kontrollgator (förväntat i parentes)');
   for (const [slug, expected] of Object.entries(CONTROL_STREETS)) {
     const count = catalogue.streetPosts.get(slug) ?? 0;
@@ -59,8 +54,9 @@ export function buildReport(catalogue, { fileCount, totalBytes, largestFile, pro
 
   out.push('', `Kartmakare: ${makers.length} (${makers.filter((m) => m.kind === 'person').length} personer, ${makers.filter((m) => m.kind === 'institution').length} institutioner)`);
   for (const maker of makers.slice(0, 15)) out.push(`  ${String(maker.mapIds.length).padStart(4)}  ${maker.name} [${maker.kind}]`);
-  const okand = maps.filter(({ detail }) => /^okänd/i.test(detail.creator)).length;
-  out.push(`  Kartor med upphov "Okänd": ${okand} (ingår inte bland kartmakarna)`);
+  const okand = maps.filter(({ detail }) => /^okän[dt]/i.test(detail.creator)).length;
+  out.push(`  Kartor med upphov "Okänd" eller "Okänt": ${okand} (ingår inte bland kartmakarna)`);
+  out.push('  OBS: kartmakarlistan är preliminär. Namnnormaliseringen färdigställs i steg 3.');
 
   if (probeCount === 0) {
     out.push('', 'Huvudfiler: ingen probe-körning ännu (kör npm run probe:files). fullKind kommer från filändelse.');
@@ -73,6 +69,6 @@ export function buildReport(catalogue, { fileCount, totalBytes, largestFile, pro
     }
   }
 
-  out.push('', `Filer i public/data: ${fileCount}, totalt ${(totalBytes / 1024 / 1024).toFixed(1)} MB. Största fil: ${largestFile.name} (${(largestFile.bytes / 1024).toFixed(0)} KB, gräns 500 KB).`);
+  out.push('', `Filer i public/data (exkl. rapport.txt): ${fileCount}, totalt ${(totalBytes / 1024 / 1024).toFixed(1)} MB. Största fil: ${largestFile.name} (${(largestFile.bytes / 1024).toFixed(0)} KB, gräns 500 KB).`);
   return out.join('\n') + '\n';
 }

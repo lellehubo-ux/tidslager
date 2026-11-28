@@ -1,10 +1,10 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { areasOf } from './areas.mjs';
 import { buildCatalogue } from './catalogue.mjs';
-import { safeUrl } from './item.mjs';
+import { safeUrl, toItem } from './item.mjs';
 import { buildMakers, normaliseCreator, splitCreators } from './makers.mjs';
 import { slugify, streetsOf } from './streets.mjs';
 
@@ -24,6 +24,12 @@ describe('streetsOf', () => {
   it('accepts a genitive -s and keeps the nominative name', () => {
     expect([...streetsOf(post({ beskrivning: 'i Valhallavägens allé' })).values()]).toEqual(['Valhallavägen']);
   });
+  it('keeps a leading name word as part of the street', () => {
+    expect([...streetsOf(post({ titel: 'Birger Jarlsgatan 12' })).keys()]).toEqual(['birger-jarlsgatan']);
+    expect([...streetsOf(post({ titel: 'Stora Nygatan och Lilla Nygatan' })).keys()]).toEqual(['stora-nygatan', 'lilla-nygatan']);
+    expect([...streetsOf(post({ titel: 'Norra Bantorget' })).keys()]).toEqual(['norra-bantorget']);
+    expect([...streetsOf(post({ titel: 'S:t Paulsgatan' })).values()]).toEqual(['Sankt Paulsgatan']);
+  });
   it('ignores generic planning words and lower-case words', () => {
     expect(streetsOf(post({ titel: 'Detaljplan för kvarteret, en plan och en bron' })).size).toBe(0);
   });
@@ -42,14 +48,34 @@ describe('safeUrl', () => {
   });
 });
 
+describe('toItem', () => {
+  const raw = { id: 27670, typ: 'Karta', titel: 'x', tid: '1729', skapad: '', huvudfil: 'https://x.se/1729nr_ordning.jpg', bild: '', plats_kvarter: [], plats_ovriga: [], sokord: [], beskrivning: '' };
+  it('marks a dead main file instead of trusting the file extension', () => {
+    const item = toItem(raw, { probe: { 27670: { status: 404, contentType: '' } } });
+    expect(item.fullKind).toBe('unknown');
+    expect(item.fullDead).toBe(true);
+  });
+  it('uses the probed content type for a live file', () => {
+    const item = toItem(raw, { probe: { 27670: { status: 200, contentType: 'image/jpeg', bytes: 5 } } });
+    expect(item).toMatchObject({ fullKind: 'image', fullBytes: 5 });
+    expect(item.fullDead).toBeUndefined();
+  });
+});
+
 describe('areasOf', () => {
   it('matches whole words, also after å/ä/ö boundaries, in any of the five fields', () => {
     expect(areasOf(post({ beskrivning: 'Bilden är tagen på Östermalm.' }))).toEqual(['ostermalm']);
     expect(areasOf(post({ plats_ovriga: ['Slussen'] }))).toEqual(['sodermalm']);
     expect(areasOf(post({ sokord: ['Riddarholm'], titel: 'Hötorget' }))).toEqual(['gamla-stan', 'city']);
   });
-  it('does not match inside longer words', () => {
-    expect(areasOf(post({ titel: 'Södermalmsgatan' }))).toEqual([]);
+  it('takes definite forms, genitives and compounds of place names', () => {
+    expect(areasOf(post({ titel: 'Riddarholmen' }))).toEqual(['gamla-stan']);
+    expect(areasOf(post({ titel: 'Ladugårdslandet' }))).toEqual(['ostermalm']);
+    expect(areasOf(post({ titel: 'Södermalmsgatan' }))).toEqual(['sodermalm']);
+    expect(areasOf(post({ beskrivning: 'Östermalms saluhall' }))).toEqual(['ostermalm']);
+  });
+  it('does not match place names that only end a longer word', () => {
+    expect(areasOf(post({ titel: 'Nyöstermalm' }))).toEqual([]);
   });
 });
 
@@ -76,8 +102,13 @@ describe('makers', () => {
 });
 
 describe.skipIf(!existsSync(rawPath))('real data (data/raw/poster.jsonl)', () => {
-  const posts = readFileSync(rawPath, 'utf8').split('\n').filter(Boolean).map((line) => JSON.parse(line));
-  const catalogue = buildCatalogue(posts);
+  // Read in beforeAll: the describe factory also runs on machines without the 66 MB raw file.
+  let posts: Array<{ id: number }> = [];
+  let catalogue: ReturnType<typeof buildCatalogue>;
+  beforeAll(() => {
+    posts = readFileSync(rawPath, 'utf8').split('\n').filter(Boolean).map((line) => JSON.parse(line));
+    catalogue = buildCatalogue(posts as never);
+  });
 
   it('has 476 maps', () => {
     expect(catalogue.maps).toHaveLength(476);
@@ -88,10 +119,12 @@ describe.skipIf(!existsSync(rawPath))('real data (data/raw/poster.jsonl)', () =>
     expect(count('artillerigatan')).toBe(160);
     expect(count('eriksbergsgatan')).toBe(34);
     expect(count('kattgrand')).toBe(9);
-    expect(count('baltgatan')).toBe(2);
+    expect(count('baltgatan')).toBe(1);
+    expect(count('lilla-baltgatan')).toBe(1);
   });
-  it('Bältgatan is exactly posts 26744 and 33237, never Storabältgatan', () => {
-    const ids = posts.filter((p) => streetsOf(p).has('baltgatan')).map((p) => p.id).sort((a, b) => a - b);
+  it('Bältgatan is post 26744, Lilla Bältgatan is 33237, never Storabältgatan', () => {
+    const idsOf = (slug: string) => posts.filter((p) => streetsOf(p).has(slug)).map((p) => p.id).sort((a, b) => a - b);
+    const ids = [...idsOf('baltgatan'), ...idsOf('lilla-baltgatan')];
     expect(ids).toEqual([26744, 33237]);
     expect(ids).not.toContain(7552);
     expect(ids).not.toContain(7574);
