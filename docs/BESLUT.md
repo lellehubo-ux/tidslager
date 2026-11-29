@@ -3,12 +3,12 @@
 Svar vid varje GRIND, nyast överst.
 
 ## 2026-11-29 – Steg 2 (tekniska val, ingen GRIND)
-- Bildtest på localhost: Stockholmskällans bilder (302 → sklivedata.blob.core.windows.net) saknar CORS-huvud på första hoppet. Med  blockerades bilden, utan det laddas den (bekräftat av Lelle i webbläsare). Därför laddas miniatyrer utan  och zoombilderna (github.io, CORS ) med.
-- Avvikelse från BYGGSEKVENS steg 2:  tas inte bort ur  för , eftersom miniatyrerna måste cachas som opaka svar. Cachen är begränsad till 100 poster (opaka poster räknas som stora i Chromes kvot). Zoombilderna har egen cache  med bara status 200.
-- Jost är självhostad via  i stället för Google Fonts (fungerar offline, ingen extern begäran).
+- Bildtest på localhost: Stockholmskällans bilder (302 → sklivedata.blob.core.windows.net) saknar CORS-huvud på första hoppet. Med `crossOrigin="anonymous"` blockerades bilden, utan det laddas den (bekräftat av Lelle i webbläsare). Därför laddas miniatyrer utan `crossOrigin` och zoombilderna (github.io, CORS `*`) med.
+- Avvikelse från BYGGSEKVENS steg 2: `0` tas inte bort ur `cacheableResponse` för cachen `bilder`, eftersom miniatyrerna måste cachas som opaka svar. Cachen är begränsad till 100 poster (opaka poster räknas som stora i Chromes kvot). Zoombilderna har egen cache `zoom` med bara status 200.
+- Jost är självhostad via `@fontsource-variable/jost` i stället för Google Fonts (fungerar offline, ingen extern begäran).
 - Deploy: två publika repon, ett per bygge (Lelles val 2026-11-28).
-- Dagens tidsresa: tre provberättelser i , alla , syns bara i dev tills Lelle godkänner.
-- Profilerna fick fältet  (manifest och meta description).
+- Dagens tidsresa: tre provberättelser i `content/dagens/`, alla `approved: false`, syns bara i dev tills Lelle godkänner.
+- Profilerna fick fältet `description` (manifest och meta description).
 
 ## 2026-11-28 – Steg 1b (tekniska val, ingen GRIND)
 - Verktyg: Poppler (`pdftoppm`) renderar första sidan av PDF-kartorna till JPG (kvalitet 80, längsta sida 3000 px). `ffmpeg` skalar ned JPG/PNG över 3000 px. JPG som redan är högst 3000 px kopieras orörda, utan omkodning. Inga nya npm-beroenden.
