@@ -2,6 +2,14 @@
 
 Svar vid varje GRIND, nyast överst.
 
+## 2026-11-29 – Steg 2 (tekniska val, ingen GRIND)
+- Bildtest på localhost: Stockholmskällans bilder (302 → sklivedata.blob.core.windows.net) saknar CORS-huvud på första hoppet. Med  blockerades bilden, utan det laddas den (bekräftat av Lelle i webbläsare). Därför laddas miniatyrer utan  och zoombilderna (github.io, CORS ) med.
+- Avvikelse från BYGGSEKVENS steg 2:  tas inte bort ur  för , eftersom miniatyrerna måste cachas som opaka svar. Cachen är begränsad till 100 poster (opaka poster räknas som stora i Chromes kvot). Zoombilderna har egen cache  med bara status 200.
+- Jost är självhostad via  i stället för Google Fonts (fungerar offline, ingen extern begäran).
+- Deploy: två publika repon, ett per bygge (Lelles val 2026-11-28).
+- Dagens tidsresa: tre provberättelser i , alla , syns bara i dev tills Lelle godkänner.
+- Profilerna fick fältet  (manifest och meta description).
+
 ## 2026-11-28 – Steg 1b (tekniska val, ingen GRIND)
 - Verktyg: Poppler (`pdftoppm`) renderar första sidan av PDF-kartorna till JPG (kvalitet 80, längsta sida 3000 px). `ffmpeg` skalar ned JPG/PNG över 3000 px. JPG som redan är högst 3000 px kopieras orörda, utan omkodning. Inga nya npm-beroenden.
 - Resultat: 475 av 476 kartor har zoombild, 440 MB i `data/zoom/` (största filen 4,4 MB). Post 27670 (död huvudfil) hoppas över. Inget misslyckades. 20 bilder är under 1 000 px långsida eftersom originalen är små. Kartan visas då i originalstorlek, utan uppskalning.

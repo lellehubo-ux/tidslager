@@ -1,12 +1,26 @@
 {
   "id": "enkel",
   "appName": "Kartor",
+  "description": "Gamla kartor över Stockholm att bläddra i och titta närmare på.",
   "modes": {
-    "da-och-nu": ["tidslinje"],
-    "arkivet": ["kartboken", "kartmakarna"],
-    "mitt-stockholm": ["mina-gator", "slakten"]
+    "da-och-nu": [
+      "tidslinje"
+    ],
+    "arkivet": [
+      "kartboken",
+      "kartmakarna"
+    ],
+    "mitt-stockholm": [
+      "mina-gator",
+      "slakten"
+    ]
   },
-  "homeButtons": ["kartboken", "tidslinje", "kartmakarna", "mitt-stockholm"],
+  "homeButtons": [
+    "kartboken",
+    "tidslinje",
+    "kartmakarna",
+    "mitt-stockholm"
+  ],
   "features": {
     "geolocation": false,
     "editOwnPlaces": false,
@@ -18,5 +32,10 @@
   "textScale": 1.25,
   "navigation": "big-buttons",
   "allowedLicences": "all",
-  "defaultAreas": ["gamla-stan", "sodermalm", "ostermalm", "city"]
+  "defaultAreas": [
+    "gamla-stan",
+    "sodermalm",
+    "ostermalm",
+    "city"
+  ]
 }

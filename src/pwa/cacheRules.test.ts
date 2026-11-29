@@ -1,20 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import { CATALOGUE_PATTERN, IMAGE_HOST_PATTERN } from './cacheRules';
+import { CATALOGUE_PATTERN, SOURCE_IMAGE_PATTERN, ZOOM_IMAGE_PATTERN } from './cacheRules';
 
-describe('IMAGE_HOST_PATTERN', () => {
+describe('SOURCE_IMAGE_PATTERN', () => {
   it.each([
     'https://stockholmskallan.stockholm.se/contentfiles/x.jpg',
     'https://sklivedata.blob.core.windows.net/x.jpg',
   ])('matches %s', (url) => {
-    expect(IMAGE_HOST_PATTERN.test(url)).toBe(true);
+    expect(SOURCE_IMAGE_PATTERN.test(url)).toBe(true);
   });
 
   it.each([
     'https://stockholmskallan.stockholm.se.example/x.jpg',
     'http://stockholmskallan.stockholm.se/x.jpg',
+    'https://lellehubo-ux.github.io/tidslager-zoom/92.jpg',
     'https://example.com/https://sklivedata.blob.core.windows.net/x.jpg',
   ])('does not match %s', (url) => {
-    expect(IMAGE_HOST_PATTERN.test(url)).toBe(false);
+    expect(SOURCE_IMAGE_PATTERN.test(url)).toBe(false);
   });
 });
 
@@ -27,5 +28,12 @@ describe('CATALOGUE_PATTERN', () => {
   it('does not match app assets', () => {
     expect(CATALOGUE_PATTERN.test('https://app.example/assets/index.js')).toBe(false);
     expect(CATALOGUE_PATTERN.test('https://app.example/manifest.webmanifest')).toBe(false);
+  });
+});
+
+describe('ZOOM_IMAGE_PATTERN', () => {
+  it('matches only the zoom repo', () => {
+    expect(ZOOM_IMAGE_PATTERN.test('https://lellehubo-ux.github.io/tidslager-zoom/92.jpg')).toBe(true);
+    expect(ZOOM_IMAGE_PATTERN.test('https://lellehubo-ux.github.io/other-repo/x.jpg')).toBe(false);
   });
 });

@@ -141,6 +141,7 @@ export type FeatureId = 'geolocation' | 'editOwnPlaces' | 'print' | 'import' | '
 export interface Profile {
   id: 'standard' | 'enkel' | string;
   appName: string;
+  description: string;         // manifest and <meta name="description">
   modes: Partial<Record<ModeId, BranchId[]>>;
   homeButtons: Array<ModeId | BranchId>; // enkel: ['kartboken','tidslinje','kartmakarna','mitt-stockholm'], standard: []
   features: Record<FeatureId, boolean>;  // enkel: editOwnPlaces false, geolocation false

@@ -1,0 +1,19 @@
+// Runtime validation of the profile JSON. A typo in profiles/*.json should fail loudly at start-up.
+import type { Profile } from '../types';
+
+const NAVIGATION = ['bottom-tabs', 'big-buttons'];
+
+export function assertProfile(value: unknown): Profile {
+  const p = value as Partial<Profile> | null;
+  if (!p || typeof p !== 'object') throw new Error('Profile is not an object');
+  if (typeof p.id !== 'string' || !p.id) throw new Error('Profile.id is missing');
+  if (typeof p.appName !== 'string' || !p.appName.trim()) throw new Error(`Profile ${p.id}: appName is missing`);
+  if (typeof p.description !== 'string' || !p.description.trim()) throw new Error(`Profile ${p.id}: description is missing`);
+  if (!p.modes || typeof p.modes !== 'object') throw new Error(`Profile ${p.id}: modes is missing`);
+  if (!Array.isArray(p.homeButtons)) throw new Error(`Profile ${p.id}: homeButtons must be an array`);
+  if (!p.features || typeof p.features !== 'object') throw new Error(`Profile ${p.id}: features is missing`);
+  if (typeof p.textScale !== 'number' || p.textScale < 1) throw new Error(`Profile ${p.id}: textScale must be a number >= 1`);
+  if (!p.navigation || !NAVIGATION.includes(p.navigation)) throw new Error(`Profile ${p.id}: unknown navigation "${p.navigation}"`);
+  if (p.navigation === 'big-buttons' && p.homeButtons.length === 0) throw new Error(`Profile ${p.id}: big-buttons needs homeButtons`);
+  return p as Profile;
+}

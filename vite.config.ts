@@ -5,16 +5,18 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { resolveProfileId } from './src/profile/resolveProfileId.ts';
-import { CATALOGUE_PATTERN, IMAGE_HOST_PATTERN, PRECACHED_CATALOGUE } from './src/pwa/cacheRules.ts';
+import { CATALOGUE_PATTERN, PRECACHED_CATALOGUE, SOURCE_IMAGE_PATTERN, ZOOM_IMAGE_PATTERN } from './src/pwa/cacheRules.ts';
 
 // The Vite mode selects the profile: `--mode enkel` builds the gift version,
 // everything else builds standard. No .env files are used; the app has no secrets.
 export default defineConfig(({ mode }) => {
   const profileId = resolveProfileId(mode);
   const profilePath = fileURLToPath(new URL(`./profiles/${profileId}.json`, import.meta.url));
-  const profile = JSON.parse(readFileSync(profilePath, 'utf8')) as { appName: string };
+  const profile = JSON.parse(readFileSync(profilePath, 'utf8')) as { appName: string; description: string };
 
   return {
+    // Relative base: the app is served from a repo sub-path on GitHub Pages and uses hash routes.
+    base: './',
     resolve: {
       alias: { '@profile': profilePath },
     },
@@ -26,13 +28,15 @@ export default defineConfig(({ mode }) => {
       react(),
       {
         name: 'profile-html-title',
-        transformIndexHtml: (html: string) => html.replace('%APP_NAME%', profile.appName),
+        transformIndexHtml: (html: string) =>
+          html.replace('%APP_NAME%', profile.appName).replace('%APP_DESCRIPTION%', profile.description),
       },
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['icon.svg'],
         manifest: {
+          id: profileId,
           name: profile.appName,
+          description: profile.description,
           short_name: profile.appName,
           lang: 'sv',
           start_url: '.',
@@ -47,16 +51,25 @@ export default defineConfig(({ mode }) => {
         },
         workbox: {
           // App shell plus catalogue index files. Other catalogue files are cached on first use.
-          globPatterns: ['*.{js,css,html,svg,png}', 'assets/**/*.{js,css,svg,png}', ...PRECACHED_CATALOGUE],
+          globPatterns: ['*.{js,css,html,svg,png}', 'assets/**/*.{js,css,svg,png,woff2}', ...PRECACHED_CATALOGUE],
           runtimeCaching: [
             {
-              urlPattern: IMAGE_HOST_PATTERN,
+              urlPattern: SOURCE_IMAGE_PATTERN,
               handler: 'CacheFirst',
               options: {
                 cacheName: 'bilder',
-                expiration: { maxEntries: 300, maxAgeSeconds: 60 * 60 * 24 * 60 },
-                // 0 (opaque) stays until step 2 confirms images load with crossOrigin="anonymous".
+                // Opaque (0): the source sends no CORS headers. Kept small because Chrome counts opaque entries as large.
+                expiration: { maxEntries: 100, maxAgeSeconds: 60 * 60 * 24 * 60 },
                 cacheableResponse: { statuses: [0, 200] },
+              },
+            },
+            {
+              urlPattern: ZOOM_IMAGE_PATTERN,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'zoom',
+                expiration: { maxEntries: 40, maxAgeSeconds: 60 * 60 * 24 * 60 },
+                cacheableResponse: { statuses: [200] },
               },
             },
             {

@@ -1,11 +1,31 @@
 {
   "id": "standard",
   "appName": "Tidslager",
+  "description": "Historiska kartor, bilder och texter från Stockholm, från 1625 till i dag.",
   "modes": {
-    "har": ["bilder-harifran", "kartan-under-fotterna", "promenader", "pa-vag-forbi"],
-    "da-och-nu": ["tidslinje", "tona", "forsvunnet"],
-    "arkivet": ["kartboken", "kartmakarna", "kartdetektiven", "utskrift"],
-    "mitt-stockholm": ["mina-gator", "slakten", "minnen", "sparat"]
+    "har": [
+      "bilder-harifran",
+      "kartan-under-fotterna",
+      "promenader",
+      "pa-vag-forbi"
+    ],
+    "da-och-nu": [
+      "tidslinje",
+      "tona",
+      "forsvunnet"
+    ],
+    "arkivet": [
+      "kartboken",
+      "kartmakarna",
+      "kartdetektiven",
+      "utskrift"
+    ],
+    "mitt-stockholm": [
+      "mina-gator",
+      "slakten",
+      "minnen",
+      "sparat"
+    ]
   },
   "homeButtons": [],
   "features": {
@@ -19,5 +39,10 @@
   "textScale": 1,
   "navigation": "bottom-tabs",
   "allowedLicences": "all",
-  "defaultAreas": ["gamla-stan", "sodermalm", "ostermalm", "city"]
+  "defaultAreas": [
+    "gamla-stan",
+    "sodermalm",
+    "ostermalm",
+    "city"
+  ]
 }
