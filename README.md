@@ -5,8 +5,8 @@ Tidslager – historiska lager över Stockholm (PWA).
 Byggena läggs ut på GitHub Pages i två publika repon: `tidslager-app` (standard) och `tidslager-enkel` (enkel). Källkoden ligger i det här repot.
 
 ```powershell
-.scriptsdeploy.ps1            # båda byggena
-.scriptsdeploy.ps1 -Only enkel
+.\scripts\deploy.ps1            # båda byggena
+.\scripts\deploy.ps1 -Only enkel
 ```
 
 Skriptet kör testerna, bygger, klonar deploy-repot och pushar en vanlig commit (aldrig force). Sajten är uppe cirka en minut efter pushen.
