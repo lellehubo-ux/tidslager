@@ -1,13 +1,14 @@
+import { useEffect } from 'react';
 import { BackButton } from './nav/BackButton';
 import { BottomTabs } from './nav/BottomTabs';
 import { branchLabel, modeLabel } from './nav/labels';
 import { backPath, modeOfBranch } from './nav/routes';
 import { useRoute } from './nav/useRoute';
 import { profile } from './profile';
-import { BranchPlaceholder } from './screens/BranchPlaceholder';
+import { BranchScreen } from './screens/BranchScreen';
 import { Home } from './screens/Home';
 import { ModeScreen } from './screens/ModeScreen';
-import type { ModeId } from './types';
+import type { BranchId, ModeId } from './types';
 
 // App shell: header row, one screen, and navigation as the profile prescribes.
 export function App() {
@@ -21,17 +22,21 @@ export function App() {
   let screen = <Home />;
   if (mode && branch) {
     title = branchLabel(branch);
-    screen = <BranchPlaceholder />;
+    screen = <BranchScreen branch={branch as BranchId} rest={route.slice(2)} />;
   } else if (mode) {
     title = modeLabel(mode);
     screen = <ModeScreen mode={mode} />;
   }
 
+  // A new screen starts at the top, as a page load would.
+  const routeKey = route.join('/');
+  useEffect(() => window.scrollTo(0, 0), [routeKey]);
+
   const atHome = !mode;
   return (
     <div className="shell">
       <header className="app-header">
-        {!atHome && <BackButton to={backPath(profile, route.slice(0, branch ? 2 : 1))} />}
+        {!atHome && <BackButton to={backPath(profile, branch ? route : route.slice(0, 1))} />}
         <h1>{title}</h1>
       </header>
       <main id="main">{screen}</main>

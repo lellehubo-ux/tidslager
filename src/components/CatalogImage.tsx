@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { TransformComponent, TransformWrapper } from 'react-zoom-pan-pinch';
 import { zoomUrl } from '../config';
 import { t } from '../i18n/t';
 
@@ -6,6 +7,8 @@ interface Props {
   thumb: string;
   zoom?: string;
   alt: string;
+  // Map view: pinch zoom plus visible buttons, so zooming never depends on a gesture (enkel rule).
+  zoomable?: boolean;
 }
 
 type Phase = 'thumb' | 'zoom';
@@ -14,7 +17,7 @@ type Phase = 'thumb' | 'zoom';
 // Only the zoom image uses crossOrigin="anonymous" (its host sends CORS headers, so the service worker caches real responses).
 // Stockholmskällan thumbnails redirect (302) without CORS headers, so they must load without crossOrigin or the browser blocks them.
 // A failed thumbnail shows a friendly text, never an empty box.
-export function CatalogImage({ thumb, zoom, alt }: Props) {
+export function CatalogImage({ thumb, zoom, alt, zoomable = false }: Props) {
   const [phase, setPhase] = useState<Phase>('thumb');
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -48,7 +51,7 @@ export function CatalogImage({ thumb, zoom, alt }: Props) {
   }
 
   const src = phase === 'zoom' && zoom ? zoomUrl(zoom) : thumb;
-  return (
+  const image = (
     <img
       className="catalog-image"
       key={attempt}
@@ -61,5 +64,22 @@ export function CatalogImage({ thumb, zoom, alt }: Props) {
         else setFailed(true);
       }}
     />
+  );
+
+  if (!zoomable) return image;
+  return (
+    <TransformWrapper minScale={1} maxScale={8} doubleClick={{ mode: 'zoomIn' }}>
+      {({ zoomIn, zoomOut, resetTransform }) => (
+        <div className="zoom-view">
+          <div className="zoom-controls">
+            <button type="button" className="action-button" onClick={() => zoomIn()}>{t('zoom.in')}</button>
+            <button type="button" className="action-button" onClick={() => zoomOut()}>{t('zoom.out')}</button>
+            <button type="button" className="action-button" onClick={() => resetTransform()}>{t('zoom.reset')}</button>
+          </div>
+          <TransformComponent wrapperClass="zoom-frame" contentClass="zoom-content">{image}</TransformComponent>
+          <p className="meta">{t('zoom.hint')}</p>
+        </div>
+      )}
+    </TransformWrapper>
   );
 }

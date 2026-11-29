@@ -221,3 +221,103 @@ main {
   font-weight: 500;
   cursor: pointer;
 }
+
+/* Kartboken and Kartmakarna */
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+
+.chip {
+  min-height: var(--touch-target);
+  padding: 0 1.25rem;
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-accent);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.map-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.map-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: var(--touch-target);
+  padding: 0.5rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.map-row img {
+  flex: none;
+  width: 6rem;
+  height: 6rem;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--color-paper);
+}
+
+.map-row-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.map-row-year {
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.map-row-title {
+  font-weight: 500;
+}
+
+.institution {
+  margin-top: 1.5rem;
+}
+
+/* Pinch zoom frame: the map stays inside it, page scroll works outside it. */
+.zoom-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.zoom-frame {
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--color-paper);
+}
+
+.original-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.zoom-content {
+  width: 100%;
+}
