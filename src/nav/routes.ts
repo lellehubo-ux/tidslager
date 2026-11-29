@@ -25,3 +25,11 @@ export function pathFor(profile: Profile, id: string): string | undefined {
   const mode = modeOfBranch(profile, id);
   return mode ? `/${mode}/${id}` : undefined;
 }
+
+// Where Back leads. A branch that has its own home button goes straight to the start screen,
+// so the user never lands on a middle screen they have not seen. Reads the profile; no profile id checks.
+export function backPath(profile: Profile, segments: string[]): string {
+  const current = segments[segments.length - 1];
+  if (current && (profile.homeButtons as string[]).includes(current)) return '/';
+  return parentPath(segments);
+}

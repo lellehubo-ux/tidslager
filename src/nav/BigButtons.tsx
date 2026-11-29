@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { t } from '../i18n/t';
 import { profile } from '../profile';
 import { homeButtonLabel } from './labels';
 import { pathFor } from './routes';
@@ -15,7 +16,7 @@ export function BigButtons() {
   );
 
   return (
-    <nav className="big-buttons">
+    <nav className="big-buttons" aria-label={t('nav.main')}>
       {buttons.map(({ id, path }) => (
         <a key={id} className="big-button" href={`#${path}`}>
           {homeButtonLabel(id)}

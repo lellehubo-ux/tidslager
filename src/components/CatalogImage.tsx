@@ -17,6 +17,7 @@ type Phase = 'thumb' | 'zoom';
 export function CatalogImage({ thumb, zoom, alt }: Props) {
   const [phase, setPhase] = useState<Phase>('thumb');
   const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     setPhase('thumb');
@@ -25,18 +26,24 @@ export function CatalogImage({ thumb, zoom, alt }: Props) {
     // Preload the large image and swap only when it is ready; a failure keeps the thumbnail.
     const preload = new Image();
     preload.crossOrigin = 'anonymous';
-    preload.onload = () => setPhase('zoom');
+    preload.onload = () => {
+      setPhase('zoom');
+      setFailed(false); // the zoom image loaded even though the thumbnail did not
+    };
     preload.src = zoomUrl(zoom);
     return () => {
       preload.onload = null;
     };
-  }, [thumb, zoom]);
+  }, [thumb, zoom, attempt]);
 
   if (failed) {
     return (
-      <p className="image-error" role="status">
-        {t('image.error')}
-      </p>
+      <div className="image-error" role="alert">
+        <p>{t('image.error')}</p>
+        <button type="button" className="action-button" onClick={() => setAttempt((n) => n + 1)}>
+          {t('action.retry')}
+        </button>
+      </div>
     );
   }
 
@@ -44,6 +51,7 @@ export function CatalogImage({ thumb, zoom, alt }: Props) {
   return (
     <img
       className="catalog-image"
+      key={attempt}
       src={src}
       alt={alt}
       crossOrigin={phase === 'zoom' && zoom ? 'anonymous' : undefined}

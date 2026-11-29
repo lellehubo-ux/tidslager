@@ -26,7 +26,8 @@
     "editOwnPlaces": false,
     "print": false,
     "import": true,
-    "darkTheme": false
+    "darkTheme": false,
+    "externalLinksInNewTab": false
   },
   "startScreen": "dagens",
   "textScale": 1.25,

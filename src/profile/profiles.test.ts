@@ -14,7 +14,7 @@ const BRANCH_IDS: BranchId[] = [
   'kartboken', 'kartmakarna', 'kartdetektiven', 'utskrift',
   'mina-gator', 'slakten', 'minnen', 'sparat',
 ];
-const FEATURE_IDS: FeatureId[] = ['geolocation', 'editOwnPlaces', 'print', 'import', 'darkTheme'];
+const FEATURE_IDS: FeatureId[] = ['geolocation', 'editOwnPlaces', 'print', 'import', 'darkTheme', 'externalLinksInNewTab'];
 const AREA_IDS = ['gamla-stan', 'sodermalm', 'ostermalm', 'city'];
 
 describe.each([
@@ -85,6 +85,10 @@ describe('enkel profile (SPEC §2, §4)', () => {
 
   it('is always light (GRIND 1)', () => {
     expect(enkel.features.darkTheme).toBe(false);
+  });
+
+  it('opens external links in the same tab (GRIND 3)', () => {
+    expect(enkel.features.externalLinksInNewTab).toBe(false);
   });
 
   it('is called Kartor (GRIND 1)', () => {

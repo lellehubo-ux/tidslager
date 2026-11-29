@@ -58,8 +58,8 @@ export default defineConfig(({ mode }) => {
               handler: 'CacheFirst',
               options: {
                 cacheName: 'bilder',
-                // Opaque (0): the source sends no CORS headers. Kept small because Chrome counts opaque entries as large.
-                expiration: { maxEntries: 100, maxAgeSeconds: 60 * 60 * 24 * 60 },
+                // Opaque (0): the source sends no CORS headers. Kept small (GRIND 3): Chrome books each opaque entry as several MB against the storage quota.
+                expiration: { maxEntries: 50, maxAgeSeconds: 60 * 60 * 24 * 60 },
                 cacheableResponse: { statuses: [0, 200] },
               },
             },

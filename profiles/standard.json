@@ -33,7 +33,8 @@
     "editOwnPlaces": true,
     "print": true,
     "import": true,
-    "darkTheme": true
+    "darkTheme": true,
+    "externalLinksInNewTab": true
   },
   "startScreen": "dagens",
   "textScale": 1,

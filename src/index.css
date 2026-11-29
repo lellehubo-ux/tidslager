@@ -209,3 +209,15 @@ main {
   }
   .dagens { margin-bottom: 0; }
 }
+
+.action-button {
+  min-height: var(--touch-target);
+  padding: 0 1.25rem;
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-accent);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}

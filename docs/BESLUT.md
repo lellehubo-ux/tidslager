@@ -2,6 +2,15 @@
 
 Svar vid varje GRIND, nyast överst.
 
+## 2026-11-29 – GRIND 3 (steg 2, Fable: GODKÄND MED ÄNDRINGAR)
+- Lelle: "gör enligt bedömning". Alla punkter under Måste och Bör genomförs, plus 8, 9 och 16.
+- 1: Tillbaka går direkt till startsidan från grenar som har en startknapp (`backPath` i `src/nav/routes.ts`, läser `profile.homeButtons`).
+- 2: felmeddelanden har knappen "Försök igen". 3: ett lyckat zoomhämtning döljer bildfelet. 4: Dagens tidsresa skickar `zoom`. 5: `altText()` byter ut tom eller generisk alt-text mot titeln.
+- 6: `scripts/deploy.ps1` och README beskriver deployen (vanlig commit, aldrig force).
+- 7: `maxEntries` för `bilder` sänkt till 50. Steg 6 ska visa `navigator.storage.persisted()`.
+- Fables fråga: `enkel` öppnar externa länkar i samma flik (ny profilflagga `features.externalLinksInNewTab`, standard true, enkel false). Lelle lämnade valet till bedömning, valet är Fables rekommendation.
+- Kvar att göra på riktiga enheter: bekräfta i DevTools att cachen `zoom` får status 200 och `bilder` status 0, och att bilder laddas från de riktiga domänerna (punkt 4).
+
 ## 2026-11-29 – Steg 2 (tekniska val, ingen GRIND)
 - Bildtest på localhost: Stockholmskällans bilder (302 → sklivedata.blob.core.windows.net) saknar CORS-huvud på första hoppet. Med `crossOrigin="anonymous"` blockerades bilden, utan det laddas den (bekräftat av Lelle i webbläsare). Därför laddas miniatyrer utan `crossOrigin` och zoombilderna (github.io, CORS `*`) med.
 - Avvikelse från BYGGSEKVENS steg 2: `0` tas inte bort ur `cacheableResponse` för cachen `bilder`, eftersom miniatyrerna måste cachas som opaka svar. Cachen är begränsad till 100 poster (opaka poster räknas som stora i Chromes kvot). Zoombilderna har egen cache `zoom` med bara status 200.

@@ -136,7 +136,7 @@ export type BranchId =
   | 'kartboken' | 'kartmakarna' | 'kartdetektiven' | 'utskrift'
   | 'mina-gator' | 'slakten' | 'minnen' | 'sparat';
 
-export type FeatureId = 'geolocation' | 'editOwnPlaces' | 'print' | 'import' | 'darkTheme';
+export type FeatureId = 'geolocation' | 'editOwnPlaces' | 'print' | 'import' | 'darkTheme' | 'externalLinksInNewTab';
 
 export interface Profile {
   id: 'standard' | 'enkel' | string;

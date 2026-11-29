@@ -1,7 +1,7 @@
 import { BackButton } from './nav/BackButton';
 import { BottomTabs } from './nav/BottomTabs';
 import { branchLabel, modeLabel } from './nav/labels';
-import { modeOfBranch, parentPath } from './nav/routes';
+import { backPath, modeOfBranch } from './nav/routes';
 import { useRoute } from './nav/useRoute';
 import { profile } from './profile';
 import { BranchPlaceholder } from './screens/BranchPlaceholder';
@@ -31,7 +31,7 @@ export function App() {
   return (
     <div className="shell">
       <header className="app-header">
-        {!atHome && <BackButton to={parentPath(route.slice(0, branch ? 2 : 1))} />}
+        {!atHome && <BackButton to={backPath(profile, route.slice(0, branch ? 2 : 1))} />}
         <h1>{title}</h1>
       </header>
       <main id="main">{screen}</main>

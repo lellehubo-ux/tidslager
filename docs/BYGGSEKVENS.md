@@ -76,7 +76,7 @@ Läs: SPEC.md §3 Kartboken, Kartmakarna.
 ## Steg 6 – Mitt Stockholm och Släkten (v50)
 Läs: SPEC.md §3 Mina gator, Släkten, §6; types.ts privata typer.
 - **2026-12-04:** Lelle meddelar vilket underlag som finns (GEDCOM, manuell lista, bilagor). Omfånget för jul bestäms och loggas i BESLUT.md.
-- Dold importsida `/#/import` som tar emot JSON och bilagor och sparar i IndexedDB, med `navigator.storage.persist()`. Visar bara antal.
+- Dold importsida `/#/import` som tar emot JSON och bilagor och sparar i IndexedDB, med `navigator.storage.persist()`. Visar bara antal. Sidan visar också resultatet av `navigator.storage.persisted()`, och Chromebook-provet ska bekräfta `true` (GRIND 3: opaka bildsvar i cachen räknas stort i Chromes kvot, och utan persist kan Chrome rensa IndexedDB med de privata uppgifterna).
 - Mina gator: platser från `mina-platser.json` (gator nu, exakta adresser och fler platser senare), album per gata och kartor från tiden.
 - Släkten: personkort, bilagor och platser kopplade till församlingskartor, foton och gator. Ska fungera från några få till hundratals personer (sökning när fler än 20).
 - `scripts/gedcom-till-json.mjs` körs lokalt på Lelles dator: GEDCOM in, `private/slakt.json` ut, levande personer bortfiltrerade (född efter 1930 utan dödsdatum, och alla utan födelseår). Skriptet skriver aldrig personuppgifter till konsolen, bara antal. Om GEDCOM saknas: en mall `private/slakt-mall.json` (`source: 'manual'`) som Lelle fyller i, och samma filter körs på den.
