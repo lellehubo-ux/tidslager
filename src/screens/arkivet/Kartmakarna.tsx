@@ -5,7 +5,7 @@ import { LoadState } from '../../data/LoadState';
 import { useJson } from '../../data/useJson';
 import { t } from '../../i18n/t';
 import type { ListItem, MapMaker } from '../../types';
-import { KARTBOKEN_PATH } from './Kartboken';
+import { useRestoreScroll } from '../../nav/scrollMemory';
 import { MapRow } from './MapRow';
 
 export const KARTMAKARNA_PATH = '/arkivet/kartmakarna';
@@ -72,6 +72,8 @@ export function MakerPage({ slug }: { slug: string }) {
 function MakerBody({ maker, items }: { maker: MapMaker; items: ListItem[] }) {
   const text = makerText(maker.slug);
   const maps = useMemo(() => mapsOf(maker, items), [maker, items]);
+  const base = `${KARTMAKARNA_PATH}/${maker.slug}`;
+  useRestoreScroll(`arkivet/kartmakarna/${maker.slug}`);
   return (
     <article>
       <h2>{maker.name}</h2>
@@ -86,7 +88,7 @@ function MakerBody({ maker, items }: { maker: MapMaker; items: ListItem[] }) {
       <p className="meta">{t('makers.count', { count: maps.length })}</p>
       <ul className="map-list">
         {maps.map((item) => (
-          <MapRow key={item.id} item={item} base={KARTBOKEN_PATH} />
+          <MapRow key={item.id} item={item} base={base} />
         ))}
       </ul>
     </article>
@@ -110,6 +112,7 @@ export function Institutions() {
 
 function InstitutionList({ makers, items }: { makers: MapMaker[]; items: ListItem[] }) {
   const { institutions } = useMemo(() => splitMakers(makers), [makers]);
+  useRestoreScroll(`arkivet/kartmakarna/${INSTITUTIONS_SEGMENT}`);
   return (
     <div>
       <p>{t('makers.institutions.intro')}</p>
@@ -119,7 +122,7 @@ function InstitutionList({ makers, items }: { makers: MapMaker[]; items: ListIte
           <p className="meta">{t('makers.count', { count: maker.mapIds.length })}</p>
           <ul className="map-list compact">
             {mapsOf(maker, items).map((item) => (
-              <MapRow key={item.id} item={item} base={KARTBOKEN_PATH} compact />
+              <MapRow key={item.id} item={item} base={`${KARTMAKARNA_PATH}/${INSTITUTIONS_SEGMENT}`} compact />
             ))}
           </ul>
         </section>

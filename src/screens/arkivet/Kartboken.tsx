@@ -3,6 +3,7 @@ import { areasIn, filterByArea, sortByYear } from '../../arkivet/maps';
 import { LoadState } from '../../data/LoadState';
 import { useJson } from '../../data/useJson';
 import { t, tOr } from '../../i18n/t';
+import { useRestoreScroll } from '../../nav/scrollMemory';
 import type { ListItem } from '../../types';
 import { MapRow } from './MapRow';
 
@@ -18,8 +19,16 @@ export function Kartboken() {
   );
 }
 
+// The chosen area outlives the screen, so Back from a map shows the same list.
+let rememberedArea: string | null = null;
+
 function KartList({ items }: { items: ListItem[] }) {
-  const [area, setArea] = useState<string | null>(null);
+  const [area, setAreaState] = useState<string | null>(rememberedArea);
+  const setArea = (next: string | null) => {
+    rememberedArea = next;
+    setAreaState(next);
+  };
+  useRestoreScroll('arkivet/kartboken');
   const sorted = useMemo(() => sortByYear(items), [items]);
   const areas = useMemo(() => areasIn(items), [items]);
   const shown = useMemo(() => filterByArea(sorted, area), [sorted, area]);

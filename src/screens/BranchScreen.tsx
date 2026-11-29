@@ -12,6 +12,8 @@ export function BranchScreen({ branch, rest }: { branch: BranchId; rest: string[
       return detail ? <KartDetail id={detail} /> : <Kartboken />;
     case 'kartmakarna':
       if (!detail) return <Kartmakarna />;
+      // A map opened from a maker page lives under it, so Back returns to that page: kartmakarna/<slug>/<mapId>.
+      if (rest[1]) return <KartDetail id={rest[1]} />;
       return detail === INSTITUTIONS_SEGMENT ? <Institutions /> : <MakerPage slug={detail} />;
     default:
       return <BranchPlaceholder />;
