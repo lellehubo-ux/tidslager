@@ -17,7 +17,9 @@
     "test": "vitest run",
     "build:data": "node scripts/build-data.mjs",
     "probe:files": "node scripts/probe-files.mjs",
-    "render:maps": "node scripts/rendera-kartor.mjs"
+    "render:maps": "node scripts/rendera-kartor.mjs",
+    "kurera": "node scripts/kurera.mjs",
+    "kurera:kontroll": "node scripts/kurera-kontroll.mjs content/dagens content/dagens-utkast"
   },
   "dependencies": {
     "@fontsource-variable/jost": "^5.3.0",

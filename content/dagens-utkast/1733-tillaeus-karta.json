@@ -1,0 +1,12 @@
+{
+  "id": "1733-tillaeus-karta",
+  "itemId": 8560,
+  "text": "Den här kartan över Stockholm gjordes 1733 av stadsingenjören Petrus Tillaeus och visar staden innanför tullarna. Med hjälp av teckenförklaringarna kan man läsa ut kvartersnamn och hitta markerade skolor, apotek, kyrkor och andra ansedda byggnader. Bilden är sammansatt av 12 kartblad.",
+  "sourceUrls": [
+    "https://stockholmskallan.stockholm.se/post/8560"
+  ],
+  "approved": false,
+  "areas": [
+    "city"
+  ]
+}

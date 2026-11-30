@@ -4,7 +4,7 @@ Uppdaterad 2026-11-30 (skriven ursprungligen 2026-11-29 inför kontobyte till le
 
 ## Läge
 
-Steg 1, 1b, 2 och 3 (Arkivet: Kartboken, Kartmakarna) är klara och utlagda. GRIND 3 och GRIND 4 (Fable-granskningar) är genomförda och åtgärdade. Nästa är steg 4 (Dagens tidsresa, kurering av 30 berättelser).
+Steg 1, 1b, 2 och 3 (Arkivet: Kartboken, Kartmakarna) är klara och utlagda. GRIND 3 och GRIND 4 (Fable-granskningar) är genomförda och åtgärdade. Steg 4 (30 utkast till Dagens tidsresa) är byggt; väntar på att Lelle godkänner i `npm run kurera`.
 
 - Senaste commits på `main`: `8b26f7b` (GRIND 4-fixar), `218f252` (Fables utlåtande loggat), `deb774b`, `d00e6b8` (Kartboken och Kartmakarna).
 - 119 tester gröna, typkontrollen ren.
@@ -25,7 +25,7 @@ Källa `lellehubo-ux/tidslager` (publik), deploy-repon `tidslager-app`, `tidslag
 
 ## Gör härnäst
 
-1. **Steg 4:** kurera 30 berättelser (se BYGGSEKVENS). Fable-kontroll av steg 4–5 sker efter steg 5.
+1. **Lelle godkänner berättelserna:** `npm run kurera`, öppna http://127.0.0.1:4310. Därefter steg 5. Fable-kontroll av steg 4–5 sker efter steg 5.
 2. **Lelle testar på riktiga enheter** (kan inte göras av Claude):
    - Installera `enkel` på Chromebook, ladda om med Ctrl+Shift+R först (service worker).
    - DevTools, Application, Cache Storage: `zoom` ska ha status 200, `bilder` status 0. Logga resultatet i `docs/BESLUT.md`.
@@ -53,3 +53,4 @@ Läs CLAUDE.md först. Ett byggsteg per session. Vid varje GRIND: kör `fable-gr
 ## Spårbarhet
 
 - Byggt: Kartboken (lista, områdesfilter, kartvy med zoombild och nyp-zoom), Kartmakarna (normalisering, 14 personsidor, Kartverk och kontor, utkasttexter) · Var: lellehubo-ux/tidslager/main/d00e6b8 (fixar `deb774b`, GRIND 4 `8b26f7b`) · Version: 2026-11-30 · Nästa: steg 4
+- Byggt: Dagens tidsresa, 27 nya utkast (30 totalt), kandidatfilter, faktakontroll (`npm run kurera:kontroll`) och kureringssida (`npm run kurera`) · Var: lellehubo-ux/tidslager/main (commit efter `b04b4e6`) · Version: 2026-11-30 · Nästa: Lelle godkänner, sedan steg 5

@@ -2,6 +2,14 @@
 
 Svar vid varje GRIND, nyast överst.
 
+## 2026-11-30 – Steg 4 (tekniska val, ingen GRIND)
+- 27 nya berättelser skrivna av fyra subagenter (en per område) ur kandidater som `scripts/kurera-kandidater.mjs` plockar ur råfilen (bild, beskrivning på minst 200 tecken, årtal, spridning över årtionden). Tillsammans med de tre godkända blir det 30: Gamla stan 7, Södermalm 7, Östermalm 6, City 7 (+ de tre befintliga).
+- Mekanisk kontroll: `npm run kurera:kontroll` (`scripts/lib/story-check.mjs`) kräver att varje tal och egennamn i texten finns i postens fält, 2–4 meningar, rätt källänk, inga långa tankstreck och inga dubbletter. Alla 30 klarar den. Kontrollen bevisar inte att texten är sann, bara att inget nytt namn eller tal har tillkommit. Du läser fortfarande varje text.
+- Mappar: `content/dagens/` = godkända (byggs in), `content/dagens-utkast/` = utkast (bara dev-servern), `content/dagens-avvisade/` = avvisade (byggs aldrig in). Det stänger Fables punkt 9 för Dagens tidsresa: verifierat att bundlen saknar utkasttexterna. Kartmakartexterna (`approved: false`) ligger fortfarande i bundlen.
+- `npm run kurera` startar en lokal sida på http://127.0.0.1:4310 (bara på den här datorn). Godkänn flyttar filen till `content/dagens/` med `approved: true`, Avvisa flyttar den till `dagens-avvisade/`, och texten kan ändras innan.
+- Rättat undervägs: Blodbadstavlan fanns i både Gamla stan och Södermalm (behålls under Gamla stan), Tillaeus karta i både Södermalm och City (behålls under City), och Kornhamnstorg visade Gamla stan (utbytt mot tre nya Södermalm-poster).
+- Att titta extra på: 8705 (Hilleströms eldsvåda) liknar motivet i 4749. 20560 (järnvägstunneln) nämner inte Södermalm i posten, bara Slussen och Peter Myndes backe. 3931 (Hötorget) har en beskrivning som handlar om Kornhamnstorg.
+
 ## 2026-11-30 – GRIND 4 (steg 1b–3, Fable: GODKÄND MED ÄNDRINGAR)
 - Lelle: "Åtgärda och låt fable granska". Efter utlåtandet svarade Lelle på Fables frågor och bad om att gå vidare utan Chromebook-test. Alla punkter under Måste och Bör genomförs.
 - Fråga 1, personer med 1–2 kartor: de får en avslutande rad "Fler kartmakare" på Kartmakarna, bara namn och antal, utan egna sidor.
