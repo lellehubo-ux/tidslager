@@ -1,13 +1,19 @@
 # Handover – Tidslager
 
-Skriven 2026-11-29 inför kontobyte till lellehubo@gmail.com. Inga privata data i filen.
+Uppdaterad 2026-11-30 (skriven ursprungligen 2026-11-29 inför kontobyte till lellehubo@gmail.com). Inga privata data i filen.
 
 ## Läge
 
-Steg 1 (datalagret), 1b (zoombilder) och 2 (appskal och designsystem) är klara. GRIND 3 (Fable-granskning av `enkel`) är genomförd och Fables punkter 1–9 och 16 är åtgärdade. Steg 3 (Arkivet: Kartboken, Kartmakarna) är inte påbörjat.
+Steg 1, 1b, 2 och 3 (Arkivet: Kartboken, Kartmakarna) är klara och utlagda. GRIND 3 och GRIND 4 (Fable-granskningar) är genomförda och åtgärdade. Nästa är steg 4 (Dagens tidsresa, kurering av 30 berättelser).
 
-- Senaste commits på `main`: `3b6f9d0` (README-sökvägar), `18fd8ef` (GRIND 3-fixar), `6ccb56c` (Fables utlåtande loggat), `486527e` (tre Dagens-berättelser godkända).
-- 103 tester gröna, typkontrollen ren.
+- Senaste commits på `main`: `8b26f7b` (GRIND 4-fixar), `218f252` (Fables utlåtande loggat), `deb774b`, `d00e6b8` (Kartboken och Kartmakarna).
+- 119 tester gröna, typkontrollen ren.
+
+### Kvar från GRIND 4 (rör inte utan Lelles besked)
+- Ej provat på riktig enhet: nyp-zoom, trackpad, Tillbaka-position, cachestatus (`zoom` 200, `bilder` 0). Ska provas före 2026-12-20.
+- De 14 kartmakartexterna i `content/kartmakare/` är `approved: false`.
+- Institutioner med olika stavning är inte sammanslagna (hör till kureringen).
+- Fables "kan vänta": 9 (utkast i produktionsbundlen, hör till steg 4), 11, 13, 14, 15.
 - Båda byggena är utlagda med `scripts/deploy.ps1`:
   - standard: https://lellehubo-ux.github.io/tidslager-app/
   - enkel ("Kartor"): https://lellehubo-ux.github.io/tidslager-enkel/
@@ -19,13 +25,12 @@ Källa `lellehubo-ux/tidslager` (publik), deploy-repon `tidslager-app`, `tidslag
 
 ## Gör härnäst
 
-1. **Lelle testar på riktiga enheter** (kan inte göras av Claude):
+1. **Steg 4:** kurera 30 berättelser (se BYGGSEKVENS). Fable-kontroll av steg 4–5 sker efter steg 5.
+2. **Lelle testar på riktiga enheter** (kan inte göras av Claude):
    - Installera `enkel` på Chromebook, ladda om med Ctrl+Shift+R först (service worker).
-   - Kontrollera att Tillbaka från Kartboken, Platser och Kartmakarna går direkt till startsidan.
-   - DevTools, Application, Cache Storage: `zoom` ska ha status 200, `bilder` status 0. Logga resultatet i `docs/BESLUT.md` (Fable punkt 4).
-   - Telefon: `npm run dev -- --host` (dev-servern är stoppad; den dödades tidigare av lågt minne).
-2. När testet är OK: starta **steg 3** i en ny session. Inga fler GRIND:ar förrän steg 4.
-3. Kvarvarande Fable-punkter ("kan vänta"): 10 (byt namn på `touchTarget`-nycklar till navigationsvärden), 11 (`#f6f1e7` hårdkodad på tre ställen), 12 (ikoner dubbelt i precache), 13 (begränsa `CATALOGUE_PATTERN` till samma origin i steg 3), 14 (mindre ordval), 15 (`assertProfile` validerar inte att `homeButtons` pekar på befintliga grenar).
+   - DevTools, Application, Cache Storage: `zoom` ska ha status 200, `bilder` status 0. Logga resultatet i `docs/BESLUT.md`.
+   - Telefon: `npm run dev -- --host`.
+3. Kvarvarande Fable-punkter ("kan vänta"): se listan ovan, plus 12 (ikoner dubbelt i precache).
 
 ## Datum
 
@@ -44,3 +49,7 @@ Källa `lellehubo-ux/tidslager` (publik), deploy-repon `tidslager-app`, `tidslag
 ## Arbetssätt (påminnelse)
 
 Läs CLAUDE.md först. Ett byggsteg per session. Vid varje GRIND: kör `fable-grindvakt` före frågan till Lelle, logga utlåtandet ordagrant överst i `docs/FABLE-GRANSKNING.md`. Commits på engelska, conventional commits, avslutas med Co-Authored-By-raden. UI-texter i `src/i18n/sv.json`, inget långt tankstreck.
+
+## Spårbarhet
+
+- Byggt: Kartboken (lista, områdesfilter, kartvy med zoombild och nyp-zoom), Kartmakarna (normalisering, 14 personsidor, Kartverk och kontor, utkasttexter) · Var: lellehubo-ux/tidslager/main/d00e6b8 (fixar `deb774b`, GRIND 4 `8b26f7b`) · Version: 2026-11-30 · Nästa: steg 4
