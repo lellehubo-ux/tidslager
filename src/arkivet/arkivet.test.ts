@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ListItem, MapMaker } from '../types';
-import { formatBytes, fileInfo } from './fileInfo';
+import { formatBytes, fileInfo, isTooLarge } from './fileInfo';
 import { areasIn, filterByArea, sortByYear, yearText } from './maps';
 import { mapsOf, splitMakers } from './makers';
 
@@ -40,14 +40,16 @@ describe('maps', () => {
 
 describe('makers', () => {
   it('gives people with at least 3 maps a page and collects institutions separately', () => {
-    const { people, institutions } = splitMakers([
+    const { people, institutions, others } = splitMakers([
       maker('two', 'person', 2),
       maker('three', 'person', 3),
       maker('many', 'person', 9),
       maker('kontor', 'institution', 20),
+      maker('one', 'person', 1),
     ]);
     expect(people.map((m) => m.slug)).toEqual(['many', 'three']);
     expect(institutions.map((m) => m.slug)).toEqual(['kontor']);
+    expect(others.map((m) => m.slug)).toEqual(['one', 'two']);
   });
 
   it('returns the maker maps oldest first and skips unknown ids', () => {
@@ -66,5 +68,13 @@ describe('fileInfo', () => {
   it('names the kind and size, or only the kind when the size is unknown', () => {
     expect(fileInfo({ fullKind: 'pdf', fullBytes: 2400000 })).toBe('PDF, 2,3 MB');
     expect(fileInfo({ fullKind: 'unknown' })).toBe('Fil');
+  });
+
+  it('blocks only originals over the profile limit, never those of unknown size or without a limit', () => {
+    const limit = 20 * 1024 * 1024;
+    expect(isTooLarge({ fullBytes: limit + 1 }, limit)).toBe(true);
+    expect(isTooLarge({ fullBytes: limit }, limit)).toBe(false);
+    expect(isTooLarge({}, limit)).toBe(false);
+    expect(isTooLarge({ fullBytes: 96 * 1024 * 1024 }, undefined)).toBe(false);
   });
 });

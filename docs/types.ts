@@ -145,6 +145,7 @@ export interface Profile {
   modes: Partial<Record<ModeId, BranchId[]>>;
   homeButtons: Array<ModeId | BranchId>; // enkel: ['kartboken','tidslinje','kartmakarna','mitt-stockholm'], standard: []
   features: Record<FeatureId, boolean>;  // enkel: editOwnPlaces false, geolocation false
+  maxOriginalBytes?: number;   // originals larger than this get no open button (enkel: 20 MB, GRIND 4); undefined = no limit
   startScreen: 'dagens';
   textScale: number;           // 1 standard, 1.25 enkel
   navigation: 'bottom-tabs' | 'big-buttons';

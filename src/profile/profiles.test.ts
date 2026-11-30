@@ -91,6 +91,11 @@ describe('enkel profile (SPEC §2, §4)', () => {
     expect(enkel.features.externalLinksInNewTab).toBe(false);
   });
 
+  it('hides originals over 20 MB, while standard has no limit (GRIND 4)', () => {
+    expect(enkel.maxOriginalBytes).toBe(20 * 1024 * 1024);
+    expect(standard.maxOriginalBytes).toBeUndefined();
+  });
+
   it('is called Kartor (GRIND 1)', () => {
     expect(enkel.appName).toBe('Kartor');
   });

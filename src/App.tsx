@@ -3,7 +3,7 @@ import { BackButton } from './nav/BackButton';
 import { BottomTabs } from './nav/BottomTabs';
 import { branchLabel, modeLabel } from './nav/labels';
 import { backPath, modeOfBranch } from './nav/routes';
-import { rememberScroll } from './nav/scrollMemory';
+import { forgetUnlessAncestor, hasMemory } from './nav/screenMemory';
 import { useRoute } from './nav/useRoute';
 import { profile } from './profile';
 import { BranchScreen } from './screens/BranchScreen';
@@ -31,10 +31,10 @@ export function App() {
 
   // A new screen starts at the top, as a page load would.
   const routeKey = route.join('/');
-  // The position of the screen we leave is saved first, so lists can restore it on Back.
+  // Memory of lists survives only a trip to a map and back. A screen with saved memory restores its own position.
   useEffect(() => {
-    window.scrollTo(0, 0);
-    return () => rememberScroll(routeKey, window.scrollY);
+    forgetUnlessAncestor(routeKey);
+    if (!hasMemory(routeKey)) window.scrollTo(0, 0);
   }, [routeKey]);
 
   const atHome = !mode;

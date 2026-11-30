@@ -29,6 +29,7 @@
     "darkTheme": false,
     "externalLinksInNewTab": false
   },
+  "maxOriginalBytes": 20971520,
   "startScreen": "dagens",
   "textScale": 1.25,
   "navigation": "big-buttons",

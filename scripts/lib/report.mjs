@@ -56,7 +56,7 @@ export function buildReport(catalogue, { fileCount, totalBytes, largestFile, pro
   for (const maker of makers.slice(0, 15)) out.push(`  ${String(maker.mapIds.length).padStart(4)}  ${maker.name} [${maker.kind}]`);
   const okand = maps.filter(({ detail }) => /^okän[dt]/i.test(detail.creator)).length;
   out.push(`  Kartor med upphov "Okänd" eller "Okänt": ${okand} (ingår inte bland kartmakarna)`);
-  out.push('  OBS: kartmakarlistan är preliminär. Namnnormaliseringen färdigställs i steg 3.');
+  out.push('  Kartmakarna är normaliserade i steg 3; handgjorda delningar och alias ligger i scripts/lib/maker-aliases.mjs och är loggade i docs/BESLUT.md.');
 
   if (probeCount === 0) {
     out.push('', 'Huvudfiler: ingen probe-körning ännu (kör npm run probe:files). fullKind kommer från filändelse.');

@@ -3,7 +3,7 @@ import { areasIn, filterByArea, sortByYear } from '../../arkivet/maps';
 import { LoadState } from '../../data/LoadState';
 import { useJson } from '../../data/useJson';
 import { t, tOr } from '../../i18n/t';
-import { useRestoreScroll } from '../../nav/scrollMemory';
+import { recalled, remember, useRestoreScroll } from '../../nav/screenMemory';
 import type { ListItem } from '../../types';
 import { MapRow } from './MapRow';
 
@@ -19,16 +19,16 @@ export function Kartboken() {
   );
 }
 
-// The chosen area outlives the screen, so Back from a map shows the same list.
-let rememberedArea: string | null = null;
+const MEMORY_KEY = 'arkivet/kartboken';
 
 function KartList({ items }: { items: ListItem[] }) {
-  const [area, setAreaState] = useState<string | null>(rememberedArea);
+  // The chosen area is remembered only for a trip to a map and back (see screenMemory).
+  const [area, setAreaState] = useState<string | null>(() => recalled(MEMORY_KEY).area);
   const setArea = (next: string | null) => {
-    rememberedArea = next;
+    remember(MEMORY_KEY, { area: next });
     setAreaState(next);
   };
-  useRestoreScroll('arkivet/kartboken');
+  useRestoreScroll(MEMORY_KEY);
   const sorted = useMemo(() => sortByYear(items), [items]);
   const areas = useMemo(() => areasIn(items), [items]);
   const shown = useMemo(() => filterByArea(sorted, area), [sorted, area]);

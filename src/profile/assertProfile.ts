@@ -15,5 +15,8 @@ export function assertProfile(value: unknown): Profile {
   if (typeof p.textScale !== 'number' || p.textScale < 1) throw new Error(`Profile ${p.id}: textScale must be a number >= 1`);
   if (!p.navigation || !NAVIGATION.includes(p.navigation)) throw new Error(`Profile ${p.id}: unknown navigation "${p.navigation}"`);
   if (p.navigation === 'big-buttons' && p.homeButtons.length === 0) throw new Error(`Profile ${p.id}: big-buttons needs homeButtons`);
+  if (p.maxOriginalBytes !== undefined && !(typeof p.maxOriginalBytes === 'number' && p.maxOriginalBytes > 0)) {
+    throw new Error(`Profile ${p.id}: maxOriginalBytes must be a positive number`);
+  }
   return p as Profile;
 }

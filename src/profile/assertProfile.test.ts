@@ -24,4 +24,9 @@ describe('assertProfile', () => {
   it('rejects a text scale below 1', () => {
     expect(() => assertProfile({ ...standard, textScale: 0.8 })).toThrow(/textScale/);
   });
+
+  it('rejects a maxOriginalBytes that is not a positive number', () => {
+    expect(() => assertProfile({ ...enkel, maxOriginalBytes: 0 })).toThrow(/maxOriginalBytes/);
+    expect(() => assertProfile({ ...enkel, maxOriginalBytes: '20 MB' })).toThrow(/maxOriginalBytes/);
+  });
 });

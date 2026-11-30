@@ -321,3 +321,16 @@ main {
 .zoom-content {
   width: 100%;
 }
+
+.description {
+  white-space: pre-line;
+}
+
+.more-makers ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.more-makers li {
+  padding: 0.25rem 0;
+}

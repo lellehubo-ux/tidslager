@@ -1,8 +1,9 @@
 // Map makers from the `upphov` field of maps. Persons ("Surname, Given (1856-1915)") get own pages,
 // institutions are collected on "Kartverk och kontor" (MapMaker.kind). Variants of one name are merged.
+import { ALIASES, PART_OVERRIDES } from './maker-aliases.mjs';
 import { slugify } from './streets.mjs';
 
-const ORG_WORDS = /kontor|avdelning|corps|anstalt|institut|förvaltning|stad\b|stads|spårvägar|lokaltrafik|trafik|verk\b|nämnd|styrelse|museet|arkivet|byrå|kommun|lantmäteri/i;
+const ORG_WORDS = /kontor|avdelning|corps|anstalt|institut|förvaltning|stad\b|stads|spårvägar|lokaltrafik|trafik|verk\b|nämnd|styrelse|museet|arkivet|byrå|kommun|lantmäteri|tidning|kalender|elever|utskott|kommitt|museum|gymnasium|ASEA/i;
 const YEARS = /\s*\((\d{3,4})\s*[-–]\s*(\d{3,4})\)\s*$/;
 
 /** Splits "A (1880-1947), B (1861-1934)" into one string per creator. */
@@ -10,7 +11,9 @@ export function splitCreators(upphov) {
   return String(upphov ?? '')
     .split(/(?<=\))\s*,\s*/)
     .map((part) => part.trim())
-    .filter(Boolean);
+    .filter(Boolean)
+    .flatMap((part) => PART_OVERRIDES[part] ?? [part])
+    .map((part) => ALIASES[part] ?? part);
 }
 
 function personName(raw) {
@@ -24,8 +27,11 @@ export function normaliseCreator(raw) {
   const text = raw.trim();
   if (!text || /^okän[dt]/i.test(text)) return null;
   const years = text.match(YEARS);
-  const bare = text.replace(YEARS, '').trim();
-  const isPerson = Boolean(years) || (/^[^,]+,\s*[^,]+$/.test(bare) && !ORG_WORDS.test(bare));
+  // "(f. 1941)" says when a living person was born; it is not part of the name and not a lifespan.
+  const bare = text.replace(YEARS, '').replace(/\s*\(f\.\s*\d{3,4}\)\s*$/, '').trim();
+  // Default is person: only a name with an organisation word is an institution. A wrong person is harmless
+  // (persons with under 3 maps get no page), a wrong institution would be shown as a map authority.
+  const isPerson = Boolean(years) || !ORG_WORDS.test(bare);
   if (!isPerson) return { key: bare.toLowerCase().replace(/\s+/g, ' '), name: bare, kind: 'institution' };
   const name = personName(bare);
   return {

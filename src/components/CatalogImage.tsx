@@ -68,7 +68,9 @@ export function CatalogImage({ thumb, zoom, alt, zoomable = false }: Props) {
 
   if (!zoomable) return image;
   return (
-    <TransformWrapper minScale={1} maxScale={8} doubleClick={{ mode: 'zoomIn' }}>
+    // The wheel zooms only with Ctrl held. Chrome sends a trackpad pinch as Ctrl+wheel, so pinching still zooms,
+    // while two-finger scrolling over the map scrolls the page. The buttons stay the main way to zoom.
+    <TransformWrapper minScale={1} maxScale={8} doubleClick={{ mode: 'zoomIn' }} wheel={{ activationKeys: ['Control'] }}>
       {({ zoomIn, zoomOut, resetTransform }) => (
         <div className="zoom-view">
           <div className="zoom-controls">

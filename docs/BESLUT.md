@@ -2,6 +2,25 @@
 
 Svar vid varje GRIND, nyast överst.
 
+## 2026-11-30 – GRIND 4 (steg 1b–3, Fable: GODKÄND MED ÄNDRINGAR)
+- Lelle: "Åtgärda och låt fable granska". Efter utlåtandet svarade Lelle på Fables frågor och bad om att gå vidare utan Chromebook-test. Alla punkter under Måste och Bör genomförs.
+- Fråga 1, personer med 1–2 kartor: de får en avslutande rad "Fler kartmakare" på Kartmakarna, bara namn och antal, utan egna sidor.
+- Fråga 2, alias: sammanslagningar som bara går att koppla via sammanhanget är tillåtna, och varje alias loggas här. Tabellen ligger i `scripts/lib/maker-aliases.mjs`.
+  - "Påhlman, A.E" = August Emanuel Påhlman (samma kartserie och medskapare).
+  - "Nils Hanzon" = Hanzon, Nils (1884-1966) (samma kartserie).
+  - "Hellberg, H." = Hellberg, Henning (1861-1934) (samma kartserie, ligger bredvid Påhlman, A.E).
+  - Inte sammanslaget: "Burg (Junior), Hieron von der" blir en egen person (Hieron von der Burg (Junior)), eftersom posten inte säger att det är samma person som Hieronymus von der Burg (1730-1811).
+  - Handgjorda delningar utan alias: "Bengtsson, Lars, Stockholms stadsmuseum", "Brodin, Rudolf, Dahlman, C. E.", "Jansson, Konrad, Essen, Thure", "Hedlund, G, Gillberg, Axel (1859-1928)", "Generallantmäterikontoret, Lundgren, Carl Gustaf (1779-1854)", "Stockholms fastighetsregisterkontor, Långström, Carl Rickard (1899-1984)", "Topografiska corpsen, Alfred Bentzer (1856-1915)", "W. B. Clark, B. R. Davies". Skrivfelet "Mentzer, Thure von (1807-1892" rättat. "(f. 1941)" och "(f. 1946)" tas bort ur namnet.
+  - Resultat: Påhlman 146 kartor, Bentzer 26, Hellberg 16, Hanzon 10. 14 personer har egen sida (Rudolf Brodin tillkom med 3). Alla 28 institutioner har ett organisationsord; standardvärdet är nu person, så ett felklassat namn blir osynligt i stället för felaktigt visat som kartverk.
+  - Institutioner med olika stavning ("Stockholms stadsingenjörskontor" och "Stadsingenjörskontoret, Stockholms stad") är inte sammanslagna. Det väntar på Lelles beslut i kureringen (BESLUT 2026-11-27).
+- Fråga 3, stora originalfiler: `enkel` döljer "Öppna originalet" över 20 MB (`maxOriginalBytes` i profilen, 20 × 1024 × 1024 byte) och visar i stället en text med filstorleken och länken till posten. `standard` har ingen gräns.
+- Fråga 4, Chromebook-prov: Lelle avstod ("gå vidare utan test"). Ej provat på riktig enhet: nyp-zoom på pekskärm, tvåfingerscroll med trackpad över kartan, Tillbaka-positionen i listan, och att cachen `zoom` får status 200 och `bilder` status 0 i DevTools. Kvar att prova före frysen 2026-12-20.
+- Måste 2: de 14 utkasttexterna i `content/kartmakare/` är skrivna om med både första och sista årtal ur katalogen ("daterade mellan X och Y") och utan antal. De är fortfarande `approved: false`.
+- Bör 3 och 4: scrollposition och valt område sparas löpande i `src/nav/screenMemory.ts`, och minnet raderas så fort man lämnar skärmen för något annat än en karta under den.
+- Bör 5: musens hjul zoomar kartan bara med Ctrl nedtryckt (`activationKeys`). Chrome skickar trackpadens nyp som Ctrl+hjul, så nyp zoomar fortfarande medan tvåfingerscroll bläddrar sidan. Knapparna är kvar som huvudväg. Antaget ur biblioteket, inte provat.
+- Bör 6: beskrivningar behåller radbrytningar (`white-space: pre-line`). Bör 7: filtyper och enheter ligger i `sv.json`. Bör 8: `useJson` har en cache per besök, så Tillbaka visar listan direkt.
+- Städat ur Kan vänta: fyra oanvända strängnycklar borttagna (punkt 10). Kvar till senare: 9 (utkast i produktionsbundlen, hör till steg 4), 11, 12, 13, 14, 15.
+
 ## 2026-11-29 – GRIND 3 (steg 2, Fable: GODKÄND MED ÄNDRINGAR)
 - Lelle: "gör enligt bedömning". Alla punkter under Måste och Bör genomförs, plus 8, 9 och 16.
 - 1: Tillbaka går direkt till startsidan från grenar som har en startknapp (`backPath` i `src/nav/routes.ts`, läser `profile.homeButtons`).

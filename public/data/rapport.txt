@@ -85,24 +85,24 @@ Topp 40 gator
        2  Karta
   Varav med text i tid som inte tolkades: 0
 
-Kartmakare: 97 (59 personer, 38 institutioner)
-   144  August Emanuel Påhlman [person]
-    24  Alfred Bentzer [person]
+Kartmakare: 96 (68 personer, 28 institutioner)
+   146  August Emanuel Påhlman [person]
+    26  Alfred Bentzer [person]
     20  Stadsingenjörskontoret, Stockholms stad [institution]
     19  Stadsmätningsavdelningen i Stockholm [institution]
     18  Stockholms stadsbyggnadskontor [institution]
+    16  Henning Hellberg [person]
     15  Alfred Rudolf Lundgren [person]
     15  Herman Markman [person]
     15  Petrus Tillaeus [person]
     14  Carl Jakob Küsel [person]
-    14  Henning Hellberg [person]
-    12  Topografiska corpsen [institution]
-     8  Nils Hanzon [person]
+    14  Topografiska corpsen [institution]
+    10  Nils Hanzon [person]
      8  Upptäck staden, Kulturförvaltningen [institution]
      7  Stadsbyggnadskontoret, stadsmätningsavdelningen, Stockholms stad [institution]
      7  Stockholms stadsingenjörskontor [institution]
   Kartor med upphov "Okänd" eller "Okänt": 64 (ingår inte bland kartmakarna)
-  OBS: kartmakarlistan är preliminär. Namnnormaliseringen färdigställs i steg 3.
+  Kartmakarna är normaliserade i steg 3; handgjorda delningar och alias ligger i scripts/lib/maker-aliases.mjs och är loggade i docs/BESLUT.md.
 
 Huvudfiler probade: 476. Döda eller felande: 1
   id 27670: status 404  https://stockholmskallan.stockholm.se/contentfiles/SSA/Kartor/1729nr_ordning.jpg

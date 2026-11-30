@@ -5,10 +5,13 @@ import { LoadState } from '../../data/LoadState';
 import { useJson } from '../../data/useJson';
 import { t } from '../../i18n/t';
 import type { ListItem, MapMaker } from '../../types';
-import { useRestoreScroll } from '../../nav/scrollMemory';
+import { useRestoreScroll } from '../../nav/screenMemory';
 import { MapRow } from './MapRow';
 
 export const KARTMAKARNA_PATH = '/arkivet/kartmakarna';
+const KARTMAKARNA_KEY = 'arkivet/kartmakarna';
+
+const countText = (count: number): string => (count === 1 ? t('makers.count.one') : t('makers.count', { count }));
 // Reserved route segment for the page with authorities and offices.
 export const INSTITUTIONS_SEGMENT = 'kartverk';
 
@@ -23,7 +26,8 @@ export function Kartmakarna() {
 }
 
 function MakerList({ makers }: { makers: MapMaker[] }) {
-  const { people } = useMemo(() => splitMakers(makers), [makers]);
+  const { people, others } = useMemo(() => splitMakers(makers), [makers]);
+  useRestoreScroll(KARTMAKARNA_KEY);
   return (
     <div>
       <p>{t('makers.intro')}</p>
@@ -36,7 +40,7 @@ function MakerList({ makers }: { makers: MapMaker[] }) {
                 <span className="meta">
                   {' '}
                   {maker.lived ? `${maker.lived}, ` : ''}
-                  {t('makers.count', { count: maker.mapIds.length })}
+                  {countText(maker.mapIds.length)}
                 </span>
               </span>
             </a>
@@ -46,6 +50,22 @@ function MakerList({ makers }: { makers: MapMaker[] }) {
           <a href={`#${KARTMAKARNA_PATH}/${INSTITUTIONS_SEGMENT}`}>{t('makers.institutions.link')}</a>
         </li>
       </ul>
+      {others.length > 0 && (
+        <section className="more-makers" aria-labelledby="more-makers-heading">
+          <h2 id="more-makers-heading">{t('makers.more.heading')}</h2>
+          <p>{t('makers.more.intro')}</p>
+          <ul>
+            {others.map((maker) => (
+              <li key={maker.slug}>
+                {t('makers.more.row', {
+                  name: maker.name,
+                  count: countText(maker.mapIds.length),
+                })}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }
@@ -85,7 +105,7 @@ function MakerBody({ maker, items }: { maker: MapMaker; items: ListItem[] }) {
         </>
       )}
       <h3>{t('makers.maps.heading')}</h3>
-      <p className="meta">{t('makers.count', { count: maps.length })}</p>
+      <p className="meta">{countText(maps.length)}</p>
       <ul className="map-list">
         {maps.map((item) => (
           <MapRow key={item.id} item={item} base={base} />
@@ -119,7 +139,7 @@ function InstitutionList({ makers, items }: { makers: MapMaker[]; items: ListIte
       {institutions.map((maker) => (
         <section key={maker.slug} className="institution">
           <h2>{maker.name}</h2>
-          <p className="meta">{t('makers.count', { count: maker.mapIds.length })}</p>
+          <p className="meta">{countText(maker.mapIds.length)}</p>
           <ul className="map-list compact">
             {mapsOf(maker, items).map((item) => (
               <MapRow key={item.id} item={item} base={`${KARTMAKARNA_PATH}/${INSTITUTIONS_SEGMENT}`} compact />

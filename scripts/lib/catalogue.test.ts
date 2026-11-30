@@ -100,6 +100,57 @@ describe('makers', () => {
     expect(makers).toHaveLength(1);
     expect(makers[0]).toMatchObject({ name: 'Alfred Bentzer', kind: 'person', lived: '1856–1915', mapIds: [1, 2] });
   });
+  it('merges the Påhlman, Bentzer and Hanzon variants from GRIND 4 into one person each', () => {
+    const upphov = [
+      ...Array(119).fill('Påhlman, August Emanuel (1880-1947)'),
+      'Påhlman, August Emanuel (1880-1947), Hanzon, Nils (1884-1966), Hellberg, Henning (1861-1934), N. O. Olsson',
+      ...Array(6).fill('Påhlman, August Emanuel (1880-1947), Hanzon, Nils (1884-1966), Stockholms stadsingenjörskontor'),
+      'Påhlman, August Emanuel (1880-1947), Hanzon, Nils (1884-1966)',
+      ...Array(13).fill('Påhlman, August Emanuel (1880-1947), Hellberg, Henning (1861-1934)'),
+      ...Array(3).fill('Påhlman, August Emanuel (1880-1947), Långström, Carl Rickard (1899-1984)'),
+      'Påhlman, August Emanuel (1880-1947), Nils Hanzon, Hellberg, Henning (1861-1934), N. O. Olsson',
+      'Hellberg, H., Påhlman, A.E',
+      'Nils Hanzon, Påhlman, A.E',
+      ...Array(14).fill('Alfred Bentzer (1856-1915)'),
+      ...Array(10).fill('Bentzer, Alfred'),
+      ...Array(2).fill('Topografiska corpsen, Alfred Bentzer (1856-1915)'),
+    ];
+    const makers = buildMakers(upphov.map((text, i) => ({ id: i + 1, upphov: text })));
+    const named = (name: string) => makers.filter((m) => m.name === name);
+    expect(named('August Emanuel Påhlman')).toHaveLength(1);
+    expect(named('August Emanuel Påhlman')[0].mapIds).toHaveLength(146);
+    expect(named('Alfred Bentzer')).toHaveLength(1);
+    expect(named('Alfred Bentzer')[0].mapIds).toHaveLength(26);
+    expect(named('Nils Hanzon')).toHaveLength(1);
+    expect(makers.some((m) => /Topografiska corpsen/.test(m.name) && m.kind === 'person')).toBe(false);
+    expect(makers.filter((m) => /Alfred Bentzer/.test(m.name))).toHaveLength(1);
+  });
+  it('does not call people, newspapers or typos authorities', () => {
+    const makers = buildMakers(
+      [
+        'von der Burg, Hieronymus (1730-1811), Burg (Junior), Hieron von der',
+        'Heinrich Thomé',
+        'S. Leczinsky',
+        'Dahlgren',
+        'Werner von Rosenfeldt',
+        'N. O. Olsson',
+        'Brodin, Rudolf, Dahlman, C. E.',
+        'Jansson, Konrad, Essen, Thure',
+        'Råberg, Lefrén, J.P',
+        'Bengtsson, Lars, Stockholms stadsmuseum',
+        'Stockholmstidningen',
+        'Stockholms adresskalender',
+        'Dahlbäck, Göran (f. 1941)',
+        'Mentzer, Thure von (1807-1892',
+      ].map((text, i) => ({ id: i + 1, upphov: text })),
+    );
+    const institutions = makers.filter((m) => m.kind === 'institution').map((m) => m.name);
+    expect(institutions.sort()).toEqual(['Stockholms adresskalender', 'Stockholms stadsmuseum', 'Stockholmstidningen']);
+    expect(makers.find((m) => m.name === 'Göran Dahlbäck')).toMatchObject({ kind: 'person' });
+    expect(makers.find((m) => m.name === 'Göran Dahlbäck')?.lived).toBeUndefined();
+    expect(makers.find((m) => m.name === 'Thure von Mentzer')).toMatchObject({ lived: '1807–1892' });
+    expect(makers.find((m) => m.name === 'Hieron von der Burg (Junior)')).toMatchObject({ kind: 'person' });
+  });
   it('treats offices as institutions and skips "Okänd"', () => {
     expect(normaliseCreator('Stadsingenjörskontoret, Stockholms stad')?.kind).toBe('institution');
     expect(normaliseCreator('Okänd')).toBeNull();
