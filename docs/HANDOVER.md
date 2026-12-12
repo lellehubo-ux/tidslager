@@ -1,13 +1,12 @@
 # Handover – Tidslager
 
-Uppdaterad 2026-11-30 (skriven ursprungligen 2026-11-29 inför kontobyte till lellehubo@gmail.com). Inga privata data i filen.
+Uppdaterad 2026-12-12 (skriven ursprungligen 2026-11-29 inför kontobyte till lellehubo@gmail.com). Inga privata data i filen.
 
 ## Läge
 
-Steg 1, 1b, 2 och 3 (Arkivet: Kartboken, Kartmakarna) är klara och utlagda. GRIND 3 och GRIND 4 (Fable-granskningar) är genomförda och åtgärdade. Steg 4 (30 utkast till Dagens tidsresa) är byggt; väntar på att Lelle godkänner i `npm run kurera`.
+Steg 1, 1b, 2 och 3 (Arkivet: Kartboken, Kartmakarna) är klara och utlagda. GRIND 3 och GRIND 4 (Fable-granskningar) är genomförda och åtgärdade. Steg 4 (Dagens tidsresa) är klart: Lelle godkände alla 30 berättelser 2026-12-12.
 
-- Senaste commits på `main`: `8b26f7b` (GRIND 4-fixar), `218f252` (Fables utlåtande loggat), `deb774b`, `d00e6b8` (Kartboken och Kartmakarna).
-- 119 tester gröna, typkontrollen ren.
+- 125 tester gröna, typkontrollen ren, `kurera:kontroll` 0 problem.
 
 ### Kvar från GRIND 4 (rör inte utan Lelles besked)
 - Ej provat på riktig enhet: nyp-zoom, trackpad, Tillbaka-position, cachestatus (`zoom` 200, `bilder` 0). Ska provas före 2026-12-20.
@@ -25,7 +24,7 @@ Källa `lellehubo-ux/tidslager` (publik), deploy-repon `tidslager-app`, `tidslag
 
 ## Gör härnäst
 
-1. **Lelle godkänner berättelserna:** `npm run kurera`, öppna http://127.0.0.1:4310. Därefter steg 5. Fable-kontroll av steg 4–5 sker efter steg 5.
+1. **Steg 5** (Då och nu). Fable-kontroll av steg 4–5 sker efter steg 5. (Kureringen klar 2026-12-12.)
 2. **Lelle testar på riktiga enheter** (kan inte göras av Claude):
    - Installera `enkel` på Chromebook, ladda om med Ctrl+Shift+R först (service worker).
    - DevTools, Application, Cache Storage: `zoom` ska ha status 200, `bilder` status 0. Logga resultatet i `docs/BESLUT.md`.

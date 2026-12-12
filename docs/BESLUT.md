@@ -2,6 +2,11 @@
 
 Svar vid varje GRIND, nyast överst.
 
+## 2026-12-12 – Steg 4 (Lelle har kurerat)
+- Lelle gick igenom alla 27 utkast i `npm run kurera`. Alla godkändes, inga avvisades och ingen text ändrades. `content/dagens/` har nu 30 godkända berättelser och `content/dagens-utkast/` är tom.
+- Efter kureringen: `npm run kurera:kontroll` ger 30 berättelser och 0 problem, 125 tester är gröna och typkontrollen är ren.
+- Kvar: de 14 kartmakartexterna (`approved: false`) och beslutet om släktforskningsmaterial (planerat till 2026-12-04, ännu inte loggat).
+
 ## 2026-11-30 – Steg 4 (tekniska val, ingen GRIND)
 - 27 nya berättelser skrivna av fyra subagenter (en per område) ur kandidater som `scripts/kurera-kandidater.mjs` plockar ur råfilen (bild, beskrivning på minst 200 tecken, årtal, spridning över årtionden). Tillsammans med de tre godkända blir det 30: Gamla stan 7, Södermalm 7, Östermalm 6, City 7 (+ de tre befintliga).
 - Mekanisk kontroll: `npm run kurera:kontroll` (`scripts/lib/story-check.mjs`) kräver att varje tal och egennamn i texten finns i postens fält, 2–4 meningar, rätt källänk, inga långa tankstreck och inga dubbletter. Alla 30 klarar den. Kontrollen bevisar inte att texten är sann, bara att inget nytt namn eller tal har tillkommit. Du läser fortfarande varje text.
