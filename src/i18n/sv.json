@@ -72,5 +72,17 @@
   "makers.more.heading": "Fler kartmakare",
   "makers.more.intro": "Personer med en eller två kartor. Kartorna finns i Kartboken.",
   "makers.more.row": "{name}, {count}",
-  "makers.count.one": "1 karta"
+  "makers.count.one": "1 karta",
+  "tidslinje.intro": "Välj en del av staden. Sedan går du genom tiden, ett årtionde i taget, med kartor och bilder blandade.",
+  "tidslinje.areaIntro": "Välj ett årtionde. De äldsta kommer först.",
+  "tidslinje.decade": "{decade}-talet",
+  "tidslinje.decade.unknown": "Utan årtal",
+  "tidslinje.count": "{count} kartor och bilder",
+  "tidslinje.count.one": "1 karta eller bild",
+  "tidslinje.heading": "{area}, {decade}",
+  "tidslinje.prev": "Föregående: {decade}",
+  "tidslinje.next": "Nästa: {decade}",
+  "tidslinje.decadeNav": "Bläddra mellan årtionden",
+  "tidslinje.more": "Visa fler",
+  "tidslinje.notFound": "Det här finns inte i tidslinjen."
 }

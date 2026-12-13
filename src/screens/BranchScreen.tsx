@@ -1,8 +1,12 @@
+import { t } from '../i18n/t';
 import type { BranchId } from '../types';
 import { BranchPlaceholder } from './BranchPlaceholder';
 import { KartDetail } from './arkivet/KartDetail';
 import { Kartboken } from './arkivet/Kartboken';
 import { INSTITUTIONS_SEGMENT, Institutions, Kartmakarna, MakerPage } from './arkivet/Kartmakarna';
+import { DecadeScreen } from './tidslinje/DecadeScreen';
+import { ItemScreen } from './tidslinje/ItemScreen';
+import { AreaPicker, DecadeList, isKnownArea } from './tidslinje/Tidslinje';
 
 // Picks the screen for a branch. `rest` is what follows the branch in the route, e.g. a map id or a maker slug.
 export function BranchScreen({ branch, rest }: { branch: BranchId; rest: string[] }) {
@@ -15,6 +19,16 @@ export function BranchScreen({ branch, rest }: { branch: BranchId; rest: string[
       // A map opened from a maker page lives under it, so Back returns to that page: kartmakarna/<slug>/<mapId>.
       if (rest[1]) return <KartDetail id={rest[1]} />;
       return detail === INSTITUTIONS_SEGMENT ? <Institutions /> : <MakerPage slug={detail} />;
+    case 'tidslinje': {
+      // tidslinje/<area>/<decade>/<itemId>: each level is its own screen, so Back walks up one step.
+      const [area, decade, itemId] = rest;
+      if (!area) return <AreaPicker />;
+      if (!isKnownArea(area)) return <p>{t('tidslinje.notFound')}</p>;
+      if (!decade) return <DecadeList area={area} />;
+      // The key gives each decade a fresh screen state ("Visa fler" pages) when moving to the next decade.
+      if (!itemId) return <DecadeScreen key={`${area}/${decade}`} area={area} decade={decade} />;
+      return <ItemScreen area={area} decade={decade} id={itemId} />;
+    }
     default:
       return <BranchPlaceholder />;
   }
