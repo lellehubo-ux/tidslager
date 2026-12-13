@@ -41,14 +41,15 @@ Lelle builds through natural language only and does not write code. He works on 
 tidslager/
   CLAUDE.md
   docs/            SPEC.md, BYGGSEKVENS.md, types.ts, BESLUT.md (log of GRIND answers)
-  scripts/         build-data.mjs and helpers
+  scripts/         build-data.mjs and helpers; mallar/ (empty templates); slakt-filter.mjs (npm run slakt)
   data/raw/        poster.jsonl (gitignored, 66 MB)
   data/zoom/       rendered map zoom images (gitignored, 300–500 MB, uploaded to hosting separately)
   public/data/     generated catalogue JSON (committed)
   content/         curated texts: dagens/, kartmakare/ (committed); *-utkast/ drafts, dev only
   profiles/        standard.json, enkel.json (no personal data)
   private/         gitignored: slakt.json, mina-platser.json, bilagor/
-  src/
+  src/             personal/ = code for the on-device import (never name a source folder "private":
+                   .gitignore's private/ matches it at any depth)
 ```
 
 ## Working style

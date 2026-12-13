@@ -1,32 +1,44 @@
 import { useEffect } from 'react';
+import { t } from './i18n/t';
 import { BackButton } from './nav/BackButton';
 import { BottomTabs } from './nav/BottomTabs';
 import { branchLabel, modeLabel } from './nav/labels';
-import { backPath, modeOfBranch } from './nav/routes';
+import { backPath, resolveScreen } from './nav/routes';
 import { forgetUnlessAncestor, hasMemory } from './nav/screenMemory';
 import { useRoute } from './nav/useRoute';
 import { profile } from './profile';
 import { BranchScreen } from './screens/BranchScreen';
 import { Home } from './screens/Home';
+import { ImportScreen } from './screens/ImportScreen';
 import { ModeScreen } from './screens/ModeScreen';
-import type { BranchId, ModeId } from './types';
 
 // App shell: header row, one screen, and navigation as the profile prescribes.
 export function App() {
   const route = useRoute();
-  const [first, second] = route;
-
-  const mode = first && first in profile.modes ? (first as ModeId) : undefined;
-  const branch = mode && second && modeOfBranch(profile, second) === mode ? second : undefined;
+  const resolved = resolveScreen(profile, route);
 
   let title = profile.appName;
   let screen = <Home />;
-  if (mode && branch) {
-    title = branchLabel(branch);
-    screen = <BranchScreen branch={branch as BranchId} rest={route.slice(2)} />;
-  } else if (mode) {
-    title = modeLabel(mode);
-    screen = <ModeScreen mode={mode} />;
+  let back: string | undefined;
+  let mode: string | undefined;
+  switch (resolved.kind) {
+    case 'import':
+      title = t('import.title');
+      screen = <ImportScreen />;
+      back = '/';
+      break;
+    case 'branch':
+      mode = resolved.mode;
+      title = branchLabel(resolved.branch);
+      screen = <BranchScreen branch={resolved.branch} rest={resolved.rest} />;
+      back = backPath(profile, route);
+      break;
+    case 'mode':
+      mode = resolved.mode;
+      title = modeLabel(resolved.mode);
+      screen = <ModeScreen mode={resolved.mode} />;
+      back = backPath(profile, route.slice(0, 1));
+      break;
   }
 
   // A new screen starts at the top, as a page load would.
@@ -37,11 +49,10 @@ export function App() {
     if (!hasMemory(routeKey)) window.scrollTo(0, 0);
   }, [routeKey]);
 
-  const atHome = !mode;
   return (
     <div className="shell">
       <header className="app-header">
-        {!atHome && <BackButton to={backPath(profile, branch ? route : route.slice(0, 1))} />}
+        {back !== undefined && <BackButton to={back} />}
         <h1>{title}</h1>
       </header>
       <main id="main">{screen}</main>

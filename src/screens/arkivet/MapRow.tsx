@@ -8,13 +8,15 @@ interface Props {
   compact?: boolean;
   // Mixed lists (the timeline) say what each row is: "Foto", "Karta", "Ritning".
   showType?: boolean;
+  // The route segment of the item view, when it is not the bare id (Släkten: "karta-<id>").
+  segment?: string;
 }
 
 // One item in a list: year large, thumbnail from `bild`, title and creator. A link to the item view.
-export function MapRow({ item, base, compact = false, showType = false }: Props) {
+export function MapRow({ item, base, compact = false, showType = false, segment = String(item.id) }: Props) {
   return (
     <li>
-      <a className="map-row" href={`#${base}/${item.id}`}>
+      <a className="map-row" href={`#${base}/${segment}`}>
         {!compact && <img src={item.thumb} alt="" loading="lazy" width={96} height={96} />}
         <span className="map-row-text">
           <span className="map-row-year">{yearText(item)}</span>

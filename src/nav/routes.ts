@@ -26,6 +26,27 @@ export function pathFor(profile: Profile, id: string): string | undefined {
   return mode ? `/${mode}/${id}` : undefined;
 }
 
+// The hidden import page (SPEC §6). Not a mode, so it is resolved before the mode lookup.
+export const IMPORT_SEGMENT = 'import';
+
+export type Screen =
+  | { kind: 'home' }
+  | { kind: 'import' }
+  | { kind: 'mode'; mode: ModeId }
+  | { kind: 'branch'; mode: ModeId; branch: BranchId; rest: string[] };
+
+// Which screen a route shows. Anything the profile does not have falls back to the start screen.
+export function resolveScreen(profile: Profile, segments: string[]): Screen {
+  const [first, second] = segments;
+  if (first === IMPORT_SEGMENT && profile.features.import) return { kind: 'import' };
+  if (!first || !(first in profile.modes)) return { kind: 'home' };
+  const mode = first as ModeId;
+  if (second && modeOfBranch(profile, second) === mode) {
+    return { kind: 'branch', mode, branch: second as BranchId, rest: segments.slice(2) };
+  }
+  return { kind: 'mode', mode };
+}
+
 // Where Back leads. A branch that has its own home button goes straight to the start screen,
 // so the user never lands on a middle screen they have not seen. Reads the profile; no profile id checks.
 export function backPath(profile: Profile, segments: string[]): string {

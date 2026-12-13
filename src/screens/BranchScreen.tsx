@@ -6,6 +6,8 @@ import { Kartboken } from './arkivet/Kartboken';
 import { INSTITUTIONS_SEGMENT, Institutions, Kartmakarna, MakerPage } from './arkivet/Kartmakarna';
 import { DecadeScreen } from './tidslinje/DecadeScreen';
 import { ItemScreen } from './tidslinje/ItemScreen';
+import { MinaGator } from './mitt/MinaGator';
+import { Slakten } from './mitt/Slakten';
 import { AreaPicker, DecadeList, isKnownArea } from './tidslinje/Tidslinje';
 
 // Picks the screen for a branch. `rest` is what follows the branch in the route, e.g. a map id or a maker slug.
@@ -29,6 +31,10 @@ export function BranchScreen({ branch, rest }: { branch: BranchId; rest: string[
       if (!itemId) return <DecadeScreen key={`${area}/${decade}`} area={area} decade={decade} />;
       return <ItemScreen area={area} decade={decade} id={itemId} />;
     }
+    case 'mina-gator':
+      return <MinaGator rest={rest} />;
+    case 'slakten':
+      return <Slakten rest={rest} />;
     default:
       return <BranchPlaceholder />;
   }

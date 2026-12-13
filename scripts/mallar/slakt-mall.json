@@ -1,0 +1,34 @@
+{
+  "_hjälp": "Mall för Släkten. Kopiera blocket under persons en gång per person. Bara name och born krävs. Personer födda efter 1930 utan dödsdatum, och personer utan födelseår, tas bort när du kör npm run slakt. kind för en plats: födelse, bostad, arbete, vigsel, död eller annat. kind för en bilaga: dokument, foto eller annat. file är filnamnet i private/bilagor. Fält du inte vet lämnar du tomma eller tar bort. Fält som börjar med _ läses inte.",
+  "source": "manual",
+  "exportedAt": "",
+  "persons": [
+    {
+      "id": "p1",
+      "name": "Förnamn Efternamn",
+      "born": "1885",
+      "died": "1960",
+      "relation": "till exempel farfars far",
+      "note": "",
+      "places": [
+        {
+          "kind": "bostad",
+          "years": "1910–1925",
+          "parish": "Katarina",
+          "block": "",
+          "street": "Götgatan",
+          "address": "",
+          "sourceNote": "till exempel husförhörslängd"
+        }
+      ],
+      "attachments": [
+        {
+          "file": "exempel-foto.jpg",
+          "kind": "foto",
+          "caption": "Bildtext",
+          "sourceNote": ""
+        }
+      ]
+    }
+  ]
+}

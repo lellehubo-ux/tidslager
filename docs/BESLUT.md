@@ -2,6 +2,15 @@
 
 Svar vid varje GRIND, nyast överst.
 
+## 2026-12-13 – Steg 6 (tekniska val, före GRIND 5)
+- **Ingen GEDCOM än.** Huvudvägen är mallen: `npm run slakt` kopierar `scripts/mallar/slakt-mall.json` och `mina-platser-mall.json` till `private/` första gången. Nästa gång filtreras levande personer bort och `private/slakt.json` och `private/mina-platser.json` skrivs. Skriptet skriver bara ut antal. `scripts/gedcom-till-json.mjs` byggs bara om en GEDCOM-fil finns senast 2026-12-16 (BESLUT 2026-12-13).
+- **Filtret finns på ett ställe:** `src/personal/living.ts`. Det körs både av skriptet (Node kör TypeScript direkt, Node 22.18 eller senare krävs, Lelle har 25.4) och igen vid importen på enheten. Regeln: personen behålls bara om födelseåret är känt och personen har ett dödsdatum eller är född 1930 eller tidigare.
+- **Kodmappen heter `src/personal/`, inte `src/private/`.** Regeln `private/` i `.gitignore` matchar mappar med det namnet på alla nivåer, så koden hade aldrig kommit med i git. Regeln behålls bred, eftersom den skyddar data. Behörighetsregeln för skalkommandon stoppar också allt som heter private.
+- **Importen** (`/#/import`) avgörs före lägesuppslaget (`resolveScreen` i `src/nav/routes.ts`, med test), och bara om profilen har `features.import`. En knapp tar emot alla filer på en gång: JSON-filer läses som data, allt annat sparas som bilagor under sitt filnamn. Sidan visar bara antal, namnen på filer som inte kunde läsas och resultatet av `persisted()`. Fel loggas bara med feltyp, eftersom JSON-felmeddelanden kan citera filens innehåll.
+- **Församlingskartor:** en karta hör till en församling när titeln har församlingens namn följt av "församling" (Küsel 1847–51: Jacob, Klara, Adolf Fredrik, Katarina, Johannes, Maria). Stavningar som Jacob och Jakob behandlas lika. Fyra församlingar saknar egen titel och kopplas till Küsels karta över stadsdelen: Hedvig Eleonora till Ladugårdslandet 1850, Ulrika Eleonora och Kungsholm till Kungsholmen 1847, Storkyrkan och Nikolai till Gamla stan 1848, samt Maria Magdalena till "Maria församling" 1850. Länken visar kartans egen titel, inte vår koppling. **Lelle bekräftar kopplingen vid GRIND 5.**
+- **Kartor från tiden** (Mina gator): upp till tre kartor över hela staden, valda på titeln (till exempel "års karta över Stockholm" och "Stockholmskarta"), högst 25 år från platsens år. Förslag, utställningar och liknande är uteslutna. En plats utan år får inga kartor.
+- **Inte med till jul:** bilder per kvarter (katalogen har inget kvartersindex) och kartprickar (steg 9). Ett kvarter utan gata visar texten att inga gatubilder hittades.
+
 ## 2026-12-13 – Efter Fable-kontroll steg 4–5 (Fable: UNDERKÄND)
 - Lelle godkänner alla åtgärder: Måste 1 (datafil per berättelse i Dagens tidsresa), Bör 2–4 och 6, och Bör 8 (importrutten), som görs först i steg 6. Berättelsen om järnvägstunneln skrivs om enligt Bör 7 och går tillbaka till utkast för nytt godkännande.
 - Tidslinjen visar 60 rader åt gången bakom "Visa fler" (fråga 1).

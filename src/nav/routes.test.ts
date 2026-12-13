@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import standard from '../../profiles/standard.json';
 import enkel from '../../profiles/enkel.json';
 import type { Profile } from '../types';
-import { backPath, modeOfBranch, parentPath, parsePath, pathFor } from './routes';
+import { backPath, modeOfBranch, parentPath, parsePath, pathFor, resolveScreen } from './routes';
 
 describe('routes', () => {
   it('parses hash paths', () => {
@@ -25,6 +25,32 @@ describe('routes', () => {
   it('returns undefined for things the profile does not have', () => {
     expect(pathFor(enkel as Profile, 'har')).toBeUndefined();
     expect(pathFor(enkel as Profile, 'tona')).toBeUndefined();
+  });
+});
+
+describe('resolveScreen', () => {
+  it('resolves the hidden import page before the mode lookup, in both profiles', () => {
+    expect(resolveScreen(enkel as Profile, ['import'])).toEqual({ kind: 'import' });
+    expect(resolveScreen(standard as Profile, ['import'])).toEqual({ kind: 'import' });
+  });
+
+  it('falls back home when the profile has no import', () => {
+    const noImport = { ...enkel, features: { ...enkel.features, import: false } } as Profile;
+    expect(resolveScreen(noImport, ['import'])).toEqual({ kind: 'home' });
+  });
+
+  it('resolves home, modes and branches with the rest of the route', () => {
+    expect(resolveScreen(enkel as Profile, [])).toEqual({ kind: 'home' });
+    expect(resolveScreen(enkel as Profile, ['har'])).toEqual({ kind: 'home' });
+    expect(resolveScreen(enkel as Profile, ['mitt-stockholm'])).toEqual({ kind: 'mode', mode: 'mitt-stockholm' });
+    expect(resolveScreen(enkel as Profile, ['mitt-stockholm', 'slakten', 'p1'])).toEqual({
+      kind: 'branch',
+      mode: 'mitt-stockholm',
+      branch: 'slakten',
+      rest: ['p1'],
+    });
+    // A branch under the wrong mode shows the mode.
+    expect(resolveScreen(enkel as Profile, ['arkivet', 'slakten'])).toEqual({ kind: 'mode', mode: 'arkivet' });
   });
 });
 
