@@ -45,7 +45,7 @@ tidslager/
   data/raw/        poster.jsonl (gitignored, 66 MB)
   data/zoom/       rendered map zoom images (gitignored, 300–500 MB, uploaded to hosting separately)
   public/data/     generated catalogue JSON (committed)
-  content/         curated texts: dagens/, kartmakare/, platser/ (committed)
+  content/         curated texts: dagens/, kartmakare/ (committed); *-utkast/ drafts, dev only
   profiles/        standard.json, enkel.json (no personal data)
   private/         gitignored: slakt.json, mina-platser.json, bilagor/
   src/

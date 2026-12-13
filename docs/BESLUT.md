@@ -2,6 +2,13 @@
 
 Svar vid varje GRIND, nyast överst.
 
+## 2026-12-13 – Efter Fable-kontroll steg 4–5 (Fable: UNDERKÄND)
+- Lelle godkänner alla åtgärder: Måste 1 (datafil per berättelse i Dagens tidsresa), Bör 2–4 och 6, och Bör 8 (importrutten), som görs först i steg 6. Berättelsen om järnvägstunneln skrivs om enligt Bör 7 och går tillbaka till utkast för nytt godkännande.
+- Tidslinjen visar 60 rader åt gången bakom "Visa fler" (fråga 1).
+- Kartmakartexterna (fråga 2): Lelle godkänner de 14 i kurera före frysen. Tills dess ligger de som utkast och följer inte med i produktionsbygget (Bör 5, väg a).
+- Tidsplan (fråga 4): GEDCOM-skriptet byggs bara om en GEDCOM-fil finns senast 2026-12-16. Annars blir det bara mallen för en manuell lista. A3-filen och enhetsprovet på Chromebook ligger kvar i steg 7 (fråga 3 och 4).
+- Områdena (Bör 6): `content/platser/omraden.json` används inte. Områdena definieras i `scripts/lib/areas.mjs` (mönster vid bygget), i `profile.defaultAreas` (vilka som visas) och i `sv.json` (namn). Den tomma mappen `content/platser/` tas bort.
+
 ## 2026-12-12 – Släkten till jul (beslutet som var planerat till 2026-12-04)
 - Lelle vill ha Släkten med i julversionen av `enkel`.
 - Underlaget är "väldigt blandat material". Mängd personer och bilagor är okänd. Därför följer steg 6 spec fullt ut: mallen `private/slakt-mall.json` (`source: 'manual'`) är huvudvägen, `scripts/gedcom-till-json.mjs` byggs om någon del finns som GEDCOM, bilagor av typen dokument och foto stöds, och listan får sökning när den har fler än 20 personer.
