@@ -1,14 +1,16 @@
 import type { MakerText } from '../types';
 
-// Curated maker texts are bundled at build time (content/kartmakare/<slug>.json).
-const modules = import.meta.glob<MakerText>('../../content/kartmakare/*.json', { eager: true, import: 'default' });
+// Approved maker texts are bundled at build time (content/kartmakare/<slug>.json).
+const approved = import.meta.glob<MakerText>('../../content/kartmakare/*.json', { eager: true, import: 'default' });
 
-const INCLUDE_DRAFTS = import.meta.env.DEV;
+// Drafts (content/kartmakare-utkast/) exist only in the dev server, so Lelle can read them in place. The condition
+// is a build-time constant, so the production bundle never contains unapproved text (Fable steg 4–5, punkt 5).
+const drafts = import.meta.env.DEV
+  ? import.meta.glob<MakerText>('../../content/kartmakare-utkast/*.json', { eager: true, import: 'default' })
+  : {};
 
-const bySlug = new Map(Object.values(modules).map((text) => [text.slug, text]));
+const bySlug = new Map([...Object.values(drafts), ...Object.values(approved)].map((text) => [text.slug, text]));
 
-// Production shows approved texts only; dev also shows drafts so Lelle can read them.
 export function makerText(slug: string): MakerText | undefined {
-  const text = bySlug.get(slug);
-  return text && (text.approved || INCLUDE_DRAFTS) ? text : undefined;
+  return bySlug.get(slug);
 }

@@ -1,30 +1,42 @@
-// Step 4: local curation page for Dagens tidsresa. Usage: npm run kurera  (then open http://127.0.0.1:4310)
-// Folders: content/dagens-utkast (drafts), content/dagens (approved, bundled), content/dagens-avvisade (rejected).
+// Local curation page for Dagens tidsresa (step 4) and the maker texts (Fable steg 4–5, punkt 5).
+// Usage: npm run kurera  (then open http://127.0.0.1:4310)
+// Each collection has three folders: drafts (dev only), approved (bundled) and rejected (never bundled).
 // Binds to 127.0.0.1 only and never runs in the production build.
 import { createReadStream } from 'node:fs';
 import { mkdir, readdir, readFile, unlink, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { createInterface } from 'node:readline';
 import { join } from 'node:path';
+import { checkMakerText } from './lib/maker-check.mjs';
 import { checkStory } from './lib/story-check.mjs';
 
 const PORT = 4310;
 const HOST = '127.0.0.1';
-const FOLDERS = { utkast: 'content/dagens-utkast', godkand: 'content/dagens', avvisad: 'content/dagens-avvisade' };
 const ID_PATTERN = /^[0-9a-z-]+$/;
+
+const COLLECTIONS = {
+  dagens: {
+    idOf: (entry) => entry.id,
+    folders: { utkast: 'content/dagens-utkast', godkand: 'content/dagens', avvisad: 'content/dagens-avvisade' },
+  },
+  kartmakare: {
+    idOf: (entry) => entry.slug,
+    folders: { utkast: 'content/kartmakare-utkast', godkand: 'content/kartmakare', avvisad: 'content/kartmakare-avvisade' },
+  },
+};
 
 const page = await readFile(new URL('./kurera-sida.html', import.meta.url), 'utf8');
 
-async function loadStories() {
-  const stories = [];
-  for (const [status, folder] of Object.entries(FOLDERS)) {
+async function loadEntries(collection) {
+  const entries = [];
+  for (const [status, folder] of Object.entries(COLLECTIONS[collection].folders)) {
     await mkdir(folder, { recursive: true });
     for (const name of await readdir(folder)) {
       if (!name.endsWith('.json')) continue;
-      stories.push({ status, story: JSON.parse(await readFile(join(folder, name), 'utf8')) });
+      entries.push({ status, entry: JSON.parse(await readFile(join(folder, name), 'utf8')) });
     }
   }
-  return stories;
+  return entries;
 }
 
 async function loadPosts(itemIds) {
@@ -38,8 +50,10 @@ async function loadPosts(itemIds) {
   return posts;
 }
 
-function statusOf(id, all) {
-  return all.find(({ story }) => story.id === id)?.status;
+async function loadCatalogue() {
+  const makers = JSON.parse(await readFile('public/data/kartmakare.json', 'utf8'));
+  const maps = JSON.parse(await readFile('public/data/kartor.json', 'utf8'));
+  return { makers: new Map(makers.map((maker) => [maker.slug, maker])), maps: new Map(maps.map((map) => [map.id, map])) };
 }
 
 function send(res, code, body, type = 'application/json; charset=utf-8') {
@@ -53,42 +67,73 @@ async function readBody(req) {
   return JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}');
 }
 
-const stories = await loadStories();
-const posts = await loadPosts(new Set(stories.map(({ story }) => story.itemId)));
-console.log(`${stories.length} berättelser laddade, ${posts.size} poster hittade.`);
+const stories = await loadEntries('dagens');
+const posts = await loadPosts(new Set(stories.map(({ entry }) => entry.itemId)));
+const catalogue = await loadCatalogue();
+console.log(`${stories.length} berättelser laddade, ${posts.size} poster hittade, ${catalogue.makers.size} kartmakare.`);
+
+const problemsOf = {
+  dagens: (story) => checkStory(story, posts.get(story.itemId)),
+  kartmakare: (text) => checkMakerText(text, catalogue.makers.get(text.slug), catalogue.maps),
+};
+
+function storyRow(status, story) {
+  const post = posts.get(story.itemId);
+  return {
+    status,
+    id: story.id,
+    text: story.text,
+    problems: problemsOf.dagens(story),
+    title: post ? post.titel : story.id,
+    meta: post && [post.typ, post.tid, post.upphov, post.institution, post.licens].join(' · '),
+    url: post?.url,
+    image: post?.bild,
+    sourceText: post?.beskrivning,
+  };
+}
+
+function makerRow(status, text) {
+  const maker = catalogue.makers.get(text.slug);
+  const maps = (maker?.mapIds ?? []).map((id) => catalogue.maps.get(id)).filter(Boolean);
+  return {
+    status,
+    id: text.slug,
+    text: text.text,
+    problems: problemsOf.kartmakare(text),
+    title: maker ? maker.name : text.slug,
+    meta: maker && [maker.lived, `${maps.length} kartor`].filter(Boolean).join(' · '),
+    url: maps[0]?.sourceUrl,
+    image: maps[0]?.thumb,
+    // The maker's maps are the source for the text, so they replace the post description.
+    sourceText: maps.map((map) => `${map.year.label}: ${map.title}`).join('\n'),
+  };
+}
+
+const rowOf = { dagens: storyRow, kartmakare: makerRow };
 
 const server = createServer(async (req, res) => {
   try {
-    if (req.method === 'GET' && req.url === '/') return send(res, 200, page, 'text/html; charset=utf-8');
-    if (req.method === 'GET' && req.url === '/api/stories') {
-      const all = await loadStories();
-      const rows = all.map(({ status, story }) => {
-        const post = posts.get(story.itemId);
-        return {
-          status,
-          story,
-          problems: checkStory(story, post),
-          post: post && {
-            titel: post.titel, typ: post.typ, tid: post.tid, upphov: post.upphov, institution: post.institution,
-            licens: post.licens, bild: post.bild, beskrivning: post.beskrivning, url: post.url,
-          },
-        };
-      });
-      return send(res, 200, rows.sort((a, b) => a.story.id.localeCompare(b.story.id)));
+    const url = new URL(req.url, `http://${HOST}`);
+    const collection = url.searchParams.get('samling') ?? 'dagens';
+    if (req.method === 'GET' && url.pathname === '/') return send(res, 200, page, 'text/html; charset=utf-8');
+    if (!COLLECTIONS[collection]) return send(res, 400, { error: 'Okänd samling' });
+    const { folders, idOf } = COLLECTIONS[collection];
+
+    if (req.method === 'GET' && url.pathname === '/api/entries') {
+      const rows = (await loadEntries(collection)).map(({ status, entry }) => rowOf[collection](status, entry));
+      return send(res, 200, rows.sort((a, b) => a.id.localeCompare(b.id)));
     }
-    if (req.method === 'POST' && req.url === '/api/story') {
+    if (req.method === 'POST' && url.pathname === '/api/entry') {
       const { id, to, text } = await readBody(req);
-      if (!ID_PATTERN.test(id ?? '') || !FOLDERS[to]) return send(res, 400, { error: 'Ogiltig begäran' });
-      const all = await loadStories();
-      const from = statusOf(id, all);
-      if (!from) return send(res, 404, { error: 'Hittar inte berättelsen' });
-      const story = all.find((row) => row.story.id === id).story;
-      if (typeof text === 'string' && text.trim()) story.text = text.trim();
-      story.approved = to === 'godkand';
-      const target = join(FOLDERS[to], `${id}.json`);
-      await writeFile(target, `${JSON.stringify(story, null, 2)}\n`);
-      if (from !== to) await unlink(join(FOLDERS[from], `${id}.json`));
-      return send(res, 200, { ok: true, problems: checkStory(story, posts.get(story.itemId)) });
+      if (!ID_PATTERN.test(id ?? '') || !folders[to]) return send(res, 400, { error: 'Ogiltig begäran' });
+      const found = (await loadEntries(collection)).find(({ entry }) => idOf(entry) === id);
+      if (!found) return send(res, 404, { error: 'Hittar inte texten' });
+      const { entry, status: from } = found;
+      if (typeof text === 'string' && text.trim()) entry.text = text.trim();
+      entry.approved = to === 'godkand';
+      await writeFile(join(folders[to], `${id}.json`), `${JSON.stringify(entry, null, 2)}\n`);
+      if (from !== to) await unlink(join(folders[from], `${id}.json`));
+      return send(res, 200, { ok: true, problems: problemsOf[collection](entry) });
     }
     return send(res, 404, { error: 'Finns inte' });
   } catch (error) {

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kurera Dagens tidsresa</title>
+<title>Kurera</title>
 <style>
   :root { --bg:#f6f1e7; --card:#fff; --ink:#1f1b16; --muted:#6b6256; --line:#d9d0bf; --ok:#2f6b3a; --bad:#9b2c2c; --warn:#8a5a00; }
   * { box-sizing: border-box; }
@@ -13,6 +13,7 @@
   nav { display:flex; gap:8px; flex-wrap:wrap; }
   nav button { font:inherit; padding:8px 14px; border:1px solid var(--line); background:var(--card); border-radius:8px; cursor:pointer; }
   nav button[aria-pressed="true"] { background:var(--ink); color:#fff; }
+  #collections { margin-bottom:8px; }
   main { max-width:900px; margin:0 auto; padding:16px; display:grid; gap:16px; }
   article { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; display:grid; grid-template-columns:240px 1fr; }
   @media (max-width:640px) { article { grid-template-columns:1fr; } }
@@ -34,13 +35,16 @@
 </head>
 <body>
 <header>
-  <h1>Kurera Dagens tidsresa</h1>
-  <nav id="tabs"></nav>
+  <h1>Kurera</h1>
+  <nav id="collections" aria-label="Samling"></nav>
+  <nav id="tabs" aria-label="Status"></nav>
 </header>
 <main id="list"></main>
 <script>
+  const COLLECTIONS = { dagens: 'Dagens tidsresa', kartmakare: 'Kartmakare' };
   const LABELS = { utkast: 'Utkast', godkand: 'Godkända', avvisad: 'Avvisade' };
   let rows = [];
+  let collection = 'dagens';
   let tab = 'utkast';
 
   function el(tag, props = {}, ...children) {
@@ -50,16 +54,16 @@
   }
 
   async function load() {
-    const response = await fetch('/api/stories');
+    const response = await fetch(`/api/entries?samling=${collection}`);
     rows = await response.json();
     render();
   }
 
   async function move(row, to, text, note) {
-    const response = await fetch('/api/story', {
+    const response = await fetch(`/api/entry?samling=${collection}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id: row.story.id, to, text }),
+      body: JSON.stringify({ id: row.id, to, text }),
     });
     if (!response.ok) {
       note.textContent = 'Kunde inte spara, se terminalen.';
@@ -69,36 +73,37 @@
   }
 
   function card(row) {
-    const { story, post, problems, status } = row;
-    const area = el('textarea', { value: story.text, 'aria-label': 'Berättelsens text' });
+    const area = el('textarea', { value: row.text, 'aria-label': 'Text' });
     const note = el('span', { className: 'saved' });
     const actions = el('div', { className: 'actions' });
-    if (status !== 'godkand') actions.append(el('button', { className: 'ok', textContent: 'Godkänn', onclick: () => move(row, 'godkand', area.value, note) }));
-    if (status !== 'avvisad') actions.append(el('button', { className: 'no', textContent: 'Avvisa', onclick: () => move(row, 'avvisad', area.value, note) }));
-    if (status !== 'utkast') actions.append(el('button', { textContent: 'Tillbaka till utkast', onclick: () => move(row, 'utkast', area.value, note) }));
-    if (status === 'utkast') actions.append(el('button', { textContent: 'Spara ändrad text', onclick: () => move(row, 'utkast', area.value, note) }));
+    if (row.status !== 'godkand') actions.append(el('button', { className: 'ok', textContent: 'Godkänn', onclick: () => move(row, 'godkand', area.value, note) }));
+    if (row.status !== 'avvisad') actions.append(el('button', { className: 'no', textContent: 'Avvisa', onclick: () => move(row, 'avvisad', area.value, note) }));
+    if (row.status !== 'utkast') actions.append(el('button', { textContent: 'Tillbaka till utkast', onclick: () => move(row, 'utkast', area.value, note) }));
+    if (row.status === 'utkast') actions.append(el('button', { textContent: 'Spara ändrad text', onclick: () => move(row, 'utkast', area.value, note) }));
     actions.append(note);
 
-    const lead = post
-      ? el('div', { className: 'meta' }, `${post.typ} · ${post.tid} · ${post.upphov} · ${post.institution} · ${post.licens} · `, el('a', { href: post.url, target: '_blank', rel: 'noopener', textContent: 'Öppna posten' }))
-      : el('div', { className: 'meta', textContent: 'Posten hittades inte i råfilen.' });
+    const lead = row.meta
+      ? el('div', { className: 'meta' }, `${row.meta} · `, row.url ? el('a', { href: row.url, target: '_blank', rel: 'noopener', textContent: 'Öppna posten' }) : null)
+      : el('div', { className: 'meta', textContent: 'Källan hittades inte.' });
+    const sourceLabel = collection === 'kartmakare' ? 'Kartmakarens kartor' : 'Postens egen beskrivning';
 
     return el('article', {},
-      el('div', { className: 'pic' }, post ? el('img', { src: post.bild, alt: '', loading: 'lazy' }) : null),
+      el('div', { className: 'pic' }, row.image ? el('img', { src: row.image, alt: '', loading: 'lazy' }) : null),
       el('div', { className: 'body' },
-        el('strong', { textContent: post ? post.titel : story.id }),
+        el('strong', { textContent: row.title }),
         lead,
         area,
-        problems.length ? el('ul', { className: 'problems' }, ...problems.map((p) => el('li', { textContent: p }))) : null,
-        post ? el('details', {}, el('summary', { textContent: 'Postens egen beskrivning' }), el('p', { textContent: post.beskrivning })) : null,
+        row.problems.length ? el('ul', { className: 'problems' }, ...row.problems.map((p) => el('li', { textContent: p }))) : null,
+        row.sourceText ? el('details', {}, el('summary', { textContent: sourceLabel }), el('p', { textContent: row.sourceText })) : null,
         actions,
       ),
     );
   }
 
   function render() {
-    const tabs = document.getElementById('tabs');
-    tabs.replaceChildren(...Object.entries(LABELS).map(([key, label]) => {
+    document.getElementById('collections').replaceChildren(...Object.entries(COLLECTIONS).map(([key, label]) =>
+      el('button', { textContent: label, 'aria-pressed': String(collection === key), onclick: () => { collection = key; tab = 'utkast'; load(); } })));
+    document.getElementById('tabs').replaceChildren(...Object.entries(LABELS).map(([key, label]) => {
       const count = rows.filter((row) => row.status === key).length;
       return el('button', { textContent: `${label} (${count})`, 'aria-pressed': String(tab === key), onclick: () => { tab = key; render(); } });
     }));
