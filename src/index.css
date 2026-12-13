@@ -62,6 +62,12 @@ a { color: var(--color-accent); }
   align-items: flex-start;
   gap: 0.5rem;
   padding: 1rem 1rem 0.5rem;
+  /* Stays at the top so Back is always within reach, also far down a long list (Fable steg 4–5, punkt 3). */
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--color-paper);
+  border-bottom: 1px solid var(--color-line);
 }
 
 .app-header h1 { margin: 0; }

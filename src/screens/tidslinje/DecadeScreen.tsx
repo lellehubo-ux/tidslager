@@ -3,13 +3,14 @@ import { LoadState } from '../../data/LoadState';
 import { useJson } from '../../data/useJson';
 import { t } from '../../i18n/t';
 import { recalled, remember, useRestoreScroll } from '../../nav/screenMemory';
-import { decadeLabel, findDecade, neighbours, pagesToShow, TIDSLINJE_PATH } from '../../tidslinje/timeline';
+import { decadeLabel, findDecade, neighbours, ROWS_PER_STEP, rowsToShow, TIDSLINJE_PATH } from '../../tidslinje/timeline';
 import type { AreaIndex, DecadeList } from '../../types';
 import { MapRow } from '../arkivet/MapRow';
 import { areaName, countText } from './Tidslinje';
 
-// One decade of one area: maps and pictures mixed, oldest first (SPEC §3). Only this decade is fetched,
-// and a decade split into several files shows one file at a time behind "Visa fler".
+// One decade of one area: maps and pictures mixed, oldest first (SPEC §3). Only this decade is fetched.
+// Rows come ROWS_PER_STEP at a time behind "Visa fler"; a decade split into several files fetches the next file
+// only when the rows reach it.
 export function DecadeScreen({ area, decade }: { area: string; decade: string }) {
   const { state, retry } = useJson<AreaIndex>(`omraden/${area}/index.json`);
   return (
@@ -22,15 +23,16 @@ export function DecadeScreen({ area, decade }: { area: string; decade: string })
 function DecadeBody({ index, area, decade }: { index: AreaIndex; area: string; decade: string }) {
   const entry = findDecade(index, decade);
   const base = `${TIDSLINJE_PATH}/${encodeURIComponent(area)}/${decade}`;
-  // The route key, so that Back from an item restores pages and scroll (see screenMemory).
+  // The route key, so that Back from an item restores rows and scroll (see screenMemory).
   const memoryKey = base.slice(1);
-  const [pages, setPagesState] = useState(() => pagesToShow(recalled(memoryKey).pages, entry?.files.length ?? 1));
+  const [rows, setRowsState] = useState(() => rowsToShow(recalled(memoryKey).rows, entry?.count ?? 0));
   useRestoreScroll(memoryKey);
 
   if (!entry) return <p>{t('tidslinje.notFound')}</p>;
   const showMore = () => {
-    remember(memoryKey, { pages: pages + 1 });
-    setPagesState(pages + 1);
+    const next = rowsToShow(rows + ROWS_PER_STEP, entry.count);
+    remember(memoryKey, { rows: next });
+    setRowsState(next);
   };
 
   return (
@@ -38,12 +40,10 @@ function DecadeBody({ index, area, decade }: { index: AreaIndex; area: string; d
       <h2>{t('tidslinje.heading', { area: areaName(area), decade: decadeLabel(decade) })}</h2>
       <p className="meta">{countText(entry.count)}</p>
       <DecadeNav index={index} area={area} decade={decade} />
-      {entry.files.slice(0, pages).map((file) => (
-        <DecadePage key={file} area={area} file={file} base={base} />
-      ))}
-      {pages < entry.files.length && (
+      <DecadePage area={area} files={entry.files} limit={rows} base={base} />
+      {rows < entry.count && (
         <button type="button" className="action-button" onClick={showMore}>
-          {t('tidslinje.more')}
+          {t('tidslinje.more', { count: entry.count - rows })}
         </button>
       )}
       <DecadeNav index={index} area={area} decade={decade} />
@@ -51,16 +51,22 @@ function DecadeBody({ index, area, decade }: { index: AreaIndex; area: string; d
   );
 }
 
-function DecadePage({ area, file, base }: { area: string; file: string; base: string }) {
-  const { state, retry } = useJson<DecadeList>(`omraden/${area}/${file}`);
+// Shows up to `limit` rows from the first file, then hands what is left of the limit to the next file.
+function DecadePage({ area, files, limit, base }: { area: string; files: string[]; limit: number; base: string }) {
+  const { state, retry } = useJson<DecadeList>(`omraden/${area}/${files[0]}`);
   return (
     <LoadState state={state} retry={retry}>
       {(list) => (
-        <ul className="map-list">
-          {list.items.map((item) => (
-            <MapRow key={item.id} item={item} base={base} showType />
-          ))}
-        </ul>
+        <>
+          <ul className="map-list">
+            {list.items.slice(0, limit).map((item) => (
+              <MapRow key={item.id} item={item} base={base} showType />
+            ))}
+          </ul>
+          {limit > list.items.length && files.length > 1 && (
+            <DecadePage area={area} files={files.slice(1)} limit={limit - list.items.length} base={base} />
+          )}
+        </>
       )}
     </LoadState>
   );

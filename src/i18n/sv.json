@@ -83,6 +83,6 @@
   "tidslinje.prev": "Föregående: {decade}",
   "tidslinje.next": "Nästa: {decade}",
   "tidslinje.decadeNav": "Bläddra mellan årtionden",
-  "tidslinje.more": "Visa fler",
+  "tidslinje.more": "Visa fler ({count} kvar)",
   "tidslinje.notFound": "Det här finns inte i tidslinjen."
 }

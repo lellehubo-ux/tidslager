@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { AreaIndex, ListItem } from '../types';
-import { decadeLabel, findDecade, findItem, isMap, neighbours, pagesToShow, UNKNOWN_DECADE } from './timeline';
+import { decadeLabel, findDecade, findItem, isMap, neighbours, ROWS_PER_STEP, rowsToShow, UNKNOWN_DECADE } from './timeline';
 
 const index: AreaIndex = {
   id: 'sodermalm',
@@ -32,11 +32,12 @@ describe('timeline', () => {
     expect(findDecade(index, '1990')).toBeUndefined();
   });
 
-  it('keeps the number of shown pages within what exists', () => {
-    expect(pagesToShow(undefined, 2)).toBe(1);
-    expect(pagesToShow(2, 2)).toBe(2);
-    expect(pagesToShow(5, 2)).toBe(2);
-    expect(pagesToShow(0, 2)).toBe(1);
+  it('shows one step of rows at first and keeps the remembered number within the decade', () => {
+    expect(rowsToShow(undefined, 1164)).toBe(ROWS_PER_STEP);
+    expect(rowsToShow(180, 1164)).toBe(180);
+    expect(rowsToShow(0, 1164)).toBe(ROWS_PER_STEP);
+    expect(rowsToShow(undefined, 12)).toBe(12);
+    expect(rowsToShow(2000, 1164)).toBe(1164);
   });
 
   it('finds an item by id and tells maps from other types', () => {

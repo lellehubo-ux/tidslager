@@ -2,13 +2,13 @@ import { useEffect, useLayoutEffect } from 'react';
 import { parsePath } from './routes';
 
 // What a list screen remembers so that Back from a map lands on the same place: scroll position, chosen area
-// and how many pages of a long list were shown ("Visa fler").
+// and how many rows of a long list were shown ("Visa fler").
 // The memory lives only while the user stays on the screen or below it (the map views). Leaving for anywhere
 // else wipes it, so a new visit starts at the top with "Alla".
 interface Memory {
   scrollY: number;
   area: string | null;
-  pages?: number;
+  rows?: number;
 }
 
 const memory = new Map<string, Memory>();

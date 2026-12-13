@@ -24,9 +24,12 @@ export function neighbours(index: AreaIndex, decade: string): { prev?: string; n
   return { prev: index.decades[at - 1]?.decade, next: index.decades[at + 1]?.decade };
 }
 
-// How many page files to show: the remembered number, never below one or above what exists.
-export function pagesToShow(remembered: number | undefined, available: number): number {
-  return Math.min(Math.max(remembered ?? 1, 1), available);
+// Rows shown per step behind "Visa fler" (BESLUT 2026-12-13): short lists for the enkel user.
+export const ROWS_PER_STEP = 60;
+
+// How many rows to show: the remembered number, at least one step and never more than the decade has.
+export function rowsToShow(remembered: number | undefined, total: number): number {
+  return Math.min(Math.max(remembered ?? ROWS_PER_STEP, ROWS_PER_STEP), total);
 }
 
 export function findItem(items: ListItem[], id: number): ListItem | undefined {
