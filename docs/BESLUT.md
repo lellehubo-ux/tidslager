@@ -2,6 +2,11 @@
 
 Svar vid varje GRIND, nyast överst.
 
+## 2026-12-12 – Släkten till jul (beslutet som var planerat till 2026-12-04)
+- Lelle vill ha Släkten med i julversionen av `enkel`.
+- Underlaget är "väldigt blandat material". Mängd personer och bilagor är okänd. Därför följer steg 6 spec fullt ut: mallen `private/slakt-mall.json` (`source: 'manual'`) är huvudvägen, `scripts/gedcom-till-json.mjs` byggs om någon del finns som GEDCOM, bilagor av typen dokument och foto stöds, och listan får sökning när den har fler än 20 personer.
+- Ordning: steg 5 (Då och nu) först, sedan steg 6, enligt BYGGSEKVENS. Lelle valde detta trots den kortare marginalen före 2026-12-20.
+
 ## 2026-12-12 – Steg 4 (Lelle har kurerat)
 - Lelle gick igenom alla 27 utkast i `npm run kurera`. Alla godkändes, inga avvisades och ingen text ändrades. `content/dagens/` har nu 30 godkända berättelser och `content/dagens-utkast/` är tom.
 - Efter kureringen: `npm run kurera:kontroll` ger 30 berättelser och 0 problem, 125 tester är gröna och typkontrollen är ren.
