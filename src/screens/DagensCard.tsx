@@ -1,67 +1,41 @@
-import { useEffect, useState } from 'react';
+import { useMemo } from 'react';
 import { altText } from '../components/altText';
 import { CatalogImage } from '../components/CatalogImage';
 import { dailyStories } from '../content/dagens';
 import { pickStory } from '../content/pickStory';
+import { useJson } from '../data/useJson';
 import { t } from '../i18n/t';
 import { profile } from '../profile';
 import type { DailyStory, MapDetail } from '../types';
-
-type State =
-  | { status: 'loading' }
-  | { status: 'empty' }
-  | { status: 'error' }
-  | { status: 'ready'; story: DailyStory; item: MapDetail };
 
 // Dev builds also show unapproved drafts so Lelle can read them; production shows approved stories only.
 const INCLUDE_DRAFTS = import.meta.env.DEV;
 
 export function DagensCard() {
-  const [state, setState] = useState<State>({ status: 'loading' });
-  const [attempt, setAttempt] = useState(0);
-
-  useEffect(() => {
-    setState({ status: 'loading' });
-    const controller = new AbortController();
-    const story = pickStory(dailyStories, new Date(), INCLUDE_DRAFTS);
-    if (!story) {
-      setState({ status: 'empty' });
-      return;
-    }
-    const load = async () => {
-      try {
-        const response = await fetch(`${import.meta.env.BASE_URL}data/kartor/${story.itemId}.json`, {
-          signal: controller.signal,
-        });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const item = (await response.json()) as MapDetail;
-        setState({ status: 'ready', story, item });
-      } catch (error) {
-        if (controller.signal.aborted) return;
-        console.error('Could not load the daily story item', error);
-        setState({ status: 'error' });
-      }
-    };
-    void load();
-    return () => controller.abort();
-  }, [attempt]);
-
+  const story = useMemo(() => pickStory(dailyStories, new Date(), INCLUDE_DRAFTS), []);
   return (
     <section className="dagens" aria-labelledby="dagens-heading">
       <h2 id="dagens-heading">{t('home.dagens.heading')}</h2>
-      {state.status === 'loading' && <p role="status">{t('home.dagens.loading')}</p>}
-      {state.status === 'empty' && <p>{t('home.dagens.empty')}</p>}
-      {state.status === 'error' && (
-        <div role="alert">
-          <p>{t('home.dagens.error')}</p>
-          <button type="button" className="action-button" onClick={() => setAttempt((n) => n + 1)}>
-            {t('action.retry')}
-          </button>
-        </div>
-      )}
-      {state.status === 'ready' && <DagensBody story={state.story} item={state.item} />}
+      {story ? <DagensStory story={story} /> : <p>{t('home.dagens.empty')}</p>}
     </section>
   );
+}
+
+// Every story has its own detail file, data/dagens/<itemId>.json (build-data.mjs), whatever the post type.
+function DagensStory({ story }: { story: DailyStory }) {
+  const { state, retry } = useJson<MapDetail>(`dagens/${story.itemId}.json`);
+  if (state.status === 'loading') return <p role="status">{t('home.dagens.loading')}</p>;
+  if (state.status === 'error') {
+    return (
+      <div role="alert">
+        <p>{t('home.dagens.error')}</p>
+        <button type="button" className="action-button" onClick={retry}>
+          {t('action.retry')}
+        </button>
+      </div>
+    );
+  }
+  return <DagensBody story={story} item={state.data} />;
 }
 
 function DagensBody({ story, item }: { story: DailyStory; item: MapDetail }) {

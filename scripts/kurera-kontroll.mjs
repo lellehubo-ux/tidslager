@@ -1,6 +1,6 @@
 // Step 4: checks story files against the raw posts. Usage: node scripts/kurera-kontroll.mjs <dir | file.json>...
 // A file may hold one story or an array of stories. Exit code 1 if any story has problems.
-import { createReadStream } from 'node:fs';
+import { createReadStream, existsSync } from 'node:fs';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { createInterface } from 'node:readline';
 import { join } from 'node:path';
@@ -42,6 +42,9 @@ for (const { file, story } of stories) {
   const problems = checkStory(story, posts.get(story.itemId));
   if (seenItems.has(story.itemId)) problems.push(`dubblett av ${seenItems.get(story.itemId)}`);
   seenItems.set(story.itemId, story.id);
+  if (!existsSync(join('public/data/dagens', `${story.itemId}.json`))) {
+    problems.push(`saknar public/data/dagens/${story.itemId}.json, kör npm run build:data`);
+  }
   if (problems.length > 0) {
     failed += 1;
     console.log(`FEL ${story.id} (${file})`);

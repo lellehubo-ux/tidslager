@@ -4,6 +4,7 @@ import { existsSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync 
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildCatalogue } from './lib/catalogue.mjs';
+import { toDetail, toItem } from './lib/item.mjs';
 import { buildReport } from './lib/report.mjs';
 import { writeJson, writePaged } from './lib/write-json.mjs';
 
@@ -42,8 +43,22 @@ function listFiles(dir) {
   );
 }
 
+// Item ids of every Dagens tidsresa story, in all three curation folders (step 4). Each gets its own detail file,
+// because most stories are photos or paintings and have no file under kartor/.
+function readStoryItemIds() {
+  const ids = new Set();
+  for (const folder of ['content/dagens', 'content/dagens-utkast', 'content/dagens-avvisade']) {
+    const dir = join(root, folder);
+    if (!existsSync(dir)) continue;
+    for (const name of readdirSync(dir).filter((file) => file.endsWith('.json'))) {
+      ids.add(JSON.parse(readFileSync(join(dir, name), 'utf8')).itemId);
+    }
+  }
+  return ids;
+}
+
 function clean() {
-  for (const name of ['kartor.json', 'kartmakare.json', 'rapport.txt', 'kartor', 'omraden', 'gator']) {
+  for (const name of ['kartor.json', 'kartmakare.json', 'rapport.txt', 'kartor', 'omraden', 'gator', 'dagens']) {
     rmSync(join(outDir, name), { recursive: true, force: true });
   }
 }
@@ -51,13 +66,22 @@ function clean() {
 function main() {
   const posts = readPosts();
   const probe = readProbe();
-  const catalogue = buildCatalogue(posts, { probe, zoomIds: readZoomIds() });
+  const zoomIds = readZoomIds();
+  const catalogue = buildCatalogue(posts, { probe, zoomIds });
   catalogue.probe = probe;
   clean();
 
   writeJson(join(outDir, 'kartor.json'), catalogue.maps.map(({ list }) => list));
   for (const { detail } of catalogue.maps) writeJson(join(outDir, 'kartor', `${detail.id}.json`), detail);
   writeJson(join(outDir, 'kartmakare.json'), catalogue.makers);
+
+  const storyIds = readStoryItemIds();
+  for (const post of posts.filter((p) => storyIds.has(p.id))) {
+    writeJson(join(outDir, 'dagens', `${post.id}.json`), toDetail(post, toItem(post, { probe, zoomIds })));
+  }
+  storyIds.forEach((id) => {
+    if (!existsSync(join(outDir, 'dagens', `${id}.json`))) throw new Error(`Story item ${id} is not in poster.jsonl`);
+  });
 
   for (const area of catalogue.areas) {
     const dir = join(outDir, 'omraden', area.id);

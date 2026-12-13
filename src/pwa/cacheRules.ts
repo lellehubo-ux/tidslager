@@ -17,4 +17,6 @@ export const PRECACHED_CATALOGUE = [
   'data/kartmakare.json',
   'data/omraden/*/index.json',
   'data/gator/index.json',
+  // Dagens tidsresa is the start screen, so its ~30 small files must work offline (SPEC §6).
+  'data/dagens/*.json',
 ];
