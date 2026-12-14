@@ -9,7 +9,10 @@ Svar vid varje GRIND, nyast överst.
   - `docs/PROV-CHROMEBOOK.md`: rätt knapptexter, bakåtvägen ur dokument och Stockholmskällan provas med fönstrets pil eller Alt+Vänsterpil, hela importadressen, offline-förväntan för Dagens tidsresa, Android-del (H), A3-punkt.
   - HANDOVER: hur en buggrättning når mottagaren efter frysen. README: `npm run a3`.
 - Fråga 1 (ikonen): `enkel` får en egen ikon, en vikt karta med vatten och gator (`public/icon-kartor.svg`, `-192.png`, `-512.png`, motivet inom säkra zonen för maskable). Profilen har nytt fält `icon` (filnamnsbas), som vite.config.ts och index.html läser. Standard behåller platshållaren `icon` tills vidare. Ett test kontrollerar att varje profils tre ikonfiler finns.
-- Frågorna 2–4 och själva godkännandet återstår (efter deploy och enhetsprov).
+- Fråga 2 (bakåtvägen): avgörs av provet E5/E8. Saknas en synlig bakåtväg i appfönstret sätts `features.externalLinksInNewTab` till `true` i `profiles/enkel.json`, som buggrättning även efter frysen. Fungerar den står GRIND 3-beslutet kvar.
+- Fråga 3 (ordning): båda byggena läggs ut nu med `deploy.ps1`. Sedan Chromebook-provet, sedan GRIND 6-svaret, sedan taggen `enkel-v1.0` på källcommitten som deploy-committen anger.
+- Fråga 4 (Släkten): julversionen fryses med Släkten och Mina gator tomma i bygget. Datan importeras på enheten senare och påverkar inte frysen.
+- Själva godkännandet av julversionen återstår (efter deploy och enhetsprov).
 - Steget skapade `scripts/a3-tryck.mjs` med `pdf-lib` som ny devDependency (bara för A3-filen, följer inte med i appen).
 
 ## 2026-12-14 – GRIND 5 (integritet, Fable: GODKÄND MED ÄNDRINGAR)
