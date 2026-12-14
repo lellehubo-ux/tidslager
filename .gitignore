@@ -6,3 +6,4 @@ private/
 *.local
 data/zoom/
 data/kartor-filer.json
+print/
