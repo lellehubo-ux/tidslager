@@ -77,7 +77,9 @@ function person(raw: unknown, index: number): Person | undefined {
   if (!isObject(raw) || !text(raw.name)) return undefined;
   const attachments = list(raw.attachments).map(attachment).filter((a): a is Attachment => a !== undefined);
   return compact<Person>({
-    id: text(raw.id) ?? `p${index + 1}`,
+    // Ids end up in the URL, which Chrome syncs to the Google account: always neutral numbers, never the file's own
+    // id, which could be a name (GRIND 5, Bör 4).
+    id: `p${index + 1}`,
     name: text(raw.name)!,
     born: text(raw.born),
     died: text(raw.died),
@@ -97,7 +99,7 @@ export function parseFamily(json: Loose): FamilyResult {
     file: {
       source: json.source === 'gedcom' ? 'gedcom' : 'manual',
       exportedAt: text(json.exportedAt) ?? '',
-      persons: uniqueIds(kept),
+      persons: kept,
     },
     removed,
     skipped: raw.length - named.length,
@@ -107,7 +109,7 @@ export function parseFamily(json: Loose): FamilyResult {
 function myPlace(raw: unknown, index: number): MyPlace | undefined {
   if (!isObject(raw) || !text(raw.name)) return undefined;
   return compact<MyPlace>({
-    id: text(raw.id) ?? `plats${index + 1}`,
+    id: `plats${index + 1}`, // neutral, see person()
     kind: oneOf(raw.kind, MY_PLACE_KINDS, 'gata'),
     name: text(raw.name)!,
     street: text(raw.street),
@@ -122,7 +124,7 @@ function myPlace(raw: unknown, index: number): MyPlace | undefined {
 export function parsePlaces(json: Loose): PlacesResult {
   const raw = list(json.places);
   const places = raw.map(myPlace).filter((p): p is MyPlace => p !== undefined);
-  return { kind: 'places', file: { places: uniqueIds(places) }, skipped: raw.length - places.length };
+  return { kind: 'places', file: { places }, skipped: raw.length - places.length };
 }
 
 export function parseImport(json: unknown): FamilyResult | PlacesResult | undefined {
@@ -130,17 +132,6 @@ export function parseImport(json: unknown): FamilyResult | PlacesResult | undefi
   if (kind === 'family') return parseFamily(json as Loose);
   if (kind === 'places') return parsePlaces(json as Loose);
   return undefined;
-}
-
-// Ids are used in routes, so two entries with the same id would hide one of them.
-function uniqueIds<T extends { id: string }>(entries: T[]): T[] {
-  const seen = new Set<string>();
-  return entries.map((entry) => {
-    let id = entry.id;
-    for (let n = 2; seen.has(id); n += 1) id = `${entry.id}-${n}`;
-    seen.add(id);
-    return { ...entry, id };
-  });
 }
 
 // Attachment file names the family file mentions.

@@ -31,7 +31,7 @@ export function PersonCard({ person, streets, maps }: CardProps) {
           <h3>{t('slakten.places')}</h3>
           <ul className="place-list">
             {person.places.map((place, at) => (
-              <PlaceCard key={at} place={place} person={person} streets={streets} maps={maps} base={base} />
+              <PlaceCard key={at} at={at} place={place} person={person} streets={streets} maps={maps} base={base} />
             ))}
           </ul>
         </section>
@@ -50,7 +50,7 @@ export function PersonCard({ person, streets, maps }: CardProps) {
   );
 }
 
-function PlaceCard({ place, person, streets, maps, base }: { place: PersonPlace; base: string } & CardProps) {
+function PlaceCard({ at, place, person, streets, maps, base }: { at: number; place: PersonPlace; base: string } & CardProps) {
   const range = yearRange(place.years) ?? lifeRange(person);
   const parishMap = parishMapsFor(maps, place.parish, range)[0];
   const street = findStreet(streets, place.street ?? place.address);
@@ -69,7 +69,7 @@ function PlaceCard({ place, person, streets, maps, base }: { place: PersonPlace;
         </ul>
       )}
       {street && (
-        <a className="action-button link-button" href={`#${base}/${STREET_TARGET}${street.slug}`}>
+        <a className="action-button link-button" href={`#${base}/${STREET_TARGET}${at}`}>
           {t('slakten.streetLink', { street: street.name })}
         </a>
       )}
@@ -96,7 +96,7 @@ function AttachmentView({ attachment }: { attachment: Attachment }) {
   if (state.type.startsWith('image/')) {
     return (
       <li className="attachment">
-        <img className="attachment-image" src={state.url} alt={attachment.caption ?? ''} />
+        <img className="attachment-image" loading="lazy" src={state.url} alt={attachment.caption ?? ''} />
         {caption}
         {source}
       </li>

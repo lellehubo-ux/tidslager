@@ -59,6 +59,24 @@ export const loadAttachment = (name: string) =>
 export const attachmentNames = () =>
   run(ATTACHMENTS, 'readonly', (s) => s.getAllKeys()).then((keys) => keys.map(String));
 
+// Deletes the whole database. The open connection is closed first, otherwise the deletion waits for it.
+export async function deleteDatabase(): Promise<void> {
+  if (opening) {
+    try {
+      (await opening).close();
+    } catch {
+      // A connection that never opened has nothing to close.
+    }
+    opening = undefined;
+  }
+  await new Promise<void>((resolve, reject) => {
+    const request = indexedDB.deleteDatabase(DB_NAME);
+    request.onsuccess = () => resolve();
+    request.onerror = () => reject(request.error);
+    request.onblocked = () => reject(new Error('Blocked'));
+  });
+}
+
 // Asks the browser to keep the data when space runs low (GRIND 3), and reports whether it will.
 export async function persistStorage(): Promise<boolean | undefined> {
   if (!navigator.storage?.persist) return undefined;

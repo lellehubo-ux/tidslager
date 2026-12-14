@@ -91,7 +91,11 @@ export function cityMapsFor<T extends Pick<ListItem, 'title' | 'year'>>(maps: T[
 
 // Old and new spellings of parish names meet here: Jacob/Jakob, Clara/Klara, Catharina/Katarina, S:t/Sankt.
 export function normalizeParish(name: string): string {
-  return spelling(name).replace(/\s+(församling|förs\.?)$/, '');
+  // "Storkyrkoförsamlingen" and "Katarina församling" both end up as the bare parish name.
+  return spelling(name)
+    .replace(/församlingen$/, '')
+    .replace(/\s+(församling|förs\.?)$/, '')
+    .trim();
 }
 
 // Spelling only, for map titles (keeps "församling").

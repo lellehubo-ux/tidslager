@@ -18,6 +18,7 @@ const JOBS = [
     template: 'scripts/mallar/slakt-mall.json',
     input: join(DIR, 'slakt-mall.json'),
     output: join(DIR, 'slakt.json'),
+    hasExample: (json) => (json.persons ?? []).some((p) => p?.name === 'Förnamn Efternamn'),
     convert: (json) => {
       const { file, removed, skipped } = parseFamily(json);
       file.exportedAt ||= new Date().toISOString().slice(0, 10);
@@ -33,6 +34,7 @@ const JOBS = [
     template: 'scripts/mallar/mina-platser-mall.json',
     input: join(DIR, 'mina-platser-mall.json'),
     output: join(DIR, 'mina-platser.json'),
+    hasExample: (json) => (json.places ?? []).some((p) => p?.name === 'Exempelgatan'),
     convert: (json) => {
       const { file, skipped } = parsePlaces(json);
       return { file, summary: `${file.places.length} platser, ${skipped} utan namn` };
@@ -55,6 +57,12 @@ for (const job of JOBS) {
   } catch {
     // The parser's message can quote the file, so it is not printed.
     console.log(`${job.label}: ${job.input} kunde inte läsas som JSON. Öppna filen i VS Code, som markerar felet.`);
+    process.exitCode = 1;
+    continue;
+  }
+  // The template's example row is invented; it must never reach the app as a real person or place (hard rule 1).
+  if (job.hasExample(json)) {
+    console.log(`${job.label}: mallens exempel är kvar i ${job.input}. Ta bort det och kör npm run slakt igen. Inget skrevs.`);
     process.exitCode = 1;
     continue;
   }

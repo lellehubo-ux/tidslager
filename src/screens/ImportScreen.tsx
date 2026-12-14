@@ -1,7 +1,7 @@
 import { useEffect, useState, type ChangeEvent } from 'react';
 import { t, tCount } from '../i18n/t';
 import { errorName, isPersisted } from '../personal/db';
-import { importFiles, storedCounts, type ImportReport, type StoredCounts } from '../personal/importFiles';
+import { importFiles, removeAll, storedCounts, type ImportReport, type StoredCounts } from '../personal/importFiles';
 
 type Phase = { step: 'idle' } | { step: 'saving' } | { step: 'done'; report: ImportReport } | { step: 'error' };
 
@@ -66,6 +66,49 @@ export function ImportScreen() {
         <p>{t('data.loading')}</p>
       )}
       <p>{t(persisted === true ? 'import.persisted.yes' : persisted === false ? 'import.persisted.no' : 'import.persisted.unknown')}</p>
+      {stored && stored.persons + stored.places + stored.attachments > 0 && <RemoveAll onRemoved={refresh} />}
+    </div>
+  );
+}
+
+// Two steps instead of a popup (enkel: no dialogs): the first button only shows the second.
+function RemoveAll({ onRemoved }: { onRemoved: () => Promise<void> }) {
+  const [step, setStep] = useState<'ask' | 'confirm' | 'removing' | 'error'>('ask');
+
+  const remove = async () => {
+    setStep('removing');
+    try {
+      await removeAll();
+      setStep('ask');
+    } catch (error) {
+      console.error('Could not remove the stored data:', errorName(error));
+      setStep('error');
+    }
+    await onRemoved();
+  };
+
+  return (
+    <div className="remove-all">
+      {step === 'ask' && (
+        <button type="button" className="action-button" onClick={() => setStep('confirm')}>
+          {t('import.remove')}
+        </button>
+      )}
+      {step === 'confirm' && (
+        <>
+          <p>{t('import.remove.confirm')}</p>
+          <div className="button-row">
+            <button type="button" className="action-button danger-button" onClick={remove}>
+              {t('import.remove.yes')}
+            </button>
+            <button type="button" className="action-button" onClick={() => setStep('ask')}>
+              {t('import.remove.no')}
+            </button>
+          </div>
+        </>
+      )}
+      {step === 'removing' && <p role="status">{t('import.remove.working')}</p>}
+      {step === 'error' && <p className="image-error">{t('import.remove.error')}</p>}
     </div>
   );
 }

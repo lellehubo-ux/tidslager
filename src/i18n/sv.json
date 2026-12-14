@@ -143,5 +143,11 @@
   "slakten.attachment.annat": "filen",
   "import.removed.one": "1 person togs bort: levande eller utan födelseår.",
   "import.skipped.one": "1 rad saknade namn och hoppades över.",
-  "import.missing.one": "1 bilaga som släktfilen nämner finns inte på enheten än."
+  "import.missing.one": "1 bilaga som släktfilen nämner finns inte på enheten än.",
+  "import.remove": "Ta bort allt som är sparat här",
+  "import.remove.confirm": "Släkten, egna platser och alla bilagor tas bort från den här enheten. Filerna i mappen private påverkas inte.",
+  "import.remove.yes": "Ja, ta bort allt",
+  "import.remove.no": "Nej, behåll",
+  "import.remove.working": "Tar bort.",
+  "import.remove.error": "Det gick inte att ta bort. Stäng appen i andra flikar och försök igen."
 }

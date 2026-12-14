@@ -34,6 +34,11 @@ describe('living filter', () => {
     expect(isKept({ born: '1950', died: '2001' })).toBe(true);
     expect(isKept({ born: '1950', died: ' ' })).toBe(false);
     expect(isKept({ died: '1900' })).toBe(false);
+    // A death field without a year is not a death (GRIND 5, Måste 1).
+    expect(isKept({ born: '1950', died: 'okänt' })).toBe(false);
+    expect(isKept({ born: '1950', died: 'lever' })).toBe(false);
+    expect(isKept({ born: '1950', died: '?' })).toBe(false);
+    expect(isKept({ born: '1950', died: '3 maj 2001' })).toBe(true);
     expect(keepDeceased([{ born: '1880' }, { born: '1960' }, {}]).removed).toBe(2);
   });
 });
@@ -63,7 +68,8 @@ describe('import files', () => {
         { born: '1870' },
       ],
     });
-    expect(result.file.persons.map((p) => p.id)).toEqual(['a', 'a-2']);
+    // Ids are always neutral numbers, never the file's own (they end up in a synced URL, GRIND 5 Bör 4).
+    expect(result.file.persons.map((p) => p.id)).toEqual(['p1', 'p2']);
     expect(result.file.persons[0]?.name).toBe('Anna');
     expect(result.file.persons[0]?.places).toEqual([{ kind: 'bostad', parish: 'Katarina', years: '1905' }]);
     expect(result.file.persons[1]?.places).toEqual([]);
@@ -74,7 +80,7 @@ describe('import files', () => {
   });
 
   it('cleans a places file', () => {
-    const result = parsePlaces({ places: [{ name: 'Artillerigatan', years: '1952–1960' }, { kind: 'gata' }] });
+    const result = parsePlaces({ places: [{ id: 'hemma-hos-anna', name: 'Artillerigatan', years: '1952–1960' }, { kind: 'gata' }] });
     expect(result.file.places).toEqual([{ id: 'plats1', kind: 'gata', name: 'Artillerigatan', years: '1952–1960' }]);
     expect(result.skipped).toBe(1);
   });
@@ -130,6 +136,9 @@ describe('maps for a place', () => {
     // Two Katarina maps: the one closest to the person's time comes first.
     expect(ids(parishMapsFor(catalogue, 'Katarina', yearRange('1850')))).toEqual([28795, 9869]);
     expect(ids(parishMapsFor(catalogue, 'Kungsholm', undefined))).toEqual([28706]);
+    // Gamla stan has two district maps (Brolin 1771, Küsel 1848): the one closest in time comes first.
+    expect(ids(parishMapsFor(catalogue, 'Storkyrkoförsamlingen', yearRange('1850')))).toEqual([10198, 9735]);
+    expect(ids(parishMapsFor(catalogue, 'Storkyrkan', yearRange('1770')))).toEqual([9735, 10198]);
     expect(parishMapsFor(catalogue, 'Okänd', undefined)).toEqual([]);
   });
 });

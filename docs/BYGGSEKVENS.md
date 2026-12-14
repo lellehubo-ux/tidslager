@@ -85,6 +85,7 @@ Läs: SPEC.md §3 Mina gator, Släkten, §6; types.ts privata typer.
 ## Steg 7 – Driftsättning och frys av julklappen (v51)
 - Deploy enligt GRIND 2. PWA-ikon, namn och startskärm för `enkel`.
 - Test på Android och Chromebook: installera som ikon, öppna utan nät (skalet ska fungera), bildladdning, import.
+- Import på mottagarens Chromebook (GRIND 5): flytta `private/` med **USB-minne**, aldrig via Google Drive eller e-post (SPEC §6). Installera appen som ikon **före** importen, så att importsidan visar "Lagringen är beständig". Prova filväljaren med flera filer, "Öppna dokumentet" och Tillbaka i appfönstret, ett stort foto, appen utan nät med data kvar, och i DevTools att IndexedDB `tidslager-privat` finns och att Cache Storage saknar privata poster.
 - A3-tryckfil för en karta över en av hans platser, ur zoombilden eller huvudfilen.
 **GRIND 6:** Lelle godkänner julversionen.
 - Frys efter godkännandet: tagga `enkel-v1.0` och gör bara buggrättningar därefter.

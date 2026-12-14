@@ -3,6 +3,7 @@ import { ItemLookup } from '../../components/ItemLookup';
 import { t, tCount } from '../../i18n/t';
 import { recalled, remember, useRestoreScroll } from '../../nav/screenMemory';
 import { filterPersons, lifespan, SEARCH_FROM, sortPersons } from '../../personal/persons';
+import { findStreet } from '../../personal/places';
 import type { Person } from '../../types';
 import { KartDetail } from '../arkivet/KartDetail';
 import { CatalogueLoad, PrivateLoad } from './loaders';
@@ -25,10 +26,19 @@ function SlaktenBody({ persons, rest }: { persons: Person[]; rest: string[] }) {
 
   const base = `${SLAKTEN_PATH}/${encodeURIComponent(person.id)}/${target}`;
   if (target.startsWith(MAP_TARGET) && !itemId) return <KartDetail id={target.slice(MAP_TARGET.length)} />;
-  if (target.startsWith(STREET_TARGET)) {
-    const slug = target.slice(STREET_TARGET.length);
-    if (itemId) return <ItemLookup dir="gator" files={[`${slug}.json`]} id={Number(itemId)} />;
-    return <StreetScreen slug={slug} base={base} memoryKey={`${SLAKTEN_PATH.slice(1)}/${person.id}/${target}`} />;
+  // gata-<n>: the street of the person's n-th place. The street name itself never goes into the URL (GRIND 5, Bör 4).
+  const place = target.startsWith(STREET_TARGET) ? person.places[Number(target.slice(STREET_TARGET.length))] : undefined;
+  if (place) {
+    return (
+      <CatalogueLoad>
+        {(streets) => {
+          const street = findStreet(streets, place.street ?? place.address);
+          if (!street) return <p>{t('slakten.notFound')}</p>;
+          if (itemId) return <ItemLookup dir="gator" files={[`${street.slug}.json`]} id={Number(itemId)} />;
+          return <StreetScreen slug={street.slug} base={base} memoryKey={`${SLAKTEN_PATH.slice(1)}/${person.id}/${target}`} />;
+        }}
+      </CatalogueLoad>
+    );
   }
   return <p>{t('slakten.notFound')}</p>;
 }

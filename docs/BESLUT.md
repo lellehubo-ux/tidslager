@@ -2,6 +2,12 @@
 
 Svar vid varje GRIND, nyast överst.
 
+## 2026-12-14 – GRIND 5 (integritet, Fable: GODKÄND MED ÄNDRINGAR)
+- Lelle godkänner alla åtgärder: Måste 1 (filtret kräver ett dödsår, inte vilken text som helst) och Bör 2–9. Bör 1 (ta bort den gamla kopian `src/private/`) gör Lelle själv, eftersom behörighetsregeln stoppar byggsessionen.
+- Församlingskopplingen via stadsdelskartor (posten 2026-12-13 nedan) bekräftas: Hedvig Eleonora till Ladugårdslandet 1850, Ulrika Eleonora och Kungsholm till Kungsholmen 1847, Storkyrkan och Nikolai till Gamla stan 1848, Maria Magdalena till Maria församling 1850.
+- Exemplen i mallarna är påhittade och får ligga kvar i repot.
+- Mottagaren är inloggad i Chrome med synk påslagen. Därför får adressraden bara neutrala nummer (`p1`, `plats1`, `gata-0`): inga namn, gator eller egna id:n (Bör 4).
+
 ## 2026-12-13 – Steg 6 (tekniska val, före GRIND 5)
 - **Ingen GEDCOM än.** Huvudvägen är mallen: `npm run slakt` kopierar `scripts/mallar/slakt-mall.json` och `mina-platser-mall.json` till `private/` första gången. Nästa gång filtreras levande personer bort och `private/slakt.json` och `private/mina-platser.json` skrivs. Skriptet skriver bara ut antal. `scripts/gedcom-till-json.mjs` byggs bara om en GEDCOM-fil finns senast 2026-12-16 (BESLUT 2026-12-13).
 - **Filtret finns på ett ställe:** `src/personal/living.ts`. Det körs både av skriptet (Node kör TypeScript direkt, Node 22.18 eller senare krävs, Lelle har 25.4) och igen vid importen på enheten. Regeln: personen behålls bara om födelseåret är känt och personen har ett dödsdatum eller är född 1930 eller tidigare.

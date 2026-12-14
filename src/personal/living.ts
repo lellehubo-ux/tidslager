@@ -12,14 +12,13 @@ export function yearOf(text: string | undefined): number | undefined {
   return match ? Number(match[1]) : undefined;
 }
 
-const hasText = (text: string | undefined): boolean => typeof text === 'string' && text.trim() !== '';
-
-// Kept: a known birth year, and either a death date or a birth year up to LIVING_BORN_AFTER.
-// Everyone without a birth year is removed, since nothing shows that they are not alive.
+// Kept: a known birth year, and either a year of death or a birth year up to LIVING_BORN_AFTER.
+// Everyone without a birth year is removed, since nothing shows that they are not alive. A death field without a
+// year ("okänt", "lever", "?") does not count as a death (GRIND 5, Måste 1).
 export function isKept(person: Pick<Person, 'born' | 'died'>): boolean {
   const born = yearOf(person.born);
   if (born === undefined) return false;
-  return hasText(person.died) || born <= LIVING_BORN_AFTER;
+  return yearOf(person.died) !== undefined || born <= LIVING_BORN_AFTER;
 }
 
 export function keepDeceased<T extends Pick<Person, 'born' | 'died'>>(persons: T[]): { kept: T[]; removed: number } {

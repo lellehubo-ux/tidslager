@@ -1,6 +1,6 @@
 // Saves the chosen files on the device: slakt.json and mina-platser.json as data, everything else as attachments.
 // The report holds counts and the names of files that could not be read, never their content.
-import { attachmentNames, errorName, loadData, persistStorage, saveAttachment, saveData } from './db';
+import { attachmentNames, deleteDatabase, errorName, loadData, persistStorage, saveAttachment, saveData } from './db';
 import { forgetPrivateData } from './usePrivateData';
 import { attachmentFiles, parseImport } from './validate';
 
@@ -29,6 +29,17 @@ async function readJson(file: File): Promise<unknown> {
 
 export async function importFiles(files: File[]): Promise<ImportReport> {
   const report: ImportReport = { attachments: 0, unreadable: [] };
+  try {
+    await saveAll(files, report);
+  } finally {
+    // Files saved before a failure are on the device, so the branches must read them again either way.
+    forgetPrivateData();
+  }
+  report.persisted = await persistStorage();
+  return report;
+}
+
+async function saveAll(files: File[], report: ImportReport): Promise<void> {
   for (const file of files) {
     if (!isJson(file)) {
       await saveAttachment(file.name, file);
@@ -56,9 +67,15 @@ export async function importFiles(files: File[]): Promise<ImportReport> {
       report.skipped = (report.skipped ?? 0) + parsed.skipped;
     }
   }
-  forgetPrivateData();
-  report.persisted = await persistStorage();
-  return report;
+}
+
+// Removes everything imported on this device: family, places and attachments.
+export async function removeAll(): Promise<void> {
+  try {
+    await deleteDatabase();
+  } finally {
+    forgetPrivateData();
+  }
 }
 
 export async function storedCounts(): Promise<StoredCounts> {
