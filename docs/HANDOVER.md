@@ -29,11 +29,9 @@ Källa `lellehubo-ux/tidslager` (publik), deploy-repon `tidslager-app`, `tidslag
 
 1. ~~Lelle kurerar~~ klart 2026-12-14.
 2. **Lelle fyller mallarna när det passar:** `private/slakt-mall.json` och `private/mina-platser-mall.json` finns, fyll i, ta bort exemplen, kör `npm run slakt` igen. Bilagor i `private/bilagor/`. GEDCOM-skriptet bara om en GEDCOM-fil finns senast 2026-12-16.
-3. **Steg 7:** deploy (`scripts/deploy.ps1`), import på mottagarens Chromebook enligt BYGGSEKVENS steg 7 (USB-minne, installera som ikon före importen), A3-fil, GRIND 6.
-4. **Lelle testar på riktiga enheter** (steg 7) (kan inte göras av Claude):
-   - Installera `enkel` på Chromebook, ladda om med Ctrl+Shift+R först (service worker).
-   - DevTools, Application, Cache Storage: `zoom` ska ha status 200, `bilder` status 0. Logga resultatet i `docs/BESLUT.md`.
-   - Telefon: `npm run dev -- --host`.
+3. **Steg 7:** deploy (`scripts/deploy.ps1`), import på mottagarens Chromebook enligt BYGGSEKVENS steg 7 (USB-minne, installera som ikon före importen), A3-fil (`npm run a3 -- <kart-id>`), GRIND 6.
+4. **Lelle testar på riktiga enheter** (steg 7) (kan inte göras av Claude): följ `docs/PROV-CHROMEBOOK.md` (Chromebook och Android) och logga resultatet i `docs/BESLUT.md`.
+   - **Efter en buggrättning efter frysen:** appen hämtar nya versionen vid nästa start och visar den vid starten därefter (autoUpdate, skipWaiting). Be mottagaren stänga och öppna appen två gånger.
 5. Kvarvarande Fable-punkter ("kan vänta"): se listan ovan och GRIND 5 i FABLE-GRANSKNING.md.
 
 ## Datum

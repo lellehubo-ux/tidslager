@@ -4,6 +4,50 @@ Utlåtanden från `fable-grindvakt` vid varje GRIND, nyast överst.
 
 ---
 
+## Fable-granskning – GRIND 6 – 2026-12-14
+**Utlåtande: GODKÄND MED ÄNDRINGAR**
+
+Kodbygget `enkel` är redo att frysas. Ändringarna gäller provprotokollet, A3-skriptet och spårbarheten vid deploy, inte appen själv. Ett beslut om ikonen behövs före deployen (fråga 1).
+
+**Underlag:** `.claude/agents/fable-grindvakt.md`, CLAUDE.md (regel 1–7), SPEC §2–§6, BYGGSEKVENS steg 7, BESLUT.md (översta tre posterna), FABLE-GRANSKNING.md (GRIND 5), HANDOVER.md, `docs/PROV-CHROMEBOOK.md`, `scripts/a3-tryck.mjs`, `scripts/deploy.ps1`, `profiles/enkel.json`, `vite.config.ts`, `index.html`, `src/config.ts`, `src/pwa/cacheRules.ts` (+test), `src/main.tsx`, `src/App.tsx`, `src/nav/{routes,labels,BigButtons}`, `src/screens/{Home,ImportScreen}.tsx`, `src/screens/mitt/PersonCard.tsx`, `src/personal/{db,importFiles,usePrivateData}.ts`, `src/content/{dagens,makerTexts,pickStory}.ts`, `src/i18n/sv.json`, `src/index.css`, `src/theme/tokens.json`, `public/icon-512.png`. Kört: `npm test` (19 filer, 182 tester gröna), `npx tsc -b --noEmit` (rent), `npx vite build --mode enkel --outDir <scratch utanför repot>` (OK, 50 förcachade poster, 830 KiB, 27 MB totalt, ett enda JS-chunk, inga dynamiska importer). `git ls-files`, `git check-ignore -v private print dist` (alla ignorerade), `ls src` (ingen `src/private/` längre, som HANDOVER säger). Grep i bygget: 0 träffar på `"approved": false`, `slakt-mall`, `mina-platser-mall`, `private/`. Grep i `src/`: `'enkel'` bara i `src/profile/resolveProfileId.ts`; inget långt tankstreck i `sv.json`, `content/`, `profiles/`, PROV-CHROMEBOOK. Alla 30 berättelser och 14 kartmakartexter är `approved: true`. `curl` mot live: `tidslager-enkel` (index, manifest, registerSW.js, sw.js) och `tidslager-app`; zoombilder: 475 i katalogen, 475 på `tidslager-zoom` (GitHub-trädet jämfört, inga saknade, inga extra), HEAD 200 på tre stickprov. För A3-skriptet: tre PDF-huvudfiler (34981, 31657, 9112; liten, median, 5 MB) hämtade till scratchpad och inspekterade med pdf-lib (sidstorlek, /Rotate, inbäddade rasterbilder) och jämförda med de lokala zoombilderna (`data/zoom/`, 476 filer). Inte läst `private/` eller råfilen. Inget skalkommando nekades.
+
+### Prövning av steg 7 mot BYGGSEKVENS
+- **Minsta julversionen finns i bygget:** Dagens tidsresa (30 godkända, `data/dagens/*.json` förcachade), Kartboken med zoombilder, Kartmakarna (14 godkända texter), Platsens tidslinje, Mina gator, Släkten (import via `/#/import`, `features.import` i `profiles/enkel.json:28`). Grenarna styrs bara av `modes`/`homeButtons`.
+- **Regel 4:** bastext 18 px × 1,25 = 22,5 px, minsta storlek i enkel 0,9375 rem = 21 px (`index.css:116,198`), touchytor `--touch-target` 56 px, inga `window.open`/`confirm`/`alert` i `src/`, borttagning i två steg utan popup (`ImportScreen.tsx:75`).
+- **Regel 5:** håller. **Regel 1 och 2 i A3-skriptet:** alla strängar på arket kommer ur katalogfälten `title`, `year.label`, `creator`, `institution`, `objectId`, `licence`, `sourceUrl` (`a3-tryck.mjs:98–104`); licensen står med. Inga tecken i de fälten som Helvetica/WinAnsi inte kan rita (kontrollerat över alla 476 kartor).
+- **PWA för enkel:** namn "Kartor" i `<title>`, manifest (`name`, `short_name`, `id: "enkel"`, `scope: "./"`, `lang: "sv"`) och startskärm med Dagens tidsresa + fyra knappar. Ikonen är fortfarande platshållaren från GRIND 1 (tre grå streck), se fråga 1.
+- **Service worker och uppdatering efter frysen:** `registerType: 'autoUpdate'` ger `skipWaiting()` + `clientsClaim()` + `cleanupOutdatedCaches()` i `sw.js` (verifierat i bygget och live). Bygget har ett enda JS-chunk och inga `import()`, så en ny service worker som tar över mitt i en session kan inte lämna gamla sidan utan filer. Beteendet: en buggrättning hämtas vid nästa start och syns vid starten därefter. Runtime-cacherna `bilder` (50), `zoom` (40), `katalog` är oversionerade men nycklade på URL, så de behöver ingen versionsbump. Live `sw.js` har samma cachenamn och `maxEntries` som bygget. `ZOOM_BASE_URL` (`config.ts:2`) och `ZOOM_IMAGE_PATTERN` (`cacheRules.ts:9`) pekar på samma värd.
+- **Deploy:** inte gjord, live är fortfarande steg 1–3 (annat JS-hash). `deploy.ps1` kör tester, bygger, vanlig commit. Inget i skriptet behöver ändras för att fungera, men se Bör 3 om spårbarhet mot taggen.
+- **Släktmallar ej ifyllda:** accepterat (BESLUT 2026-12-14), påverkar inte bygget.
+
+### Måste åtgärdas före nästa steg
+1. **A3-skriptets upplösningsrapport är vilseledande för PDF-huvudfiler.** `scripts/a3-tryck.mjs:130` rapporterar `vektor/original` för varje PDF och hoppar över varningen på rad 132. Stickprovet visar att PDF-filerna är skannade raster: 34981 är en A4-sida med en JPEG på 709 × 1077 px, vilket ger cirka 68 dpi i A3 utan varning (zoombilden 2122 × 3000 är dessutom uppskalad ur samma 709 px, så `--zoom` hjälper inte). 31657 har 3389 × 4202 px (cirka 315 dpi) och 9112 har 9149 × 9072 px (cirka 915 dpi). Ändring i `loadArtwork` (rad 44–47): efter `src.getPage(0)`, gå igenom sidans `Resources` → `XObject`, ta varje ström med `Subtype /Image` och spara största `Width`/`Height` som `rasterWidth`/`rasterHeight`. Rad 130: `dpi = art.rasterWidth ? Math.round(art.rasterWidth / (drawW / 72)) + ' dpi' : 'vektor'`, så att varningen på rad 132 slår för rasterskanningar. Källtexten blir "huvudfil (PDF, raster 709 × 1077 px)". Lägg i samma veva en rad som jämför med zoombilden: när zoombilden har fler pixlar än rastret i PDF:en är den uppskalad och ska inte föredras.
+2. **PROV-CHROMEBOOK säger fel knapptext.** `docs/PROV-CHROMEBOOK.md:18` (B1) förväntar "Platsens tidslinje" men knappen heter "Platser" (`sv.json:21`, `labels.ts:8–10`). Ändra till "Kartboken, Platser, Kartmakarna, Mitt Stockholm" och lägg till "ovanför knapparna: Dagens tidsresa med bild, text, upphov och länk".
+3. **"Tillbaka i appen" finns inte där protokollet pekar.** `docs/PROV-CHROMEBOOK.md:54` (E5) och `:57` (E8): "Öppna dokumentet" är en `blob:`-länk i samma fönster (`PersonCard.tsx:108`, `externalLinksInNewTab: false`) och Stockholmskällan öppnas i samma fönster. På de sidorna finns ingen Tillbaka-knapp från appen; det som ska provas är fönstrets egen bakåtväg. Skriv: "Gå tillbaka med pilen i fönstrets överkant eller Alt+Vänsterpil. Finns ingen pil och fungerar inte tangenten: skriv det i resultatet, det avgör fråga 2."
+
+### Bör åtgärdas
+1. **Android saknas i protokollet.** BYGGSEKVENS steg 7 säger "Test på Android och Chromebook". Lägg till en kort del H (installera, ikon och namn "Kartor", startskärm, nyp-zoom, Tillbaka), eller logga i BESLUT.md att Android inte provas före frysen.
+2. **Offline-förväntningen på startskärmen fattas.** `docs/PROV-CHROMEBOOK.md:63` (F1): Dagens tidsresa hämtar dagens miniatyr från Stockholmskällan; utan nät visas "Bilden kunde inte visas..." (`sv.json:33`) på en ny dag. Skriv in att det är väntat.
+3. **Deployen går inte att knyta till taggen.** `scripts/deploy.ps1:42` skriver bara datum i deploy-committen och bygger även från ett osparat arbetsträd. Ändring: källcommit (`git -C $root rev-parse --short HEAD`) i commit-texten, och stopp om `git -C $root status --porcelain` inte är tomt.
+4. **Importadressen i protokollet är otydlig.** `docs/PROV-CHROMEBOOK.md:37` (D1): skriv hela adressen `https://lellehubo-ux.github.io/tidslager-enkel/#/import` och gör D1 självbärande (vanlig flik, delar lagring med appen).
+5. **A3-skriptet tar inte hänsyn till /Rotate.** pdf-lib:s `embedPage` läser inte sidrotationen. Ändring i `loadArtwork`: om `getRotation().angle % 360 !== 0`, använd zoombilden.
+6. **Uppdateringsbeteendet efter frysen står inte dokumenterat.** `docs/HANDOVER.md:33–36`: "Efter en buggrättning: appen hämtar nya versionen vid nästa start och visar den vid starten därefter. Be mottagaren stänga och öppna appen två gånger."
+7. **A3-protokollpunkt saknas.** `docs/PROV-CHROMEBOOK.md:71–73` (G): "A3-filen gjord: `npm run a3 -- <kart-id>`, resultatraden antecknad i BESLUT.md". Samma kommando i README.
+
+### Kan vänta
+1. `a3-tryck.mjs:98` lägger `year.label` efter titeln även när titeln redan slutar med året. Hoppa över när `map.title.endsWith(label)`.
+2. Zoomvärden står på två ställen (`src/config.ts:2`, `src/pwa/cacheRules.ts:9`). Ett test i `cacheRules.test.ts` låser ihop dem.
+3. Kvar från GRIND 5 "Kan vänta" 1–4. Inget av det rör frysen.
+4. Ikonens `purpose: 'any maskable'`: en ny ikon måste hålla sig inom de mittersta 80 %.
+
+### Frågor till Lelle
+1. **Ikonen.** Platshållaren från GRIND 1 (tre grå streck) är gemensam för båda profilerna. Ska den stå på hyllan hos mottagaren, eller ska byggsessionen göra en egen för `enkel` före deployen?
+2. **Bakåt ur dokument och Stockholmskällan i det installerade fönstret.** Om provet visar att det inte finns någon synlig bakåtväg: ska `enkel` öppna bilagor och externa länkar i ny flik (`externalLinksInNewTab: true`), trots GRIND 3-beslutet? Kan göras som buggrättning efter frysen.
+3. **Deployordning.** Förslag: ikonbeslut → `deploy.ps1 -Only enkel` → Chromebook-provet → GRIND 6-svar → tagg `enkel-v1.0` på deploycommittens källcommit. Eller standard samtidigt?
+4. **Släkten tom vid frysen.** Godtar Lelle att julversionen fryses med Släkten och Mina gator tomma i bygget och fylls på enheten?
+
+---
+
 ## Fable-granskning – GRIND 5 – 2026-12-13
 **Utlåtande: GODKÄND MED ÄNDRINGAR**
 

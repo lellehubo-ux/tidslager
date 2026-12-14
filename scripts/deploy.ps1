@@ -17,6 +17,10 @@ $targets = @{
 }
 $profiles = if ($Only -eq 'both') { @('standard', 'enkel') } else { @($Only) }
 
+# Deploy only committed code, so a tag (e.g. enkel-v1.0) can point at exactly what is live.
+if (git -C $root status --porcelain) { throw 'Uncommitted changes in the working tree. Commit first, nothing deployed.' }
+$src = git -C $root rev-parse --short HEAD
+
 npm test
 if ($LASTEXITCODE -ne 0) { throw 'Tests failed, nothing deployed.' }
 
@@ -39,7 +43,7 @@ foreach ($id in $profiles) {
     git add -A
     git diff --cached --quiet
     if ($LASTEXITCODE -eq 0) { Write-Host 'No changes to deploy.'; continue }
-    git commit --quiet -m "deploy: $id build $(Get-Date -Format 'yyyy-MM-dd HH:mm')"
+    git commit --quiet -m "deploy: $id build $(Get-Date -Format 'yyyy-MM-dd HH:mm') from $src"
     git push --quiet origin main
     if ($LASTEXITCODE -ne 0) { throw "Push failed for $repo" }
     Write-Host "Deployed. Live in about a minute: https://lellehubo-ux.github.io/$repo/"

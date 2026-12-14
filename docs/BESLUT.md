@@ -2,6 +2,15 @@
 
 Svar vid varje GRIND, nyast överst.
 
+## 2026-12-14 – GRIND 6 (julversionen, Fable: GODKÄND MED ÄNDRINGAR) – pågår
+- Lelle godkänner alla åtgärder: Måste 1–3 och Bör 1–7.
+  - A3-skriptet läser största rasterbilden i PDF-huvudfiler och rapporterar ungefärlig dpi (varning under 150), och faller tillbaka på zoombilden när PDF-sidan är roterad.
+  - `deploy.ps1` stoppar vid osparade ändringar och skriver källcommitten i deploy-committen, så att taggen `enkel-v1.0` kan sättas på det som ligger ute.
+  - `docs/PROV-CHROMEBOOK.md`: rätt knapptexter, bakåtvägen ur dokument och Stockholmskällan provas med fönstrets pil eller Alt+Vänsterpil, hela importadressen, offline-förväntan för Dagens tidsresa, Android-del (H), A3-punkt.
+  - HANDOVER: hur en buggrättning når mottagaren efter frysen. README: `npm run a3`.
+- Frågorna 1–4 och själva godkännandet återstår (efter deploy och enhetsprov).
+- Steget skapade `scripts/a3-tryck.mjs` med `pdf-lib` som ny devDependency (bara för A3-filen, följer inte med i appen).
+
 ## 2026-12-14 – GRIND 5 (integritet, Fable: GODKÄND MED ÄNDRINGAR)
 - Lelle godkänner alla åtgärder: Måste 1 (filtret kräver ett dödsår, inte vilken text som helst) och Bör 2–9. Bör 1 (ta bort den gamla kopian `src/private/`) gör Lelle själv, eftersom behörighetsregeln stoppar byggsessionen.
 - Församlingskopplingen via stadsdelskartor (posten 2026-12-13 nedan) bekräftas: Hedvig Eleonora till Ladugårdslandet 1850, Ulrika Eleonora och Kungsholm till Kungsholmen 1847, Storkyrkan och Nikolai till Gamla stan 1848, Maria Magdalena till Maria församling 1850.

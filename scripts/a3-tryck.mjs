@@ -7,7 +7,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PDFDocument, PageSizes, StandardFonts, rgb } from 'pdf-lib';
+import { PDFDict, PDFDocument, PDFName, PDFStream, PageSizes, StandardFonts, rgb } from 'pdf-lib';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const MM = 72 / 25.4;
@@ -36,23 +36,50 @@ async function download(url) {
   return new Uint8Array(await res.arrayBuffer());
 }
 
-/** Returns { draw(page, box), width, height, source } for the best available picture. */
+/** Largest raster image on a PDF page, or null when the page has none (pure vector). */
+function largestRaster(pdfPage) {
+  const xObjects = pdfPage.node.Resources()?.lookup(PDFName.of('XObject'), PDFDict);
+  let best = null;
+  for (const [, ref] of xObjects?.entries() ?? []) {
+    const stream = pdfPage.doc.context.lookup(ref);
+    if (!(stream instanceof PDFStream)) continue;
+    if (stream.dict.get(PDFName.of('Subtype'))?.toString() !== '/Image') continue;
+    const width = stream.dict.lookup(PDFName.of('Width'))?.asNumber?.() ?? 0;
+    const height = stream.dict.lookup(PDFName.of('Height'))?.asNumber?.() ?? 0;
+    if (!best || width * height > best.width * best.height) best = { width, height };
+  }
+  return best;
+}
+
+/**
+ * Returns { draw(page, box), width, height, pixelWidth, source } for the best available picture.
+ * pixelWidth is the raster width used for the dpi report; undefined for a vector PDF.
+ */
 async function loadArtwork(doc) {
   if (!zoomOnly && map.full) {
     try {
       const bytes = await download(map.full);
       if (map.fullKind === 'pdf') {
         const src = await PDFDocument.load(bytes, { ignoreEncryption: true });
-        const embedded = await doc.embedPage(src.getPage(0));
-        return { ...embedded.size(), source: 'huvudfil (PDF)', draw: (page, box) => page.drawPage(embedded, box) };
+        const srcPage = src.getPage(0);
+        if (srcPage.getRotation().angle % 360 !== 0) {
+          // pdf-lib's embedPage ignores /Rotate; the zoom image was rendered with it applied.
+          console.log('PDF-sidan är roterad, använder zoombilden.');
+        } else {
+          const raster = largestRaster(srcPage);
+          const embedded = await doc.embedPage(srcPage);
+          const source = raster ? `huvudfil (PDF, raster ${raster.width} × ${raster.height} px)` : 'huvudfil (PDF, vektor)';
+          return { ...embedded.size(), pixelWidth: raster?.width, source, draw: (page, box) => page.drawPage(embedded, box) };
+        }
+      } else {
+        const isPng = bytes[0] === 0x89 && bytes[1] === 0x50;
+        const isJpg = bytes[0] === 0xff && bytes[1] === 0xd8;
+        if (isPng || isJpg) {
+          const image = isPng ? await doc.embedPng(bytes) : await doc.embedJpg(bytes);
+          return { width: image.width, height: image.height, pixelWidth: image.width, source: `huvudfil (${isPng ? 'PNG' : 'JPG'})`, draw: (page, box) => page.drawImage(image, box) };
+        }
+        console.log('Main file is neither PDF, JPG nor PNG, using the zoom image.');
       }
-      const isPng = bytes[0] === 0x89 && bytes[1] === 0x50;
-      const isJpg = bytes[0] === 0xff && bytes[1] === 0xd8;
-      if (isPng || isJpg) {
-        const image = isPng ? await doc.embedPng(bytes) : await doc.embedJpg(bytes);
-        return { width: image.width, height: image.height, source: `huvudfil (${isPng ? 'PNG' : 'JPG'})`, draw: (page, box) => page.drawImage(image, box) };
-      }
-      console.log('Main file is neither PDF, JPG nor PNG, using the zoom image.');
     } catch (err) {
       console.log(`Main file could not be used (${err.message}), using the zoom image.`);
     }
@@ -60,7 +87,7 @@ async function loadArtwork(doc) {
   const zoomPath = join(root, 'data/zoom', map.zoom ?? `${id}.jpg`);
   if (!existsSync(zoomPath)) throw new Error(`No zoom image at ${zoomPath}`);
   const image = await doc.embedJpg(readFileSync(zoomPath));
-  return { width: image.width, height: image.height, source: 'zoombild (ca 3000 px)', draw: (page, box) => page.drawImage(image, box) };
+  return { width: image.width, height: image.height, pixelWidth: image.width, source: `zoombild (${image.width} × ${image.height} px)`, draw: (page, box) => page.drawImage(image, box) };
 }
 
 /** Greedy word wrap for one paragraph. */
@@ -127,10 +154,13 @@ async function main() {
   mkdirSync(outDir, { recursive: true });
   const outPath = join(outDir, `a3-${id}.pdf`);
   writeFileSync(outPath, await doc.save());
-  const dpi = art.source.startsWith('huvudfil (PDF)') ? 'vektor/original' : `${Math.round(art.width / (drawW / 72))} dpi`;
-  console.log(`A3 ${landscape ? 'liggande' : 'stående'}, källa: ${art.source}, upplösning: ${dpi}`);
-  if (!dpi.startsWith('vektor') && parseInt(dpi, 10) < 150) {
+  // Approximation: assumes the largest raster spans the whole source page (true for scanned maps).
+  const dpi = art.pixelWidth ? Math.round(art.pixelWidth / (drawW / 72)) : null;
+  console.log(`A3 ${landscape ? 'liggande' : 'stående'}, källa: ${art.source}, upplösning: ${dpi ? `ca ${dpi} dpi` : 'vektor'}`);
+  if (dpi && dpi < 150) {
     console.log('Varning: under 150 dpi blir trycket suddigt i A3. Välj en karta med större huvudfil, eller tryck i A4.');
+    // The zoom image is rendered from the main file, so it is never sharper than the main file's raster.
+    if (!art.source.startsWith('zoombild')) console.log('Zoombilden är gjord ur samma fil och hjälper inte (--zoom).');
   }
   console.log(`Klar: ${outPath}`);
 }
