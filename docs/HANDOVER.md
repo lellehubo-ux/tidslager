@@ -8,9 +8,9 @@ Steg 1–6 är byggda och GRIND 5 är passerad (Fable: godkänd med ändringar, 
 
 - Tester gröna, typkontrollen ren, `kurera:kontroll` 0 problem.
 - Steg 6: dold importsida `/#/import`, Mina gator, Släkten. Koden för importen ligger i `src/personal/` (inte `src/private/`: `.gitignore`-regeln `private/` matchar på alla nivåer). Mallar i `scripts/mallar/`, `npm run slakt` gör `private/slakt.json` och `private/mina-platser.json`. Ingen GEDCOM-fil finns än.
-- **Lelle tar bort den gamla kopian** `src/private/` (gitignorerad, behörighetsregeln stoppar Claude): `Remove-Item -Recurse -Force .\src\private` i repots rot.
-- Dagens tidsresa: 29 godkända, 1 utkast (järnvägstunneln, omskriven, väntar på Lelle).
-- Kartmakartexterna: alla 14 ligger i `content/kartmakare-utkast/` och väntar på Lelle i `npm run kurera`, fliken Kartmakare. De följer inte med i produktionsbygget förrän de är godkända.
+- Gamla kopian `src/private/` är borttagen (2026-12-14).
+- Kureringen är klar (2026-12-14): Dagens tidsresa 30 godkända, kartmakartexterna 14 godkända, inga utkast kvar. Syns i appen efter nästa deploy.
+- Mallarna i `private/` är skapade men inte ifyllda. Ingen deadline: datan importeras på enheten och påverkar inte bygget.
 
 ### Kvar (rör inte utan Lelles besked)
 - Ej provat på riktig enhet: nyp-zoom, trackpad, Tillbaka-position, cachestatus (`zoom` 200, `bilder` 0). Ligger i steg 7 (BESLUT 2026-12-13).
@@ -27,8 +27,8 @@ Källa `lellehubo-ux/tidslager` (publik), deploy-repon `tidslager-app`, `tidslag
 
 ## Gör härnäst
 
-1. **Lelle kurerar:** `npm run kurera`, http://127.0.0.1:4310: järnvägstunneln under Dagens tidsresa och de 14 texterna under Kartmakare. Före 2026-12-20.
-2. **Lelle fyller mallarna:** `npm run slakt` (första gången skapas `private/slakt-mall.json` och `private/mina-platser-mall.json`), fyll i, ta bort exemplen, kör `npm run slakt` igen. Bilagor i `private/bilagor/`. GEDCOM-skriptet bara om en GEDCOM-fil finns senast 2026-12-16.
+1. ~~Lelle kurerar~~ klart 2026-12-14.
+2. **Lelle fyller mallarna när det passar:** `private/slakt-mall.json` och `private/mina-platser-mall.json` finns, fyll i, ta bort exemplen, kör `npm run slakt` igen. Bilagor i `private/bilagor/`. GEDCOM-skriptet bara om en GEDCOM-fil finns senast 2026-12-16.
 3. **Steg 7:** deploy (`scripts/deploy.ps1`), import på mottagarens Chromebook enligt BYGGSEKVENS steg 7 (USB-minne, installera som ikon före importen), A3-fil, GRIND 6.
 4. **Lelle testar på riktiga enheter** (steg 7) (kan inte göras av Claude):
    - Installera `enkel` på Chromebook, ladda om med Ctrl+Shift+R först (service worker).
