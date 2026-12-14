@@ -196,6 +196,8 @@ main {
 .meta {
   color: var(--color-ink-muted);
   font-size: 0.9375rem;
+  /* Long source URLs and object ID paths wrap instead of widening the page on phones. */
+  overflow-wrap: anywhere;
 }
 
 .text-link {

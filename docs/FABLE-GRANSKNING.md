@@ -4,6 +4,41 @@ Utlåtanden från `fable-grindvakt` vid varje GRIND, nyast överst.
 
 ---
 
+## Fable-granskning – GRIND 6, tillägg (buggrättning Tillbaka + .meta) – 2026-12-14
+Utlåtande: GODKÄND
+Underlag: `git diff` (src/index.css, src/main.tsx, src/nav/BackButton.tsx), nya `src/nav/historyStack.ts` (omskrivna versionen med `tidslagerIdx` i history.state + sessionStorage) och `src/nav/historyStack.test.ts`; läst `src/nav/screenMemory.ts`, `src/App.tsx`, `src/nav/routes.ts`, `useRoute.ts`, `BottomTabs.tsx`, `BigButtons.tsx`, `ImportScreen.tsx`, `ItemFacts.tsx`, `DagensCard.tsx`, `MapRow.tsx`, `mitt/paths.ts`, `profiles/*.json`, CLAUDE.md. Kört `npm test` (20 filer, 190 test, alla gröna, varav historyStack 6/6) och `npx tsc -b` (exit 0) på den omskrivna versionen. `git ls-files` innehåller inget under `private/`.
+
+### Korrekthet, kantfall
+- Djuplänk/kallstart: `trackHistory` (historyStack.ts:77-82) ser inget löpnummer, nollställer, taggar posten med idx 0. `canStepBack` falskt vid första skärmen, Tillbaka blir vanlig länk. Rätt.
+- Omladdning efter extern sida i samma fönster (enkel har `externalLinksInNewTab: false`): posten taggades via `replaceState` innan man lämnade, så vid återkomst läses `load()` och indexet matchar. Vid bfcache finns modulens state kvar. Blockerad/rensad sessionStorage ger tom spegel och vanlig länk, aldrig fel skärm.
+- StrictMode: `trackHistory()` anropas på modulnivå i main.tsx, inte i en effekt, så ingen dubbelregistrering.
+- Standardprofilen med BottomTabs: flikbyte A→B→A var ett verkligt hål i den första varianten (sökvägsjämförelse tolkade det som bakåt och `history.back()` hade landat på B). Löpnumret löser det: ny post utan index blir alltid ny (land, rad 33-34). Verifierat i resonemang, testet rad 37-43 täcker motsvarande fall.
+- Felklassning kan bara ske åt det säkra hållet: en traversering som läses som "ny" lägger skärmen man kom från under den aktuella, som är ett barn, inte föräldern, så Tillbaka faller till vanlig länk. Jag hittar ingen sekvens där ett i-intervall-index pekar på en annan historielinje, eftersom webbläsaren och spegeln kastar framåtdelen i takt (`slice(0, idx)`).
+- Skärmminnet: `history.back()` avfyrar hashchange precis som länken gjorde; `forgetUnlessAncestor`/`hasMemory` i App.tsx:47-50 och `useRestoreScroll` i listkropparna (monterade först när data finns) påverkas inte. Se dock Bör 2.
+- Importsidan: `#/import` inskrivet i adressfältet på öppen app blir en hashchange-post, Tillbaka stegar till Hem; kallstart på `#/import` ger länk. Båda rätt.
+- Mus/tangentbord: Enter på länken ger click utan modifierare, Ctrl/Shift/mittenknapp lämnas till webbläsaren (BackButton.tsx:9). Bra.
+- Regel 3: sessionStorage innehåller bara sökvägar, och de innehåller neutrala id:n (`p1`, `plats1`, `gata-<index>`, paths.ts:4-7), inga namn. Regel 4: knappen oförändrad i text och storlek, inga dolda gester. Regel 5: inga profilkontroller i ny kod (grep tom). Regel 6/7: engelska kommentarer, inga UI-strängar ändrade.
+- `.meta { overflow-wrap: anywhere }` (index.css:199-200): träffar långa objekt-id/källsträngar i ItemFacts.tsx:14-34 och DagensCard. Kan bara göra element smalare, påverkar även `.meta` i MapRow-rader, utan nackdel. Inga andra obrytbara långa strängar utanför `.meta` hittade.
+
+### Måste åtgärdas före nästa steg
+Inget.
+
+### Bör åtgärdas (två enradare, lämpliga före commit)
+1. Stale löpnummer taggas inte om – `src/nav/historyStack.ts:70`. Om posten bär ett index som spegeln inte kan hedra (sessionStorage blockerad eller rensad, index ≥ `paths.length`) får den idx 0 i spegeln men behåller sitt gamla index i history.state, och varje senare traversering till den läses som ny post. Ofarligt (fallback till länk) men spegeln förblir skev tills fliken stängs. Ändra villkoret till `if (idx !== tracked.idx)` så posten alltid bär spegelns index. Lägg test: `land({ paths: [], idx: 0 }, 3, '#/x')` ger `idx 0`, `paths ['x']`.
+2. Webbläsarens egen scrollåterställning är nu aktiv – `src/nav/historyStack.ts:77` (i `trackHistory`). `history.back()` är den första riktiga historiktraverseringen i appen, så `history.scrollRestoration === 'auto'` återställer måltpostens scroll innan React hinner rendera, medan appen själv sätter positionen i App.tsx:47-50 och screenMemory.ts:48-50 i varje gren. Två skrivare till samma position kan ge ett hopp, och en uppskjuten återställning kan slå tillbaka mot skärmminnet. Lägg `window.history.scrollRestoration = 'manual';` först i `trackHistory` med en kommentar. Kan vänta om provtestaren bekräftar på Android och Chromebook: Kartboken scrollad långt ned → karta → Tillbaka landar på samma rad utan hopp, och Hem (standard) scrollad → flik → Tillbaka hamnar högst upp.
+
+### Kan vänta
+- Vid Vite HMR av historyStack.ts ligger den gamla hashchange-lyssnaren kvar på gammal modulstate. Bara dev, ingen åtgärd före frysen.
+- Testet `falls back ... opened deep` modellerar starten med `land(start, undefined, ...)`, vilket är samma väg som `trackHistory` tar; inget att göra, bara noterat.
+
+### Risk inför frysen
+Låg. Varje felväg degraderar till det gamla beteendet (vanlig länk), ingen väg leder till fel skärm eller ut ur appen, och `history.back()` anropas bara när spegeln har en in-app-post under den aktuella, som alltid skapades efter laddningen. CSS-ändringen är ren smalning.
+
+### Frågor till Lelle
+Inga.
+
+---
+
 ## Fable-granskning – GRIND 6 – 2026-12-14
 **Utlåtande: GODKÄND MED ÄNDRINGAR**
 

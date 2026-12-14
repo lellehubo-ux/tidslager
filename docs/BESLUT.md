@@ -12,7 +12,10 @@ Svar vid varje GRIND, nyast överst.
 - Fråga 2 (bakåtvägen): avgörs av provet E5/E8. Saknas en synlig bakåtväg i appfönstret sätts `features.externalLinksInNewTab` till `true` i `profiles/enkel.json`, som buggrättning även efter frysen. Fungerar den står GRIND 3-beslutet kvar.
 - Fråga 3 (ordning): båda byggena läggs ut nu med `deploy.ps1`. Sedan Chromebook-provet, sedan GRIND 6-svaret, sedan taggen `enkel-v1.0` på källcommitten som deploy-committen anger.
 - Fråga 4 (Släkten): julversionen fryses med Släkten och Mina gator tomma i bygget. Datan importeras på enheten senare och påverkar inte frysen.
-- Själva godkännandet av julversionen återstår (efter deploy och enhetsprov).
+- **Webbläsarprov av en testagent** (lokalt mot samma bygge, bara påhittade exempeldata, borttagna efteråt): B1, C1–C4 (`zoom` 200/cors, `bilder` 0/opaque, max 50), D2, D4, D5 (inga privata poster i cacharna), E3, E4, F1–F3, F5 och H2 OK. D3 ger "inte beständig" i vanlig flik, som väntat. Två fel hittades och rättades: Tillbaka lade till en ny historikpost (bakåtgesten ledde in i skärmen man just lämnat), och långa källänkar gjorde kartsidan bredare än mobilskärmen.
+- Lelle godkände båda rättningarna. Tillbaka stegar nu bakåt i historiken när föräldern är föregående post (`src/nav/historyStack.ts`: löpnummer i history.state, sökvägar i sessionStorage, överlever omladdning), annars vanlig länk. `.meta` radbryter långa strängar. Fable: GODKÄND, och Lelle godkände båda Bör-punkterna (omtaggning av index, `scrollRestoration = 'manual'`).
+- Noterat, inte ändrat: på telefon hamnar de fyra knapparna under Dagens tidsresa, under skärmkanten.
+- Själva godkännandet av julversionen återstår (efter Lelles prov av det som bara går på riktig enhet).
 - Steget skapade `scripts/a3-tryck.mjs` med `pdf-lib` som ny devDependency (bara för A3-filen, följer inte med i appen).
 
 ## 2026-12-14 – GRIND 5 (integritet, Fable: GODKÄND MED ÄNDRINGAR)
