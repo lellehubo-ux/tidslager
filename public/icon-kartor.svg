@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Icon for the enkel profile ("Kartor"): a folded old map. Motif stays inside the
+       maskable safe zone (circle r=205 around the centre). -->
+  <rect width="512" height="512" fill="#f6f1e7"/>
+  <!-- Three map panels, folded -->
+  <path d="M120 150 L212 124 L212 362 L120 388 Z" fill="#e9dcc0"/>
+  <path d="M212 124 L300 150 L300 388 L212 362 Z" fill="#d9c7a2"/>
+  <path d="M300 150 L392 124 L392 362 L300 388 Z" fill="#e9dcc0"/>
+  <!-- Water running across the folds -->
+  <path d="M120 300 C160 286 190 262 212 262 C240 262 270 296 300 296 C330 296 360 262 392 252 L392 292 C362 302 332 336 300 336 C268 336 240 302 212 302 C192 302 160 326 120 340 Z" fill="#1f4e79" opacity="0.85"/>
+  <!-- Streets -->
+  <g stroke="#8a3b1f" stroke-width="10" stroke-linecap="round" fill="none">
+    <path d="M150 186 L190 176"/>
+    <path d="M232 168 L280 182"/>
+    <path d="M320 178 L364 166"/>
+    <path d="M168 226 L196 218"/>
+    <path d="M326 222 L370 210"/>
+  </g>
+  <!-- Fold edges -->
+  <path d="M120 150 L212 124 L300 150 L392 124 L392 362 L300 388 L212 362 L120 388 Z" fill="none" stroke="#2a2420" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M212 124 L212 362 M300 150 L300 388" stroke="#2a2420" stroke-width="6" opacity="0.6"/>
+</svg>

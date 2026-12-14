@@ -12,7 +12,7 @@ import { CATALOGUE_PATTERN, PRECACHED_CATALOGUE, SOURCE_IMAGE_PATTERN, ZOOM_IMAG
 export default defineConfig(({ mode }) => {
   const profileId = resolveProfileId(mode);
   const profilePath = fileURLToPath(new URL(`./profiles/${profileId}.json`, import.meta.url));
-  const profile = JSON.parse(readFileSync(profilePath, 'utf8')) as { appName: string; description: string };
+  const profile = JSON.parse(readFileSync(profilePath, 'utf8')) as { appName: string; description: string; icon: string };
 
   return {
     // Relative base: the app is served from a repo sub-path on GitHub Pages and uses hash routes.
@@ -29,7 +29,7 @@ export default defineConfig(({ mode }) => {
       {
         name: 'profile-html-title',
         transformIndexHtml: (html: string) =>
-          html.replace('%APP_NAME%', profile.appName).replace('%APP_DESCRIPTION%', profile.description),
+          html.replace('%APP_NAME%', profile.appName).replace('%APP_DESCRIPTION%', profile.description).replace('%APP_ICON%', profile.icon),
       },
       VitePWA({
         registerType: 'autoUpdate',
@@ -44,9 +44,9 @@ export default defineConfig(({ mode }) => {
           background_color: '#f6f1e7',
           theme_color: '#f6f1e7',
           icons: [
-            { src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
-            { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
-            { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+            { src: `${profile.icon}.svg`, sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
+            { src: `${profile.icon}-192.png`, sizes: '192x192', type: 'image/png', purpose: 'any' },
+            { src: `${profile.icon}-512.png`, sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
           ],
         },
         workbox: {

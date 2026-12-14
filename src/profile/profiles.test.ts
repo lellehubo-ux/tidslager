@@ -15,6 +15,8 @@ const BRANCH_IDS: BranchId[] = [
   'mina-gator', 'slakten', 'minnen', 'sparat',
 ];
 const FEATURE_IDS: FeatureId[] = ['geolocation', 'editOwnPlaces', 'print', 'import', 'darkTheme', 'externalLinksInNewTab'];
+// Paths of the icon files in public/, without loading them.
+const PUBLIC_ICONS = Object.keys(import.meta.glob('../../public/*.{svg,png}'));
 const AREA_IDS = ['gamla-stan', 'sodermalm', 'ostermalm', 'city'];
 
 describe.each([
@@ -28,6 +30,12 @@ describe.each([
   it('has a non-empty appName', () => {
     expect(typeof profile.appName).toBe('string');
     expect(profile.appName.trim().length).toBeGreaterThan(0);
+  });
+
+  it('has all three icon files in public/', () => {
+    for (const suffix of ['.svg', '-192.png', '-512.png']) {
+      expect(PUBLIC_ICONS).toContain(`../../public/${profile.icon}${suffix}`);
+    }
   });
 
   it('uses only known modes and branches', () => {

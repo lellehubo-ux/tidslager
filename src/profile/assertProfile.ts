@@ -9,6 +9,7 @@ export function assertProfile(value: unknown): Profile {
   if (typeof p.id !== 'string' || !p.id) throw new Error('Profile.id is missing');
   if (typeof p.appName !== 'string' || !p.appName.trim()) throw new Error(`Profile ${p.id}: appName is missing`);
   if (typeof p.description !== 'string' || !p.description.trim()) throw new Error(`Profile ${p.id}: description is missing`);
+  if (typeof p.icon !== 'string' || !/^[a-z0-9-]+$/.test(p.icon)) throw new Error(`Profile ${p.id}: icon must be a file base name`);
   if (!p.modes || typeof p.modes !== 'object') throw new Error(`Profile ${p.id}: modes is missing`);
   if (!Array.isArray(p.homeButtons)) throw new Error(`Profile ${p.id}: homeButtons must be an array`);
   if (!p.features || typeof p.features !== 'object') throw new Error(`Profile ${p.id}: features is missing`);

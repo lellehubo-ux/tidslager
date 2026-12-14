@@ -1,6 +1,7 @@
 {
   "id": "standard",
   "appName": "Tidslager",
+  "icon": "icon",
   "description": "Historiska kartor, bilder och texter från Stockholm, från 1625 till i dag.",
   "modes": {
     "har": [
