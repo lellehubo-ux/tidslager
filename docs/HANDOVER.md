@@ -4,7 +4,7 @@ Uppdaterad 2026-12-14 (skriven ursprungligen 2026-11-29 inför kontobyte till le
 
 ## Läge
 
-Steg 1–7 är byggda. GRIND 6 pågår: Fable godkände med ändringar, alla åtgärder och frågorna 1–4 är klara (BESLUT 2026-12-14). Kvar: Lelle deployar båda byggena, gör provet enligt `docs/PROV-CHROMEBOOK.md`, godkänner julversionen, sedan taggas `enkel-v1.0`.
+Steg 1–7 är byggda. GRIND 6 pågår: Fable godkände med ändringar, alla åtgärder och frågorna 1–4 är klara (BESLUT 2026-12-14). Båda byggena är utlagda från `ad71cd2` (2026-12-15), webbläsarprovet av en testagent är gjort och två fel är rättade. Kvar: Lelle provar det som kräver riktig enhet enligt `docs/PROV-CHROMEBOOK.md`, godkänner julversionen, sedan taggas `ad71cd2` som `enkel-v1.0`.
 
 - Tester gröna, typkontrollen ren, `kurera:kontroll` 0 problem.
 - Steg 6: dold importsida `/#/import`, Mina gator, Släkten. Koden för importen ligger i `src/personal/` (inte `src/private/`: `.gitignore`-regeln `private/` matchar på alla nivåer). Mallar i `scripts/mallar/`, `npm run slakt` gör `private/slakt.json` och `private/mina-platser.json`. Ingen GEDCOM-fil finns än.
@@ -60,3 +60,4 @@ Läs CLAUDE.md först. Ett byggsteg per session. Vid varje GRIND: kör `fable-gr
 - Byggt: Platsens tidslinje (område, årtionden, 60 rader i taget, kartor och foton blandade, fotovy med källfält), datafil per berättelse i Dagens tidsresa, kurering av kartmakartexter, fast rubrikrad med Tillbaka · Var: lellehubo-ux/tidslager/main/8030b6b (fixar `01bc938`, `9995494`, `f3fb0e5`) · Version: 2026-12-13 · Nästa: Lelle kurerar, sedan steg 6
 - Byggt: Mitt Stockholm och Släkten (dold import till IndexedDB med persist, Mina gator med album och kartor från tiden, Släkten med sökning, personkort, församlingskartor och bilagor, mallar och `npm run slakt`), GRIND 5-åtgärder · Var: lellehubo-ux/tidslager/main/371fc62 (GRIND 5-fixar i commit efter) · Version: 2026-12-14 · Nästa: Lelle fyller mallarna och kurerar, sedan steg 7
 - Byggt: steg 7, A3-skript (`npm run a3`), provchecklista för Chromebook och Android, egen ikon för enkel, deploy med källcommit, GRIND 6-åtgärder · Var: lellehubo-ux/tidslager/main/c9c4022 · Version: 2026-12-14 · Nästa: deploy, enhetsprov, GRIND 6-godkännande och tagg enkel-v1.0, sedan steg 8
+- Byggt: Tillbaka stegar bakåt i historiken (historyStack), radbrytning av långa källänkar, webbläsarprov av testagent · Var: lellehubo-ux/tidslager/main/ad71cd2 (utlagd 2026-12-15) · Version: 2026-12-15 · Nästa: Lelles enhetsprov, GRIND 6-godkännande, tagg enkel-v1.0 på ad71cd2
