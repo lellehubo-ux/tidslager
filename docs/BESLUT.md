@@ -2,6 +2,13 @@
 
 Svar vid varje GRIND, nyast överst.
 
+## 2026-12-15 – Steg 8, Här version 1 (tekniska val, ingen GRIND)
+- **Bilder härifrån** (`#/har/bilder-harifran`, bara standard; enkel har varken läget `har` eller `features.geolocation`). Knappen "Använd min position" → Geolocation API → Nominatim reverse (`zoom=17`, `accept-language=sv`) → samma gatumatchning som Mina gator (`findStreet`) → gatans album på `#/har/bilder-harifran/<slug>`. Positionen hamnar aldrig i adressraden, bara gatans slug.
+- **Nominatims policy** (`src/har/reverseGeocode.ts`): högst ett anrop per 10 s (tidpunkten i localStorage, så det håller över omladdning), svar cachade per 50 m (högst 50 poster, koordinater avrundade till 4 decimaler, bara i den här webbläsaren), Referer med appens origin (webbläsaren skickar den, `referrerPolicy` satt), attribution "© OpenStreetMap-bidragsgivare" med länk i vyn, ingen autocomplete. Fel loggas bara med feltyp.
+- **Fallback:** listan "Välj gata" ur katalogens eget gatuindex, filtreras lokalt (aldrig mot Nominatim). Visas alltid under knappen och är enda vägen när profilen saknar geolocation eller webbläsaren nekar.
+- **Frysen:** steg 8 läggs bara ut för standard (`deploy.ps1 -Only standard`). `enkel` står kvar på `enkel-v1.0`.
+- **Prov:** enhetstester för avstånd, cache, strypning, URL och tolkning av svaret, och ett riktigt anrop från Node (Mariatorget gav Swedenborgsgatan, som finns i katalogen). Webbläsarprovet blev inte av: DevTools-webbläsaren var låst av en gammal instans och Chrome-tillägget var inte anslutet. Lelle provar på telefon efter deploy.
+
 ## 2026-12-15 – GRIND 6 godkänd, `enkel` fryst
 - Lelle godkänner julversionen utifrån webbläsarprovet (posten nedan). Taggen `enkel-v1.0` sätts på `ad71cd2`, som är utlagd för båda profilerna (deploy 2026-12-15 08:33).
 - **Medveten avvikelse:** enhetsprovet på Chromebook och Android (BYGGSEKVENS steg 7) görs efter frysen. Kvar att prova: installation som ikon, "Lagringen är beständig", nyp-zoom och tvåfingerdrag, bakåtpilen och Alt+Vänsterpil med riktig bilaga, telefonens bakåtgest, stort foto, USB-importen. Fel som hittas rättas som buggrättningar och når mottagaren automatiskt (autoUpdate, två starter).

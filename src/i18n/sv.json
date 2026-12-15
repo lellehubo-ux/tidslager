@@ -149,5 +149,21 @@
   "import.remove.yes": "Ja, ta bort allt",
   "import.remove.no": "Nej, behåll",
   "import.remove.working": "Tar bort.",
-  "import.remove.error": "Det gick inte att ta bort. Stäng appen i andra flikar och försök igen."
+  "import.remove.error": "Det gick inte att ta bort. Stäng appen i andra flikar och försök igen.",
+  "har.intro": "Visa bilder och kartor från gatan där du står. Positionen används bara för att hitta gatunamnet och sparas bara i den här webbläsaren.",
+  "har.locate": "Använd min position",
+  "har.locating": "Söker din position.",
+  "har.naming": "Söker gatunamnet.",
+  "har.noStreet": "Ingen gata hittades där du står. Välj en gata i listan.",
+  "har.notInCatalogue": "Du står på {street}, men Stockholmskällan har inga bilder därifrån. Välj en gata i närheten i listan.",
+  "har.notFound": "Gatan finns inte i katalogen.",
+  "har.error.denied": "Webbläsaren fick inte använda din position. Tillåt plats för sidan, eller välj en gata i listan.",
+  "har.error.unavailable": "Positionen gick inte att hitta just nu. Försök igen, eller välj en gata i listan.",
+  "har.error.timeout": "Det tog för lång tid att hitta positionen. Försök igen, eller välj en gata i listan.",
+  "har.error.network": "Gatunamnet gick inte att hämta. Kontrollera att du är ansluten till internet och försök igen.",
+  "har.attribution.before": "Gatunamn från ",
+  "har.attribution.link": "© OpenStreetMap-bidragsgivare",
+  "har.pick.heading": "Välj gata",
+  "har.pick.search": "Sök gata",
+  "har.pick.none": "Ingen gata matchar sökningen."
 }
