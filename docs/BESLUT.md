@@ -2,7 +2,13 @@
 
 Svar vid varje GRIND, nyast överst.
 
-## 2026-12-14 – GRIND 6 (julversionen, Fable: GODKÄND MED ÄNDRINGAR) – pågår
+## 2026-12-15 – GRIND 6 godkänd, `enkel` fryst
+- Lelle godkänner julversionen utifrån webbläsarprovet (posten nedan). Taggen `enkel-v1.0` sätts på `ad71cd2`, som är utlagd för båda profilerna (deploy 2026-12-15 08:33).
+- **Medveten avvikelse:** enhetsprovet på Chromebook och Android (BYGGSEKVENS steg 7) görs efter frysen. Kvar att prova: installation som ikon, "Lagringen är beständig", nyp-zoom och tvåfingerdrag, bakåtpilen och Alt+Vänsterpil med riktig bilaga, telefonens bakåtgest, stort foto, USB-importen. Fel som hittas rättas som buggrättningar och når mottagaren automatiskt (autoUpdate, två starter).
+- Gäller fortfarande: ny flik för bilagor och externa länkar om E5/E8 faller (fråga 2).
+- Efter frysen: bara buggrättningar i `enkel`.
+
+## 2026-12-14 – GRIND 6 (julversionen, Fable: GODKÄND MED ÄNDRINGAR)
 - Lelle godkänner alla åtgärder: Måste 1–3 och Bör 1–7.
   - A3-skriptet läser största rasterbilden i PDF-huvudfiler och rapporterar ungefärlig dpi (varning under 150), och faller tillbaka på zoombilden när PDF-sidan är roterad.
   - `deploy.ps1` stoppar vid osparade ändringar och skriver källcommitten i deploy-committen, så att taggen `enkel-v1.0` kan sättas på det som ligger ute.
