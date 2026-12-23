@@ -4,6 +4,37 @@ Utlåtanden från `fable-grindvakt` vid varje GRIND, nyast överst.
 
 ---
 
+## Fable-granskning – kod 2026-12-23 (c31f011, 7935350) – 2026-12-23
+Utlåtande: GODKÄND
+Underlag: `git show c31f011`, `git show 7935350`, `git diff enkel-v1.0 HEAD` (profiles/enkel.json oförändrad), BESLUT.md-posten 2026-12-23, FABLE-GRANSKNING.md (GRIND 7-underlaget), BYGGSEKVENS steg 9, types.ts, alla filer i `src/georef/` inklusive testerna, ItemFacts.tsx, DecadeScreen.tsx, BranchScreen.tsx (DecadeScreen har `key`), BilderHarifran.tsx, story-check.mjs, vite.config.ts, tokens.json, vite-plugin-pwa:s typer (`includeManifestIcons` finns). Kört `npx tsc -b` (rent), `npm test` (234/234 gröna), `npm run kurera:kontroll` (30 berättelser, 0 problem). Stickprov med node mot `public/data/kartor.json` och `public/data/omraden/*`. Kontrollerat: inga `profile.id ===`/`'enkel'` i `src/` utom resolveProfileId.ts, inget långt tankstreck i sv.json/content/src/georef, inget `private/` i `git ls-files`. Inga filer ändrade.
+
+### Sammanfattning
+- **Hårda regler:** inga brott. Nya UI-strängar ligger i sv.json (`tidslinje.all`, `har.attribution.*`), georef har inga UI-strängar, inget tankstreck, ingen profilväxel i komponenter, inget privat i git.
+- **c31f011 och enkel:** `profiles/enkel.json` är orörd och det utlagda enkel-bygget ligger kvar på `enkel-v1.0`. Men två delade komponenter som enkel använder i läget `tidslinje` är ändrade i källkoden: `src/components/ItemFacts.tsx` (knappen "Öppna originalet" försvinner på 11 298 av 11 938 bildposter i områdesfilerna) och `src/screens/tidslinje/DecadeScreen.tsx` (ny statusrad och fokusflytt). Det bryter ingen regel idag, men det är en framåtrisk, se Bör 1.
+- **7935350 (src/georef):** matematiken är korrekt. Helmert/affin/polynom fittas i normaliserade koordinater (u = öst/s, w = syd/s, s = RMS-spridning i meter), så normalekvationerna är välkonditionerade. Bakåtfunktionen är konsekvent med framåt (affin seed + Newton för polynomet, test "has an inverse consistent with its forward"). Enheter stämmer: `rmsM`/`Residual.m` räknas som hypot i det metriska planet (meter), `metresPerPixel = scale / sqrt|det J|` ger meter per pixel. Kollinjäritet fångas via egenvärdeskvot på kovariansen (ratio 1e-5), koniska punktmängder för polynomet fångas av pivotgränsen i linalg (test "conic" grönt), sammanfallande punkter och ogiltiga koordinater avvisas med stabila felkoder. Redundans 2n − p är rätt. Teststatistiken är rimlig (brus 1,5 px ger RMS 0,3–3 px).
+
+### Måste åtgärdas före nästa steg
+Inga.
+
+### Bör åtgärdas
+1. **Dokumentera vad enkel ärver vid nästa buggrättning** – `docs/BESLUT.md:6` och `docs/HANDOVER.md:34` – BESLUT säger "(kartor berörs inte)" men nämner inte att enkels tidslinje berörs i källan. Lägg till i posten 2026-12-23: "ItemFacts och DecadeScreen är delade med enkel; nästa buggrättning i enkel byggs antingen från en gren ur `enkel-v1.0` med rättningen cherry-pickad, eller så följer dessa två ändringar med (Lelles beslut, se fråga 1)." Samma mening i HANDOVER under "Efter en buggrättning efter frysen".
+2. **Dela `src/georef/transform.ts` (231 rader)** – flytta raderna 17–89 (`ControlPoint`, `Pixel`, `ImageSize`, `GeorefErrorCode`, `GeorefError`, `Residual`, `GeoTransform`, `FitOptions`) till ny `src/georef/types.ts` och återexportera dem från transform.ts (`export * from './types'`). transform.ts hamnar runt 160 rader. Ta samtidigt bort den dubbla tomraden vid rad 101–102.
+3. **Rätta API-namnen i GRIND 7-underlaget** – `docs/FABLE-GRANSKNING.md`, avsnitt 3 punkt 1 och sista stycket – texten säger `fitTransform(...).forward()` och `precision.rmsMetres`; det verkliga API:t är `toPixel()` och `rmsM`. Rätta så att byggsessionen för steg 9 inte letar efter fält som inte finns.
+
+### Kan vänta
+1. `src/components/ItemFacts.tsx:46` – 42 bildposter har `full === thumb` men ett `fullBytes`, så knappen visas och öppnar samma bild igen. Kartor har `full === thumb` i 140 av 476 fall men nästan alltid `fullBytes`, så villkoret är avsiktligt. Om det ska bli konsekvent: ge bygget ett fält `fullKind === 'same-as-thumb'` i stället för att härleda det i komponenten.
+2. `scripts/a3-tryck.mjs:126–127` – etiketten "-" (t.ex. id 308, 4025) är sanningsenlig och läggs till som " -". Lägg till `/\d/.test(yearLabel)` i villkoret. Etiketter som "1 juli 1751" efter titeln "1751 års karta över Stockholm" dubbleras fortfarande (var så även före ändringen).
+3. `src/georef/geometry.ts:4` – `COLLINEAR_RATIO = 1e-5` gäller varianskvoten, så en punktmängd på 1 km × 3 m går igenom och ger en affin lösning som är mycket känslig vinkelrätt mot linjen. Inför steg 9: låt `isCollinear` returnera kvoten och exponera den (t.ex. `shapeRatio`) på `GeoTransform`, så UI:t kan varna för "smala" punktmängder.
+4. `src/georef/models.ts:158` – acceptansgränsen `1e-6` px är ett oförklarat tal bredvid `NEWTON_TOL_PX = 1e-9`; ge den ett namn (`NEWTON_ACCEPT_PX`). Långt utanför punkthöljet kan Newton konvergera mot andragradsytans andra gren; avvisa resultat med `|u|` eller `|w|` över ca 5 (fem spridningar) när `toLatLon` används för tryck på bilden.
+5. `src/georef/transform.ts:218–222` – `validatePoint` släpper igenom `lat = ±90`, där `plane.ts` får `kx = 0` och `toLatLon` delar med noll. Irrelevant för Stockholm; skärp till `Math.abs(p.lat) < 89` eller skriv in begränsningen i kommentaren i plane.ts.
+6. `GeorefError.message` är engelsk (rätt enligt regel 6 för kod). Steg 9 måste mappa `code` till nycklar i sv.json och aldrig visa `message` i UI; skriv det som en rad i filhuvudet i transform.ts.
+
+### Frågor till Lelle
+1. Godtar Lelle att de två ändringarna i delade komponenter (ingen "Öppna originalet" när bilden är densamma som miniatyren, statusraden "Visar alla N." efter sista Visa fler) följer med in i enkel vid nästa buggrättning, eller ska buggrättningar i enkel byggas från en gren ur `enkel-v1.0`? Avgör Bör 1.
+2. `src/georef/` byggdes innan GRIND 7 är besvarad. Väljer Lelle väg A blir det 1 009 rader oanvänd kod. Är det i sin ordning att låta den ligga kvar tills beslutet är taget?
+
+---
+
 ## GRIND 7 – beslutsunderlag – 2026-12-23
 
 Underlag: läst `.claude/agents/fable-grindvakt.md`, `docs/BYGGSEKVENS.md` steg 9, `docs/SPEC.md` §6–7, `docs/BESLUT.md`, `public/data/kartor.json` (476 poster), båda forskarrapporterna och georef-rapporten. Egna stickprov (10 anrop, högst 1/s, UA `tidslager-research`): WMS GetCapabilities 1855, WMTS-tile 1855 (5850), WMS GetMap 1855 i 3857 (två varianter), getmappin 3137 med Origin-header, Allmaps-tile, Warper-tile, Harvard HEAD, BPL IIIF-manifest. Kört `npx vitest run src/georef` (30/30 gröna). Inga filer ändrade.

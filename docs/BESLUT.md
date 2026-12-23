@@ -2,6 +2,10 @@
 
 Svar vid varje GRIND, nyast överst.
 
+## 2026-12-23 – GRIND 7, georeferering i steg 9 (pågår)
+- **Fråga 1, väg:** hybrid. Egen georeferering (B1) av 1909, 1855 och 1733 med kontrollpunkter på zoombilderna och `src/georef/`, licensrent (CC-BY) och offline. Stadens lager `WMS_UTBF_*` (väg A1) används först efter skriftligt medgivande, eftersom licensen förbehåller alla rättigheter. A1 byggs inte i appen före svaret.
+- Underlag: Fables GRIND 7-underlag och kodgranskningen (GODKÄND) i FABLE-GRANSKNING.md. Fråga 2 (brevet) och 3 (`pa_karta`-koordinater) obesvarade.
+
 ## 2026-12-23 – Agentflöde: förbättringar i standard och grund för steg 9 (ingen GRIND)
 - **Gjort (`c31f011`):** OSM-attributionen lyder "Gatunamn från OpenStreetMap (om upphovsrätten). © OpenStreetMap-bidragsgivare" med länk till openstreetmap.org/copyright. A3-skriptet upprepar inte årtalet när titeln redan slutar med det. Test som låser ZOOM_IMAGE_PATTERN mot ZOOM_BASE_URL. Efter sista "Visa fler" flyttas fokus till statusraden "Visar alla {count}.". "Öppna originalet" döljs när full = thumb och fullBytes saknas (kartor berörs inte). Faktakontrollen känner igen talord (två till tolv, hundra, tusen; inte en/ett). Manifestets färger läses ur tokens.json. includeManifestIcons: false, så ikonerna förcachas en gång.
 - **Gjort (`7935350`):** georefereringsmatematik i `src/georef/`: Helmert (2+ punkter), affin (3+), andragradspolynom (6+, väljs automatiskt först från 8), lokalt metriskt plan med normalisering, bakåtfunktion (Newton för polynomet), residualer i pixlar och meter, RMS, avvisning av för få, sammanfallande och kollinjära punkter. Felkoder i GeorefError för senare översättning. Inget UI, inga strängar.
