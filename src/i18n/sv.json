@@ -241,5 +241,14 @@
   "walk.notFound": "Promenaden finns inte.",
   "walk.stops": "{count} stopp",
   "walk.length": "Cirka {km} km fågelvägen mellan {count} stopp.",
-  "walk.map": "Kartan"
+  "walk.map": "Kartan",
+  "detective.intro": "Här är en förstorad bit av en gammal karta. Vilket år är kartan från?",
+  "detective.question": "Vilket år är kartan från?",
+  "detective.detail": "Förstorad detalj ur en karta",
+  "detective.right": "Rätt! Kartan är från {year}.",
+  "detective.wrong": "Inte riktigt. Kartan är från {year}.",
+  "detective.score": "{right} rätt av {played}.",
+  "detective.open": "Öppna kartan i Kartboken",
+  "detective.next": "Nästa karta",
+  "detective.empty": "Det finns för få kartor att spela med."
 }

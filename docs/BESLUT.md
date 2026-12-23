@@ -2,6 +2,9 @@
 
 Svar vid varje GRIND, nyast överst.
 
+## 2026-12-24 natt – Kartdetektiven (tolkning, provisoriskt, väntar på Lelle)
+- Tolkning: gissa årtalet. En detalj ur en karta, tre årtal, sedan hela kartan med källfält. Inga egna texter, bara katalogens bilder och fält. Kartor med vid datering (t.ex. "1500 till 1980") spelas inte.
+
 ## 2026-12-24 natt – Promenader (tolkning och ett utkast, väntar på Lelle)
 - Tolkning: kurerade promenader med numrerade stopp på en inpassad karta, bild och källtext per stopp, egen position på samma karta. Ingen ruttlinje (vi har inga gator att följa), längden anges fågelvägen.
 - **Utkast "Gamla stan på 1909 års karta"** (7 stopp: Gustav III:s staty, Finska kyrkan, Storkyrkan, Stortorget, Tyska kyrkan, Riddarhuset, Riddarholmskyrkan), alla med 1909-bladets egna etiketter. `npm run promenader:kontroll`: 0 problem. Riddarholmskyrkans bild är CC-BY-NC.

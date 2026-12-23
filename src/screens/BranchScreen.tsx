@@ -3,6 +3,7 @@ import type { BranchId } from '../types';
 import { BranchPlaceholder } from './BranchPlaceholder';
 import { KartDetail } from './arkivet/KartDetail';
 import { Kartboken } from './arkivet/Kartboken';
+import { Kartdetektiven } from './arkivet/Kartdetektiven';
 import { Utskrift } from './arkivet/Utskrift';
 import { INSTITUTIONS_SEGMENT, Institutions, Kartmakarna, MakerPage } from './arkivet/Kartmakarna';
 import { DecadeScreen } from './tidslinje/DecadeScreen';
@@ -24,6 +25,8 @@ export function BranchScreen({ branch, rest }: { branch: BranchId; rest: string[
   switch (branch) {
     case 'kartboken':
       return detail ? <KartDetail id={detail} /> : <Kartboken />;
+    case 'kartdetektiven':
+      return <Kartdetektiven />;
     case 'utskrift':
       return <Utskrift rest={rest} />;
     case 'kartmakarna':

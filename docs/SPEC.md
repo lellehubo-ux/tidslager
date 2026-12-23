@@ -34,7 +34,8 @@ Varje gren är en egen route och en egen mapp i `src/modes/<läge>/<gren>/`. En 
 - **Utskrift (bara standard, `features.print`):** samma lista som Kartboken, sedan en utskriftsvy med zoombilden och källraden (titel, år, upphov, institution, objekt-ID, licens, länk till posten). A4 eller A3, stående eller liggande efter kartans form (`@page` sätts bara på den skärmen). Stora tryck ur huvudfilen görs med `npm run a3`.
 - **Försvunnet Stockholm (bara standard):** platser som inte finns kvar, en fil per plats i `content/forsvunnet/` (godkänd) eller `content/forsvunnet-utkast/` (bara utvecklingsservern), typ `VanishedPlace`. Text på 2–4 meningar bara ur de angivna posternas fält, kontrolleras med `npm run forsvunnet:kontroll`. Varje post visas med bild och alla källfält. När platsen står utskriven på en inpassad karta får den en nål där kartans egen etikett står (`onMap.mapLabel`). Godkännande: flytta filen till `content/forsvunnet/` och sätt `approved: true`.
 - **Promenader (bara standard):** en fil per promenad i `content/promenader/` (godkänd) eller `content/promenader-utkast/` (bara utvecklingsservern), typ `Walk`. Stoppen ligger på en inpassad karta, numrerade, med nål där kartans egen etikett står. Varje stopp har en bild och 2–4 meningar ur postens fält (`npm run promenader:kontroll`). Den egna positionen kan visas på samma karta. Längden räknas fågelvägen mellan stoppen.
-- **Kartdetektiven, Minnen:** efter jul, se BYGGSEKVENS.
+- **Kartdetektiven (bara standard):** en förstorad detalj (4 gånger, nära mitten) ur en slumpvis karta och tre årtal att välja mellan, minst 15 år isär. Bara kartor med zoombild och en datering inom 10 år spelas (328 av 476). Svaret visar kartan med alla källfält och länk till Kartboken. Poängen finns bara medan skärmen är öppen.
+- **Minnen:** efter jul, se BYGGSEKVENS.
 
 ## 4. Design
 
