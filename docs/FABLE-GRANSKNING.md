@@ -4,6 +4,77 @@ Utlåtanden från `fable-grindvakt` vid varje GRIND, nyast överst.
 
 ---
 
+## GRIND 7 – beslutsunderlag – 2026-12-23
+
+Underlag: läst `.claude/agents/fable-grindvakt.md`, `docs/BYGGSEKVENS.md` steg 9, `docs/SPEC.md` §6–7, `docs/BESLUT.md`, `public/data/kartor.json` (476 poster), båda forskarrapporterna och georef-rapporten. Egna stickprov (10 anrop, högst 1/s, UA `tidslager-research`): WMS GetCapabilities 1855, WMTS-tile 1855 (5850), WMS GetMap 1855 i 3857 (två varianter), getmappin 3137 med Origin-header, Allmaps-tile, Warper-tile, Harvard HEAD, BPL IIIF-manifest. Kört `npx vitest run src/georef` (30/30 gröna). Inga filer ändrade.
+
+### 1. Läget per väg
+
+**Väg A (stadens befintliga lager):** Tekniskt klart och verifierat av mig: 25 historiska lager 1625–1996 plus Idag/Översikt finns som WMS och WMTS med `Access-Control-Allow-Origin: *`, utan nyckel; men licensen är verifierad ordagrant och säger "får inte användas, kopieras, distribueras ... utan särskilt medgivande" (kontakt dpmap@stockholm.se), så väg A är juridiskt blockerad tills ett skriftligt ja finns. Ej verifierat: WMTS för andra år än 1855 (samma mönster, hög sannolikhet), mappinquery i bulk, och vad staden svarar.
+
+**Väg B (egen georeferering):** Källmaterialet är CC-BY i katalogen (kontrollerat för 8560, 9736, 31530, 31546–31557, 31581–31592, 8975, 9895, 18525), zoombilderna håller 3000 px på långsidan (1733: 3000x2439, 1855: 2620x3000, 1909-översikt: 3000x1977 men bara 507 kB, 1909-bladen 3000x1934 vardera), och matematiken finns redan i `src/georef/` (Helmert/affin/polynom, residualer i meter, okommittad). Ej verifierat: faktisk noggrannhet på riktiga kontrollpunkter, och om 1909-översiktens låga kvalitet duger eller om bladen måste användas.
+
+**Korrigering av en forskaruppgift:** WMS i EPSG:3857 med `TILED=true` och vanlig XYZ-ruta ger `ServiceException InvalidTile` (stadens 3857-cache har egna upplösningar). Med `TILED=false` renderas rutan på begäran (200, PNG, CORS `*`, visuellt kontrollerad: Slussen/Söder 1855). Leaflet utan proj4 belastar alltså stadens renderare för varje ruta; WMTS-cachen kräver EPSG:3011/5850 via proj4.
+
+### 2. Alternativ
+
+| Alternativ | År | Källa/endpoint | Licens | Fungerar i appen | Noggrannhet | Arbetsinsats |
+|---|---|---|---|---|---|---|
+| A1: Stadens WMTS i 3011/5850 | 1625–1996 (25 st) + Idag | `kartor.stockholm.se/bios/wmts/app/dpmap/cust_sth/utbf/web/WMS_UTBF_<år>/1.0.0/...` | Alla rättigheter förbehållna, medgivande krävs (verifierat) | Ja: CORS `*`, PNG 256, cachad; kräver proj4 + anpassad tilegrid i Leaflet/MapLibre | Stadens georeferering, uppskattat 2–10 m | 1–2 dagar efter ja: proj4-grid, lagerlista, attribution |
+| A2: Stadens WMS i 3857, TILED=false | samma | `.../WMS_UTBF_<år>?SRS=EPSG:3857&TILED=false` | samma | Ja, utan proj4, men varje ruta renderas hos staden (verifierat `Last-Modified` = nu) | samma | 0,5 dag efter ja; olämpligt mot källan |
+| B1: Pin-on-zoom-image (kontrollpunkter + `src/georef`) | 1909, 1855, 1733 först; 1885, 1899, 1946 billigt därefter | Egna zoombilder + `public/data/georef/<id>.json` | CC-BY (verifierat i kartor.json), källangivelse räcker | Ja: inga nya nätanrop, fungerar offline, ingen ny CORS-yta | 1909: 2–5 m; 1855: 10–25 m; 1733: 15–40 m (sämre i utkanter) | 1–2 h per karta för punkter + ett litet författarverktyg (0,5–1 dag). Matematiken är klar |
+| B2: Egna tiles på Pages/PMTiles | samma | GDAL/QGIS-warp av zoombilder, 150–220 MB | CC-BY | Ja, standard XYZ i 3857 | som B1 | 20–30 h plus hosting; löser också "Djupzoom bortom 3000 px" (SPEC §7) |
+| B3: Commons + Wikimaps Warper | samma | `warper.wmflabs.org/maps/tile/<id>/{z}/{x}/{y}.png` (CORS `*` verifierat för 7196) | PD (ålder) | Ja, men beta utan driftgaranti | som B1 | 4–8 h; beroende av tredje part |
+| C: Fria externa lager | 1870-tal (Bonnier/BPL, verifierad "No known restrictions"), 1892 (Warper), 1910/1922 (Harvard, "educational, non-commercial", CORS `*`, 20 MB COG) | Allmaps/Warper/HGL | PD, PD, NC | Ja tekniskt | Okänd per lager | Låg, men inget matchar katalogens år eller id |
+
+Koordinater för `pa_karta`-poster: `GET stockholmskallan.stockholm.se/map/getmappin/?postId=<id>` ger JSON i EPSG:3011 med **X = northing, Y = easting**, flera punkter per post och skräpvärdet `{X:1234,Y:1234}` (verifierat för 3137). **Ingen ACAO-header** (verifierat med Origin), alltså bara vid bygget. Det är platspunkter, inte kartutbredningar, och ingen licens anges.
+
+### 3. Rekommendation: hybrid, B1 nu och A1 bakom brev
+
+1. **Börja med B1 för 1909, sedan 1855 och 1733.** Den är licensren, kostar ingen hosting, använder det som redan är byggt i `src/georef/` och uppfyller Lelles önskan direkt: nålen med egen position ritas på zoombilden vi redan visar i Kartboken. Positionen går från Geolocation till `fitTransform(...).forward()` till en pixel, helt i minnet.
+2. **Skicka brevet till dpmap@stockholm.se (kopia Stockholmskällan) nu,** med två frågor: visning av `WMS_UTBF_*` i en gratis PWA med källangivelse, och villkor för getmappin-koordinaterna. Kommer ett ja blir A1 grunden för "Tona mellan åren" och "Försvunnet Stockholm", som behöver en riktig bakgrundskarta med 25 år, vilket B1 aldrig ger. Kommer ett nej är B2 reservvägen för de tre åren.
+3. **Bygg inte A1 i appen före svaret,** inte ens bakom en profilflagga: tilerna hämtas av varje användare från stadens server.
+4. Hämta `pa_karta`-punkterna en gång vid bygget (375 anrop i 1/s, cirka 7 min) först när Lelle sagt ja (fråga 3). De ger kartprickar i Mitt Stockholm, inte georeferering.
+
+Vad det betyder för nålen: med B1 får Lelle en nål på 1909 års karta med fel på några meter, på 1855 inom ett kvarter, på 1733 inom ett eller två kvarter, med residualen visad som "ungefär inom N meter" ur `precision.rmsMetres`. Det går att leverera i januari utan att vänta på staden.
+
+### 4. Risker
+
+- **Licens (A):** texten är entydig; användning utan medgivande är ett avtalsbrott mot en part vi är beroende av för bilderna. Harvard-lagren är NC och "educational", använd dem högst som referens för kontrollpunkter.
+- **Tillgänglighet:** Warper och allmaps.xyz saknar driftgaranti. Stadens API-sökvägar (`getmappin`, `mappinquery`) är odokumenterade och kan ändras utan varning. B1 har inget sådant beroende.
+- **Källan är part:** Stockholms stad äger både bilderna vi direktlänkar och kartlagren. Ett brev som ber om lov är också en signal om att appen finns; formulera det som den hobbyprodukt den är, och nämn att bilderna redan följer CC-BY.
+- **Integritet:** varje tile-URL i väg A kodar användarens vy, alltså positionen med 50–100 m noggrannhet, i en begäran till `kartor.stockholm.se` som loggas där. Med B1 lämnar positionen aldrig enheten: zoombilden är en fil som redan är cachad, och nålen räknas lokalt. SPEC §6 ("privata filer skickas aldrig över nätet") bör utvidgas till position vid detta steg. Positionen får inte heller hamna i hash-rutten (BESLUT 2026-12-15 gör redan så för gatuslug).
+- **Datakvalitet (pins):** platshållaren 1234/1234 och delade punkter mellan Slussen-poster visar att punkterna är redaktionella geotaggar, inte mätta lägen. Visa dem som "ungefär här", inte som kartans utbredning.
+- **Nyckeln för väg A:** alla historiska lager saknar 3857 i WMTS, så proj4 och en egen tilegrid är obligatoriskt (SPEC nämner inte proj4 som beroende).
+
+### 5. Frågor till Lelle, en i taget
+
+**Fråga 1: Vilken väg väljs vid GRIND 7?**
+- a) Hybrid: B1 nu (1909, 1855, 1733), brev om A1 parallellt, A1 först efter skriftligt ja. **Rekommenderas.**
+- b) Bara A: vänta på staden innan något byggs. Risk: januari går utan leverans.
+- c) Bara B2: egna tiles direkt, 20–30 h, inget beroende av staden.
+
+**Fråga 2: Vem skriver brevet till dpmap@stockholm.se och Stockholmskällan, och när?**
+- a) Lelle skriver själv den här veckan, utifrån ett utkast som byggsessionen lägger i `docs/`. **Rekommenderas** (en rättighetsfråga ska komma från en människa med namn).
+- b) Vänta med brevet tills B1 visar att behovet finns.
+- c) Inget brev; väg A läggs ned.
+
+**Fråga 3: Får byggsessionen hämta `pa_karta`-koordinaterna en gång vid bygget (375 anrop, 1/s, filtrerad platshållare) och lägga dem i `public/data/kartor.json`?**
+- a) Ja, nu, med källhänvisning i katalogen. **Rekommenderas**: låg belastning, engångshämtning, samma data som sajten själv visar öppet.
+- b) Ja, men först när staden svarat på brevet.
+- c) Nej, kartprickar byggs utan dem.
+
+### 6. Första åtgärder i byggsessionen efter svaret
+
+1. Logga GRIND 7 i `docs/BESLUT.md` och uppdatera `docs/SPEC.md` §7 (HAR-testet är gjort, med resultatet ovan, inklusive 3857/`InvalidTile`-fyndet) och §6 (position lämnar aldrig enheten).
+2. Committa `src/georef/` som eget steg, efter att `transform.ts` (231 rader) delats, till exempel bakåtlösningen till `inverse.ts`.
+3. Bygg ett dolt författarverktyg (`/#/georef/<id>`, bara dev, inte länkat), där man klickar punkter på zoombilden och skriver in lat/lon från en känd referens; spara `public/data/georef/<id>.json` med punkter, metod, `rmsMetres`, källa och datum. Referenskoordinater tas ur OSM för kyrkor och gatuhörn, aldrig ur stadens lager.
+4. Georeferera 31530 (1909) först och mät residualen. Är översikten för suddig (507 kB), byt till bladet 31557 (Staden inom broarna) för pilot.
+5. "Kartan under fötterna" i standardprofilen: Geolocation till `placeOnImage` till nål på zoombilden, med osäkerhetsring från `precision.rmsMetres`, text ur `sv.json`, position bara i minnet och aldrig i rutt eller URL.
+6. Lägg brevutkastet i `docs/BREV-DPMAP.md` (inte UI-text), och skriv `scripts/fetch-mappins.mjs` med 1 anrop/s, platshållarfilter och 3011-till-WGS84 bara om fråga 3 fick ja.
+
+---
+
 ## Fable-granskning – GRIND 6, tillägg (buggrättning Tillbaka + .meta) – 2026-12-14
 Utlåtande: GODKÄND
 Underlag: `git diff` (src/index.css, src/main.tsx, src/nav/BackButton.tsx), nya `src/nav/historyStack.ts` (omskrivna versionen med `tidslagerIdx` i history.state + sessionStorage) och `src/nav/historyStack.test.ts`; läst `src/nav/screenMemory.ts`, `src/App.tsx`, `src/nav/routes.ts`, `useRoute.ts`, `BottomTabs.tsx`, `BigButtons.tsx`, `ImportScreen.tsx`, `ItemFacts.tsx`, `DagensCard.tsx`, `MapRow.tsx`, `mitt/paths.ts`, `profiles/*.json`, CLAUDE.md. Kört `npm test` (20 filer, 190 test, alla gröna, varav historyStack 6/6) och `npx tsc -b` (exit 0) på den omskrivna versionen. `git ls-files` innehåller inget under `private/`.
