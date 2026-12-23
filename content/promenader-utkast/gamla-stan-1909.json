@@ -1,0 +1,71 @@
+{
+  "id": "gamla-stan-1909",
+  "title": "Gamla stan på 1909 års karta",
+  "mapId": 31557,
+  "stops": [
+    {
+      "name": "Gustav III:s staty vid Skeppsbron",
+      "itemId": 3843,
+      "text": "Skeppsbron nedanför Gustav III:s staty var tilläggsplatsen för den reguljära båttrafiken över Strömmen. Härifrån kunde stockholmarna ta båten bland annat till Nationalmuseum.",
+      "sourceUrl": "https://stockholmskallan.stockholm.se/post/3843",
+      "px": 812,
+      "py": 737,
+      "mapLabel": "Gustaf III:s staty"
+    },
+    {
+      "name": "Finska kyrkan",
+      "itemId": 1226,
+      "text": "Finska kyrkan på Slottsbacken 2 installerades i befintliga lokaler år 1725, då Finska församlingen i Stockholm flyttade in. Innan dess användes byggnaden som idrottslokal för bollsporter och som teaterlokal. Församlingen startades år 1577.",
+      "sourceUrl": "https://stockholmskallan.stockholm.se/post/1226",
+      "px": 1097,
+      "py": 1092,
+      "mapLabel": "Finska Kyrkan"
+    },
+    {
+      "name": "Storkyrkan",
+      "itemId": 19053,
+      "text": "En solig dag år 1916 filmade en filmare från en stege på Storkyrkans tak. Uppgiften var att ur ett fågelperspektiv fånga vaktparaden på Kungliga slottets borggård. Kyrkans exteriör fick sina nuvarande barockformer 1736-42.",
+      "sourceUrl": "https://stockholmskallan.stockholm.se/post/19053",
+      "px": 1072,
+      "py": 1337,
+      "mapLabel": "St Nikolai Kyrka"
+    },
+    {
+      "name": "Stortorget",
+      "itemId": 3118,
+      "text": "Bilden av Stortorget är tagen 1902, en vanlig dag. Mitt på torget står en häst med vagn, och den stora gatlyktan lyser antagligen fortfarande med gas. Först 1941 släcktes den sista gaslyktan i Stockholm.",
+      "sourceUrl": "https://stockholmskallan.stockholm.se/post/3118",
+      "px": 1255,
+      "py": 1290,
+      "mapLabel": "Stortorget"
+    },
+    {
+      "name": "Tyska kyrkan",
+      "itemId": 28438,
+      "text": "I Tyska kyrkan hölls det stora judedopet den 29 september 1681, då två judiska familjer, 12 personer, konverterade. Kung Karl XI och drottning Ulrika Eleonora d.ä. var på plats som dopvittnen. Det var det första dopet av sitt slag i Sverige.",
+      "sourceUrl": "https://stockholmskallan.stockholm.se/post/28438",
+      "px": 1502,
+      "py": 1189,
+      "mapLabel": "St Gertruds Kyrka"
+    },
+    {
+      "name": "Riddarhuset",
+      "itemId": 19454,
+      "text": "Den 7 december 1865 gick representationsreformen igenom i Riddarhuset. Den gamla ståndsriksdagen avskaffades, och en ny tvåkammarriksdag kunde öppnas året därefter. Adeln förlorade därmed sin privilegierade ställning i rikets styrelse.",
+      "sourceUrl": "https://stockholmskallan.stockholm.se/post/19454",
+      "px": 1022,
+      "py": 1965,
+      "mapLabel": "Riddarhuset"
+    },
+    {
+      "name": "Riddarholmskyrkan",
+      "itemId": 24403,
+      "text": "Riddarholmskyrkan byggdes under 1200-talet och är Stockholms enda bevarade klosterkyrka. Under stormaktstiden blev den de svenska kungarnas gravkyrka. Alla svenska regenter från Gustav II Adolf till Gustav V vilar här, utom drottning Kristina som är begravd i Vatikanen.",
+      "sourceUrl": "https://stockholmskallan.stockholm.se/post/24403",
+      "px": 1337,
+      "py": 2107,
+      "mapLabel": "Riddarholms-kyrkan"
+    }
+  ],
+  "approved": false
+}

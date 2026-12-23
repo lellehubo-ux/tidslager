@@ -10,6 +10,7 @@ import { ItemScreen } from './tidslinje/ItemScreen';
 import { BilderHarifran } from './har/BilderHarifran';
 import { KartanUnderFotterna } from './har/KartanUnderFotterna';
 import { PaVagForbi } from './har/PaVagForbi';
+import { Promenader } from './har/Promenader';
 import { Forsvunnet } from './tona/Forsvunnet';
 import { Tona } from './tona/Tona';
 import { MinaGator } from './mitt/MinaGator';
@@ -44,6 +45,8 @@ export function BranchScreen({ branch, rest }: { branch: BranchId; rest: string[
       return <BilderHarifran rest={rest} />;
     case 'kartan-under-fotterna':
       return <KartanUnderFotterna rest={rest} />;
+    case 'promenader':
+      return <Promenader rest={rest} />;
     case 'pa-vag-forbi':
       return <PaVagForbi rest={rest} />;
     case 'forsvunnet':

@@ -1,4 +1,4 @@
-import { CatalogImage } from '../../components/CatalogImage';
+import { DetailCard } from '../../components/DetailCard';
 import { ItemFacts } from '../../components/ItemFacts';
 import { PinnedMap, pinStyle } from '../../components/PinnedMap';
 import { altText } from '../../components/altText';
@@ -51,7 +51,7 @@ function Place({ place }: { place: VanishedPlace }) {
       <p className="description">{place.text}</p>
       {place.onMap && <OnMap onMap={place.onMap} />}
       {place.itemIds.map((id) => (
-        <ItemCard key={id} id={id} />
+        <DetailCard key={id} id={id} />
       ))}
     </article>
   );
@@ -82,21 +82,6 @@ function OnMap({ onMap }: { onMap: NonNullable<VanishedPlace['onMap']> }) {
             ) : null
           }
         </LoadState>
-      )}
-    </LoadState>
-  );
-}
-
-function ItemCard({ id }: { id: number }) {
-  const { state, retry } = useJson<MapDetail>(`dagens/${id}.json`);
-  return (
-    <LoadState state={state} retry={retry}>
-      {(item) => (
-        <section className="vanished-item">
-          <CatalogImage thumb={item.thumb} zoom={item.zoom} alt={altText(item)} />
-          <h3>{item.title}</h3>
-          <ItemFacts item={item} />
-        </section>
       )}
     </LoadState>
   );

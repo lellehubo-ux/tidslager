@@ -235,5 +235,11 @@
   "forsvunnet.empty": "Det finns inga godkända platser ännu.",
   "forsvunnet.notFound": "Platsen finns inte.",
   "forsvunnet.onMap": "På kartan {title}",
-  "forsvunnet.mapLabel": "Nålen sitter där kartan skriver \"{label}\"."
+  "forsvunnet.mapLabel": "Nålen sitter där kartan skriver \"{label}\".",
+  "walk.intro": "Promenader med en gammal karta. Stoppen är numrerade på kartan, och varje stopp har en bild och en text ur Stockholmskällan.",
+  "walk.empty": "Det finns inga godkända promenader ännu.",
+  "walk.notFound": "Promenaden finns inte.",
+  "walk.stops": "{count} stopp",
+  "walk.length": "Cirka {km} km fågelvägen mellan {count} stopp.",
+  "walk.map": "Kartan"
 }

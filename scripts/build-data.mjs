@@ -54,14 +54,18 @@ function listFiles(dir) {
 // because most stories are photos or paintings and have no file under kartor/.
 function readStoryItemIds() {
   const ids = new Set();
-  // Försvunnet Stockholm places (several items each) use the same detail files.
-  const folders = ['content/dagens', 'content/dagens-utkast', 'content/dagens-avvisade', 'content/forsvunnet', 'content/forsvunnet-utkast'];
+  // Försvunnet Stockholm places (several items each) and Promenader stops (one per stop) use the same detail files.
+  const folders = [
+    'content/dagens', 'content/dagens-utkast', 'content/dagens-avvisade',
+    'content/forsvunnet', 'content/forsvunnet-utkast', 'content/promenader', 'content/promenader-utkast',
+  ];
   for (const folder of folders) {
     const dir = join(root, folder);
     if (!existsSync(dir)) continue;
     for (const name of readdirSync(dir).filter((file) => file.endsWith('.json'))) {
       const entry = JSON.parse(readFileSync(join(dir, name), 'utf8'));
-      for (const id of entry.itemIds ?? [entry.itemId]) ids.add(id);
+      const itemIds = entry.stops ? entry.stops.map((stop) => stop.itemId) : (entry.itemIds ?? [entry.itemId]);
+      for (const id of itemIds) ids.add(id);
     }
   }
   return ids;

@@ -2,6 +2,11 @@
 
 Svar vid varje GRIND, nyast överst.
 
+## 2026-12-24 natt – Promenader (tolkning och ett utkast, väntar på Lelle)
+- Tolkning: kurerade promenader med numrerade stopp på en inpassad karta, bild och källtext per stopp, egen position på samma karta. Ingen ruttlinje (vi har inga gator att följa), längden anges fågelvägen.
+- **Utkast "Gamla stan på 1909 års karta"** (7 stopp: Gustav III:s staty, Finska kyrkan, Storkyrkan, Stortorget, Tyska kyrkan, Riddarhuset, Riddarholmskyrkan), alla med 1909-bladets egna etiketter. `npm run promenader:kontroll`: 0 problem. Riddarholmskyrkans bild är CC-BY-NC.
+- `DetailCard` delas nu av Försvunnet och Promenader.
+
 ## 2026-12-23 natt – Försvunnet Stockholm (tolkning och utkast, väntar på Lelle)
 - Tolkning: platser som inte finns kvar, berättade med Stockholmskällans egna texter, med nål på en inpassad karta när kartan själv namnger platsen. Kandidater söktes i råfilen med ett skript (ord som "revs", "fylldes igen", "brann ner"), 246 träffar.
 - **9 utkast** i `content/forsvunnet-utkast/` (`approved: false`, syns bara på utvecklingsservern, inte i bygget): Fatburssjön och Eldkvarn med nål på 1855-kartan ("Fatburs Sjön", "Eldqvarn"), samt Gamla Operan, Gamla Katarinahissen, Träsket, Barnhuset vid Drottninggatan, Tullhuset vid Hornstull, Klarakvarteren och Gamla Kungsholmsbron utan nål (kartan namnger dem inte, eller de saknas på kartan). `npm run forsvunnet:kontroll`: 9 platser, 0 problem. Klarakvarterens bild är CC-BY-NC-ND (tillåtet i v1).

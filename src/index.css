@@ -504,7 +504,8 @@ section + section {
 }
 
 .pin,
-.georef-mark {
+.georef-mark,
+.walk-stop {
   transform: translate(-50%, -50%) scale(calc(1 / var(--map-scale)));
 }
 
@@ -695,4 +696,32 @@ section + section {
   margin-top: 1.5rem;
   padding-top: 1rem;
   border-top: 1px solid var(--color-line);
+}
+
+/* Promenader: numbered stops on the map, same numbers in the list below. */
+.walk-stop {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.walk-list {
+  padding-left: 1.5rem;
+}
+
+.walk-list > li {
+  margin-top: 1.5rem;
+}
+
+.walk-list > li::marker {
+  font-weight: 700;
+  color: var(--color-accent);
 }

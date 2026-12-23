@@ -155,6 +155,24 @@ export interface VanishedPlace {
   onMap?: { mapId: number; px: number; py: number; mapLabel: string }; // where the place is drawn on a georeferenced map, by its own label
 }
 
+// content/promenader/ (approved) and content/promenader-utkast/ (drafts, dev server only): Promenader.
+export interface Walk {
+  id: string;
+  title: string;
+  mapId: number;               // a georeferenced map (public/data/georef/<mapId>.json) the stops are pinned on
+  stops: WalkStop[];           // in walking order
+  approved: boolean;
+}
+
+export interface WalkStop {
+  name: string;
+  itemId: number;              // the picture shown; facts in `text` come only from this post
+  text: string;                // 2–4 sentences
+  sourceUrl: string;
+  px: number; py: number;      // on the walk's map, where the map's own label names the place
+  mapLabel: string;
+}
+
 export interface MakerText {
   slug: string;                // MapMaker.slug
   text: string;                // facts only from posts and temasidor
