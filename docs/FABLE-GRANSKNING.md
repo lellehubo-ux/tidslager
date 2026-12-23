@@ -62,12 +62,12 @@ Koordinater för `pa_karta`-poster: `GET stockholmskallan.stockholm.se/map/getma
 
 ### 3. Rekommendation: hybrid, B1 nu och A1 bakom brev
 
-1. **Börja med B1 för 1909, sedan 1855 och 1733.** Den är licensren, kostar ingen hosting, använder det som redan är byggt i `src/georef/` och uppfyller Lelles önskan direkt: nålen med egen position ritas på zoombilden vi redan visar i Kartboken. Positionen går från Geolocation till `fitTransform(...).forward()` till en pixel, helt i minnet.
+1. **Börja med B1 för 1909, sedan 1855 och 1733.** Den är licensren, kostar ingen hosting, använder det som redan är byggt i `src/georef/` och uppfyller Lelles önskan direkt: nålen med egen position ritas på zoombilden vi redan visar i Kartboken. Positionen går från Geolocation till `fitTransform(...).toPixel()` [rättat 2026-12-23 från `.forward()`] till en pixel, helt i minnet.
 2. **Skicka brevet till dpmap@stockholm.se (kopia Stockholmskällan) nu,** med två frågor: visning av `WMS_UTBF_*` i en gratis PWA med källangivelse, och villkor för getmappin-koordinaterna. Kommer ett ja blir A1 grunden för "Tona mellan åren" och "Försvunnet Stockholm", som behöver en riktig bakgrundskarta med 25 år, vilket B1 aldrig ger. Kommer ett nej är B2 reservvägen för de tre åren.
 3. **Bygg inte A1 i appen före svaret,** inte ens bakom en profilflagga: tilerna hämtas av varje användare från stadens server.
 4. Hämta `pa_karta`-punkterna en gång vid bygget (375 anrop i 1/s, cirka 7 min) först när Lelle sagt ja (fråga 3). De ger kartprickar i Mitt Stockholm, inte georeferering.
 
-Vad det betyder för nålen: med B1 får Lelle en nål på 1909 års karta med fel på några meter, på 1855 inom ett kvarter, på 1733 inom ett eller två kvarter, med residualen visad som "ungefär inom N meter" ur `precision.rmsMetres`. Det går att leverera i januari utan att vänta på staden.
+Vad det betyder för nålen: med B1 får Lelle en nål på 1909 års karta med fel på några meter, på 1855 inom ett kvarter, på 1733 inom ett eller två kvarter, med residualen visad som "ungefär inom N meter" ur `rmsM` [rättat 2026-12-23 från `precision.rmsMetres`]. Det går att leverera i januari utan att vänta på staden.
 
 ### 4. Risker
 
@@ -99,9 +99,9 @@ Vad det betyder för nålen: med B1 får Lelle en nål på 1909 års karta med f
 
 1. Logga GRIND 7 i `docs/BESLUT.md` och uppdatera `docs/SPEC.md` §7 (HAR-testet är gjort, med resultatet ovan, inklusive 3857/`InvalidTile`-fyndet) och §6 (position lämnar aldrig enheten).
 2. Committa `src/georef/` som eget steg, efter att `transform.ts` (231 rader) delats, till exempel bakåtlösningen till `inverse.ts`.
-3. Bygg ett dolt författarverktyg (`/#/georef/<id>`, bara dev, inte länkat), där man klickar punkter på zoombilden och skriver in lat/lon från en känd referens; spara `public/data/georef/<id>.json` med punkter, metod, `rmsMetres`, källa och datum. Referenskoordinater tas ur OSM för kyrkor och gatuhörn, aldrig ur stadens lager.
+3. Bygg ett dolt författarverktyg (`/#/georef/<id>`, bara dev, inte länkat), där man klickar punkter på zoombilden och skriver in lat/lon från en känd referens; spara `public/data/georef/<id>.json` med punkter, metod, `rmsM` [rättat 2026-12-23 från `rmsMetres`], källa och datum. Referenskoordinater tas ur OSM för kyrkor och gatuhörn, aldrig ur stadens lager.
 4. Georeferera 31530 (1909) först och mät residualen. Är översikten för suddig (507 kB), byt till bladet 31557 (Staden inom broarna) för pilot.
-5. "Kartan under fötterna" i standardprofilen: Geolocation till `placeOnImage` till nål på zoombilden, med osäkerhetsring från `precision.rmsMetres`, text ur `sv.json`, position bara i minnet och aldrig i rutt eller URL.
+5. "Kartan under fötterna" i standardprofilen: Geolocation till `placeOnImage` till nål på zoombilden, med osäkerhetsring från `rmsM` [rättat 2026-12-23 från `precision.rmsMetres`], text ur `sv.json`, position bara i minnet och aldrig i rutt eller URL.
 6. Lägg brevutkastet i `docs/BREV-DPMAP.md` (inte UI-text), och skriv `scripts/fetch-mappins.mjs` med 1 anrop/s, platshållarfilter och 3011-till-WGS84 bara om fråga 3 fick ja.
 
 ---

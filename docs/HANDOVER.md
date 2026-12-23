@@ -32,6 +32,8 @@ Källa `lellehubo-ux/tidslager` (publik), deploy-repon `tidslager-app`, `tidslag
 3. **Steg 7:** deploy (`scripts/deploy.ps1`), import på mottagarens Chromebook enligt BYGGSEKVENS steg 7 (USB-minne, installera som ikon före importen), A3-fil (`npm run a3 -- <kart-id>`), GRIND 6.
 4. **Lelle testar på riktiga enheter** (steg 7) (kan inte göras av Claude): följ `docs/PROV-CHROMEBOOK.md` (Chromebook och Android) och logga resultatet i `docs/BESLUT.md`.
    - **Efter en buggrättning efter frysen:** appen hämtar nya versionen vid nästa start och visar den vid starten därefter (autoUpdate, skipWaiting). Be mottagaren stänga och öppna appen två gånger.
+   - **Var buggrättningen görs:** bara på grenen `enkel-1.x` (från `enkel-v1.0`), med enbart rättningen cherry-pickad. Bygg aldrig enkel från main: ItemFacts och DecadeScreen är delade och ändrade i `c31f011` (BESLUT 2026-12-23).
+6. **Steg 9 (GRIND 7 besvarad 2026-12-23, se BESLUT):** hybrid, egen georeferering av 1909, 1855, 1733 med `src/georef/`. Brevet till staden väntar. `pa_karta`-koordinater hämtas en gång vid bygget. Första åtgärder: punkt 6 i GRIND 7-underlaget i FABLE-GRANSKNING.md.
 5. Kvarvarande Fable-punkter ("kan vänta"): se listan ovan och GRIND 5 i FABLE-GRANSKNING.md.
 
 ## Datum
@@ -65,3 +67,4 @@ Läs CLAUDE.md först. Ett byggsteg per session. Vid varje GRIND: kör `fable-gr
 - Byggt: steg 8, Bilder härifrån (position → Nominatim → gatans album, fallback Välj gata) · Var: lellehubo-ux/tidslager/main (commit efter c05de0f) · Version: 2026-12-15 · Nästa: deploy -Only standard, Lelle provar på telefon, sedan steg 9 (januari)
 - Byggt: OSM-attribution med länk till upphovsrätten, A3-titel utan dubbelt årtal, test för zoomvärden, fokus efter sista Visa fler, Öppna originalet dolt när full = thumb, talord i faktakontrollen, manifestfärg ur tokens, ikoner förcachas en gång · Var: lellehubo-ux/tidslager/main/c31f011 · Version: 2026-12-23 · Nästa: deploy -Only standard när Lelle vill
 - Byggt: georefereringsmatematik för steg 9 (Helmert, affin, polynom, bakåtfunktion, residualer, avvisad indata) i src/georef/, inget UI · Var: lellehubo-ux/tidslager/main/7935350 · Version: 2026-12-23 · Nästa: steg 9 UI (nålar och precision)
+- Byggt: GRIND 7 besvarad (hybrid B1, brev väntar, pa_karta-koordinater ja), Fables kodgranskning GODKÄND och Bör 1–3 genomförda (enkel-regel, src/georef/types.ts, rättade API-namn) · Var: lellehubo-ux/tidslager/main (commit efter 3b07cdc) · Version: 2026-12-23 · Nästa: steg 9, författarverktyg för kontrollpunkter och georeferering av 31530 (1909)

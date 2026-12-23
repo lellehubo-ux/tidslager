@@ -2,9 +2,14 @@
 
 Svar vid varje GRIND, nyast överst.
 
-## 2026-12-23 – GRIND 7, georeferering i steg 9 (pågår)
+## 2026-12-23 – GRIND 7, georeferering i steg 9
 - **Fråga 1, väg:** hybrid. Egen georeferering (B1) av 1909, 1855 och 1733 med kontrollpunkter på zoombilderna och `src/georef/`, licensrent (CC-BY) och offline. Stadens lager `WMS_UTBF_*` (väg A1) används först efter skriftligt medgivande, eftersom licensen förbehåller alla rättigheter. A1 byggs inte i appen före svaret.
-- Underlag: Fables GRIND 7-underlag och kodgranskningen (GODKÄND) i FABLE-GRANSKNING.md. Fråga 2 (brevet) och 3 (`pa_karta`-koordinater) obesvarade.
+- **Fråga 2, brevet till dpmap@stockholm.se:** vänta. Inget brev förrän B1 visar att stadens lager behövs. Medveten avvikelse från Fables rekommendation; A1 ligger därmed vilande.
+- **Fråga 3, `pa_karta`-koordinater:** ja, nu. Engångshämtning vid bygget via `getmappin` (1 anrop/s, platshållaren 1234/1234 filtreras bort, EPSG:3011 med X = northing räknas om till WGS84), lagras i katalogen med källhänvisning. Visas som "ungefär här", inte som kartans utbredning. Används för kartprickar i Mitt Stockholm.
+- **Fables fråga 1 (enkel och delad kod):** enkel hålls fryst. Buggrättningar i enkel görs bara på grenen `enkel-1.x` (från `enkel-v1.0`), med enbart rättningen cherry-pickad. ItemFacts- och DecadeScreen-ändringarna i `c31f011` följer inte med.
+- **Fables fråga 2 (oanvänd kod):** besvarad av valet av hybrid, `src/georef/` används i B1.
+- **Fables Bör-punkter, alla genomförda:** (1) enkel-regeln ovan och i HANDOVER, (2) typerna i `src/georef/transform.ts` flyttade till `src/georef/types.ts` (231 → 169 rader, återexporteras), (3) API-namnen i GRIND 7-underlaget rättade med markering `[rättat 2026-12-23 ...]`. Kan vänta-punkterna 1–6 ligger kvar. `npx tsc -b` rent, `npm test` 234 av 234.
+- Underlag: Fables GRIND 7-underlag och kodgranskningen (GODKÄND) i FABLE-GRANSKNING.md.
 
 ## 2026-12-23 – Agentflöde: förbättringar i standard och grund för steg 9 (ingen GRIND)
 - **Gjort (`c31f011`):** OSM-attributionen lyder "Gatunamn från OpenStreetMap (om upphovsrätten). © OpenStreetMap-bidragsgivare" med länk till openstreetmap.org/copyright. A3-skriptet upprepar inte årtalet när titeln redan slutar med det. Test som låser ZOOM_IMAGE_PATTERN mot ZOOM_BASE_URL. Efter sista "Visa fler" flyttas fokus till statusraden "Visar alla {count}.". "Öppna originalet" döljs när full = thumb och fullBytes saknas (kartor berörs inte). Faktakontrollen känner igen talord (två till tolv, hundra, tusen; inte en/ett). Manifestets färger läses ur tokens.json. includeManifestIcons: false, så ikonerna förcachas en gång.
