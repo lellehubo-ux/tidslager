@@ -3,6 +3,7 @@ import type { BranchId } from '../types';
 import { BranchPlaceholder } from './BranchPlaceholder';
 import { KartDetail } from './arkivet/KartDetail';
 import { Kartboken } from './arkivet/Kartboken';
+import { Utskrift } from './arkivet/Utskrift';
 import { INSTITUTIONS_SEGMENT, Institutions, Kartmakarna, MakerPage } from './arkivet/Kartmakarna';
 import { DecadeScreen } from './tidslinje/DecadeScreen';
 import { ItemScreen } from './tidslinje/ItemScreen';
@@ -21,6 +22,8 @@ export function BranchScreen({ branch, rest }: { branch: BranchId; rest: string[
   switch (branch) {
     case 'kartboken':
       return detail ? <KartDetail id={detail} /> : <Kartboken />;
+    case 'utskrift':
+      return <Utskrift rest={rest} />;
     case 'kartmakarna':
       if (!detail) return <Kartmakarna />;
       // A map opened from a maker page lives under it, so Back returns to that page: kartmakarna/<slug>/<mapId>.

@@ -2,6 +2,9 @@
 
 Svar vid varje GRIND, nyast överst.
 
+## 2026-12-23 natt – Utskrift i appen (tolkning, provisoriskt, väntar på Lelle)
+- Tolkning: utskrift av zoombilden (cirka 3 000 px) med full källrad, A4 eller A3, riktning efter kartans form. Provat med Chromes PDF-utskrift: en A3-sida, kartan fyller bredden, rubrikrad och flikar dolda. För stora tryck finns `npm run a3` ur huvudfilen.
+
 ## 2026-12-23 natt – Sparat (tolkning, provisoriskt, väntar på Lelle)
 - Tolkning: bokmärken. "Spara" under varje karta och bild i standard, listan under Mitt Stockholm › Sparat, nyast först, öppnar posten i den vy den sparades från. Bara localStorage i den här webbläsaren: ingen synk, ingen export. Enkel har inte grenen och visar ingen knapp (profilens `modes`, inte profil-id).
 

@@ -72,3 +72,4 @@ Läs CLAUDE.md först. Ett byggsteg per session. Vid varje GRIND: kör `fable-gr
 - Byggt: steg 9 del 2, 1909-bladet Staden inom broarna inpassat (5 m), Tona mellan åren (1855 över 1909 med reglage) · Var: lellehubo-ux/tidslager/main (commit efter 8ffd8d3) · Version: 2026-12-23 · Nästa: På väg förbi, Sparat
 - Byggt: På väg förbi (kartor markerade nära positionen, uppdateras medan man går, bara standard) · Var: lellehubo-ux/tidslager/main (commit efter fd66e94) · Version: 2026-12-23 · Nästa: Sparat
 - Byggt: Sparat (Spara under kartor och bilder, lista i Mitt Stockholm, bara localStorage, bara standard) · Var: lellehubo-ux/tidslager/main (commit efter 0a80727) · Version: 2026-12-23 · Nästa: Utskrift i appen
+- Byggt: Utskrift i appen (A4/A3, zoombild med källrad, bara standard) · Var: lellehubo-ux/tidslager/main (commit efter 1802676) · Version: 2026-12-23 · Nästa: Försvunnet Stockholm och Promenader (utkast), Fable-granskning

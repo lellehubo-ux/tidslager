@@ -31,7 +31,8 @@ Varje gren är en egen route och en egen mapp i `src/modes/<läge>/<gren>/`. En 
 - **Tona mellan åren (bara standard, steg 9):** alla par av inpassade kartor som täcker samma mark. Den mer detaljerade kartan är botten, den andra läggs ovanpå med en CSS-matris (`src/georef/overlay.ts`, minsta kvadrat genom 5 × 5 punkter) och tonas med ett reglage från äldst till nyast. Båda kartornas källfält visas. Första paret: 1909-bladet "Staden inom broarna" (31557, 12 punkter, medelavvikelse 5 m) och 1855.
 - **På väg förbi (bara standard, steg 9):** "Visa kartor härifrån" följer positionen och listar kartor vars `pins` ligger inom 250 m (annars 1 000 m), närmast först, högst 30, med texten "Stockholmskällans markering, ungefär N m härifrån". Inga nätanrop: punkterna ligger i `kartor.json`. Senaste positionen hålls bara i minnet så att Tillbaka från en karta visar samma lista.
 - **Sparat (bara standard):** knappen "Spara" under en karta eller bild (i `ItemFacts`, visas bara när profilen har grenen `sparat`). Listan ligger i webbläsarens localStorage (`tidslager.sparat`: id, titel, år, miniatyr och rutten den sparades från), synkas inte och skickas aldrig.
-- **Kartdetektiven, Utskrift, Promenader, Försvunnet, Minnen:** efter jul, se BYGGSEKVENS.
+- **Utskrift (bara standard, `features.print`):** samma lista som Kartboken, sedan en utskriftsvy med zoombilden och källraden (titel, år, upphov, institution, objekt-ID, licens, länk till posten). A4 eller A3, stående eller liggande efter kartans form (`@page` sätts bara på den skärmen). Stora tryck ur huvudfilen görs med `npm run a3`.
+- **Kartdetektiven, Promenader, Försvunnet, Minnen:** efter jul, se BYGGSEKVENS.
 
 ## 4. Design
 

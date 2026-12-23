@@ -222,5 +222,13 @@
   "saved.remove": "Sparad. Ta bort ur Sparat",
   "saved.intro": "Kartor och bilder du har sparat. Listan finns bara i den här webbläsaren.",
   "saved.empty": "Du har inte sparat något än. Tryck Spara under en karta eller bild.",
-  "saved.removeRow": "Ta bort"
+  "saved.removeRow": "Ta bort",
+  "print.intro": "Välj en karta att skriva ut. Utskriften får kartans titel, upphov, institution, licens och länk till posten.",
+  "print.choose": "Välj pappersstorlek. Kartan vänds åt det håll som passar den bäst.",
+  "print.paper": "Pappersstorlek",
+  "print.button": "Skriv ut",
+  "print.loading": "Hämtar kartan",
+  "print.hint": "Välj skrivare eller Spara som PDF i utskriftsrutan. Utskriften görs från zoombilden, cirka 3 000 pixlar.",
+  "print.noImage": "Den här kartan har ingen zoombild att skriva ut.",
+  "print.from": "Utskrift från Tidslager. Bilden kommer från Stockholmskällan."
 }
