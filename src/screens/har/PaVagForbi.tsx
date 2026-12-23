@@ -20,8 +20,24 @@ let lastPosition: { lat: number; lon: number } | null = null;
 // På väg förbi (step 9): maps whose Stockholmskällan pin lies near where you walk. pa-vag-forbi/<mapId>.
 export function PaVagForbi({ rest }: { rest: string[] }) {
   const [mapId] = rest;
-  if (mapId) return <KartDetail id={mapId} />;
+  if (mapId) return <ListedMap id={mapId} />;
   return <Nearby />;
+}
+
+// The position survives only moves inside the branch (list -> map -> back), SPEC §6. Leaving it forgets the position.
+// Checked after unmount, when the hash already shows where the user went.
+function useForgetOnLeave() {
+  useEffect(
+    () => () => {
+      if (!window.location.hash.startsWith(`#${FORBI_PATH}`)) lastPosition = null;
+    },
+    [],
+  );
+}
+
+function ListedMap({ id }: { id: string }) {
+  useForgetOnLeave();
+  return <KartDetail id={id} />;
 }
 
 function Nearby() {
@@ -34,13 +50,7 @@ function Nearby() {
     if (following.step === 'found') lastPosition = { lat: following.lat, lon: following.lon };
   }, [following]);
 
-  // The position survives only a trip to one of the listed maps and back (SPEC §6). Leaving any other way forgets it.
-  useEffect(
-    () => () => {
-      if (!window.location.hash.startsWith(`#${FORBI_PATH}/`)) lastPosition = null;
-    },
-    [],
-  );
+  useForgetOnLeave();
 
   const position = following.step === 'found' ? following : lastPosition;
   const active = following.step === 'locating' || following.step === 'found';

@@ -745,6 +745,15 @@ section + section {
   margin-bottom: 1rem;
 }
 
+.detective-loading {
+  display: grid;
+  place-items: center;
+}
+
+.detective-options .action-button.is-answer {
+  outline: 3px solid var(--color-focus);
+}
+
 .detective-options .action-button[aria-pressed='true'] {
   background: var(--color-accent);
   color: var(--color-on-accent);

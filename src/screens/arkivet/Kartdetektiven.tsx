@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { makeRound, type Round } from '../../arkivet/detective';
 import { yearText } from '../../arkivet/maps';
 import { ItemFacts } from '../../components/ItemFacts';
@@ -26,6 +26,7 @@ function Game({ items }: { items: ListItem[] }) {
   const [seed, setSeed] = useState(newSeed);
   const [guess, setGuess] = useState<number | null>(null);
   const [score, setScore] = useState({ right: 0, played: 0 });
+  const [ready, setReady] = useState(false);
   const round = useMemo(() => makeRound(items, seed), [items, seed]);
   if (!round) return <p>{t('detective.empty')}</p>;
 
@@ -36,36 +37,75 @@ function Game({ items }: { items: ListItem[] }) {
   };
   const next = () => {
     setGuess(null);
+    setReady(false);
     setSeed(newSeed());
   };
 
   return (
     <section>
       <p>{t('detective.intro')}</p>
-      <Detail round={round} />
+      <Detail key={seed} round={round} onReady={setReady} />
       <p className="meta" role="status">
         {score.played > 0 && t('detective.score', { right: score.right, played: score.played })}
       </p>
-      <div className="detective-options" role="group" aria-label={t('detective.question')}>
-        {round.options.map((m) => (
-          <button
-            key={m.id}
-            type="button"
-            className="action-button"
-            aria-pressed={guess === m.id}
-            disabled={guess !== null && guess !== m.id && m.id !== round.answer.id}
-            onClick={() => choose(m.id)}
-          >
-            {yearText(m)}
-          </button>
-        ))}
-      </div>
+      {ready && (
+        <div className="detective-options" role="group" aria-label={t('detective.question')}>
+          {round.options.map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              className={`action-button${guess !== null && m.id === round.answer.id ? ' is-answer' : ''}`}
+              aria-pressed={guess === m.id}
+              aria-disabled={guess !== null}
+              onClick={() => choose(m.id)}
+            >
+              {/* Only the year: a full label such as "19 oktober 1916" would give the answer away. */}
+              {String(m.year.from)}
+            </button>
+          ))}
+        </div>
+      )}
       {guess !== null && <Answer round={round} right={guess === round.answer.id} onNext={next} />}
     </section>
   );
 }
 
-function Detail({ round }: { round: Round }) {
+type ImageStatus = 'loading' | 'ok' | 'failed';
+
+// The detail is a CSS background, so the image is preloaded first: no empty box and no blind guess (SPEC §4).
+function Detail({ round, onReady }: { round: Round; onReady: (ready: boolean) => void }) {
+  const [status, setStatus] = useState<ImageStatus>('loading');
+  const [attempt, setAttempt] = useState(0);
+  const url = zoomUrl(round.answer.zoom as string);
+
+  useEffect(() => {
+    setStatus('loading');
+    onReady(false);
+    const image = new Image();
+    image.onload = () => {
+      setStatus('ok');
+      onReady(true);
+    };
+    image.onerror = () => setStatus('failed');
+    image.src = url;
+    return () => {
+      image.onload = null;
+      image.onerror = null;
+    };
+  }, [url, attempt, onReady]);
+
+  if (status === 'failed') {
+    return (
+      <div className="image-error" role="alert">
+        <p>{t('image.error')}</p>
+        <button type="button" className="action-button" onClick={() => setAttempt((n) => n + 1)}>
+          {t('action.retry')}
+        </button>
+      </div>
+    );
+  }
+  if (status === 'loading') return <p role="status" className="detective-detail detective-loading">{t('detective.loading')}</p>;
+
   const { x, y, zoom } = round.focus;
   // background-position in % places the image so that the point (x, y) sits in the middle of the box.
   const position = (f: number) => `${((f * zoom - 0.5) / (zoom - 1)) * 100}%`;
@@ -74,11 +114,7 @@ function Detail({ round }: { round: Round }) {
       className="detective-detail"
       role="img"
       aria-label={t('detective.detail')}
-      style={{
-        backgroundImage: `url(${zoomUrl(round.answer.zoom as string)})`,
-        backgroundSize: `${zoom * 100}%`,
-        backgroundPosition: `${position(x)} ${position(y)}`,
-      }}
+      style={{ backgroundImage: `url(${url})`, backgroundSize: `${zoom * 100}%`, backgroundPosition: `${position(x)} ${position(y)}` }}
     />
   );
 }

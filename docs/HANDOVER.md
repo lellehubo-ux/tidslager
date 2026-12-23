@@ -1,22 +1,34 @@
 # Handover – Tidslager
 
-Uppdaterad 2026-12-14 (skriven ursprungligen 2026-11-29 inför kontobyte till lellehubo@gmail.com). Inga privata data i filen.
+Uppdaterad 2026-12-24 efter nattens agentarbete (skriven ursprungligen 2026-11-29 inför kontobyte till lellehubo@gmail.com). Inga privata data i filen.
 
 ## Läge
 
-Steg 1–7 är byggda. GRIND 6 pågår: Fable godkände med ändringar, alla åtgärder och frågorna 1–4 är klara (BESLUT 2026-12-14). Båda byggena är utlagda från `ad71cd2` (2026-12-15), webbläsarprovet av en testagent är gjort och två fel är rättade. GRIND 6 godkänd 2026-12-15 och `enkel` är fryst: taggen `enkel-v1.0` pekar på `ad71cd2`. Därefter bara buggrättningar i enkel. Kvar (medveten avvikelse, BESLUT 2026-12-15): Lelles prov på riktig enhet enligt `docs/PROV-CHROMEBOOK.md`.
+**enkel** är fryst sedan 2026-12-15 (tagg `enkel-v1.0` = `ad71cd2`, utlagd). Buggrättningar bara på grenen `enkel-1.x`.
 
-- Tester gröna, typkontrollen ren, `kurera:kontroll` 0 problem.
-- Steg 6: dold importsida `/#/import`, Mina gator, Släkten. Koden för importen ligger i `src/personal/` (inte `src/private/`: `.gitignore`-regeln `private/` matchar på alla nivåer). Mallar i `scripts/mallar/`, `npm run slakt` gör `private/slakt.json` och `private/mina-platser.json`. Ingen GEDCOM-fil finns än.
-- Gamla kopian `src/private/` är borttagen (2026-12-14).
-- Kureringen är klar (2026-12-14): Dagens tidsresa 30 godkända, kartmakartexterna 14 godkända, inga utkast kvar. Syns i appen efter nästa deploy.
-- Mallarna i `private/` är skapade men inte ifyllda. Ingen deadline: datan importeras på enheten och påverkar inte bygget.
+**standard** har fått steg 9 och resten av grenarna natten 2026-12-23/24 (allt pushat till main, **inget utlagt efter `c31f011`**; senaste deploy av standard var 2026-12-23 kväll):
+- **Kartan under fötterna:** nål med egen position och osäkerhetsring på inpassade kartor: 1855 (26 m), 1909 översikt "Gustaf Adolfs torg" (5 m), 1909 "Staden inom broarna" (5 m). Kontrollpunkter i `public/data/georef/`, dolt verktyg `#/georef/<id>` på utvecklingsservern.
+- **Tona mellan åren:** 1855 över 1909 med reglage (två par).
+- **På väg förbi:** kartor som Stockholmskällan markerat nära där du går (`pins`, 361 kartor, hämtade med `npm run fetch:mappins`).
+- **Promenader:** ett utkast, Gamla stan på 1909-bladet, 7 stopp.
+- **Försvunnet Stockholm:** 9 utkast, två med nål på 1855-kartan.
+- **Kartdetektiven:** gissa årtalet ur en kartdetalj.
+- **Sparat** (bokmärken i webbläsaren) och **Utskrift** (A4/A3 med källrad).
+- Tester 276 gröna, typkontrollen ren, `kurera:kontroll`, `forsvunnet:kontroll` och `promenader:kontroll` 0 problem.
 
-### Kvar (rör inte utan Lelles besked)
-- Ej provat på riktig enhet: nyp-zoom, trackpad, Tillbaka-position, cachestatus (`zoom` 200, `bilder` 0). Ligger i steg 7 (BESLUT 2026-12-13).
-- Institutioner med olika stavning är inte sammanslagna (hör till kureringen).
-- Fables "kan vänta" från steg 4–5: 9–13 (fokus efter sista Visa fler, originalknapp på foton, tal i bokstäver, typ i länken, äldre småpunkter).
-- Båda byggena är utlagda med `scripts/deploy.ps1`:
+### Väntar på Lelle
+1. **Granska utkasten:** `content/forsvunnet-utkast/` (9) och `content/promenader-utkast/` (1). Syns bara med `npm run dev`. Godkänn genom att flytta filen till `content/forsvunnet/` respektive `content/promenader/` och sätta `approved: true`.
+2. **Provisoriska tolkningar** (överst i BESLUT.md): På väg förbi, Sparat, Utskrift, Försvunnet, Promenader, Kartdetektiven. Ändra det som inte stämmer med vad du menade.
+3. **Fables frågor** (de två översta posterna i FABLE-GRANSKNING.md): punkter utan kartetikett (Oxenstierna m.fl.), rubriken "Klarakvarteren", vart Spara leder, kartprickar i Mitt Stockholm, promenadens bilder 1681–2011, kopior i Kartdetektiven.
+4. **Minnen** är inte byggd: privat data, du väljer format (import som Släkten eller skrivas i appen).
+5. **Deploy av standard** när du vill: `.\scripts\deploy.ps1 -Only standard`, och prova på telefonen ute (Kartan under fötterna, På väg förbi, Promenader).
+6. Brevet till staden om kartlagren väntar (GRIND 7 fråga 2).
+
+### Kvar sedan tidigare
+- Ej provat på riktig enhet: nyp-zoom, trackpad, Tillbaka-position, cachestatus. Enkel enligt `docs/PROV-CHROMEBOOK.md`.
+- Institutioner med olika stavning är inte sammanslagna.
+- 1733 (8560) är inte inpassad: kyrkorna är bokstäver i en teckenförklaring i 3000 px. Bladet Södra stationen hoppades över (för få säkra landmärken).
+- Byggena:
   - standard: https://lellehubo-ux.github.io/tidslager-app/
   - enkel ("Kartor"): https://lellehubo-ux.github.io/tidslager-enkel/
   - zoombilder: https://lellehubo-ux.github.io/tidslager-zoom/
@@ -77,3 +89,4 @@ Läs CLAUDE.md först. Ett byggsteg per session. Vid varje GRIND: kör `fable-gr
 - Byggt: Promenader (en utkastpromenad i Gamla stan på 1909-bladet, 7 stopp, egen position, bara standard) · Var: lellehubo-ux/tidslager/main (commit efter 00f36f3) · Version: 2026-12-24 · Nästa: Fable-granskning av natten, Lelle granskar utkasten
 - Byggt: Kartdetektiven (gissa årtalet ur en kartdetalj, 328 spelbara kartor, bara standard) · Var: lellehubo-ux/tidslager/main (commit efter 7fd8ee4) · Version: 2026-12-24 · Nästa: Fable-granskning av natten, Minnen
 - Byggt: Fable-åtgärder för natten (Tona-ordning, Katarinahissen, På väg förbi glömmer position, Sparat, Utskrift), 1909 översiktsblad 31552 inpassat (5 m), mappen da-och-nu · Var: lellehubo-ux/tidslager/main (commit efter 34063c7) · Version: 2026-12-24 · Nästa: Lelle svarar på Fables fyra frågor och granskar utkasten
+- Byggt: Fable-åtgärder för Promenader och Kartdetektiven (daterad, förladdning, årtalsknappar, titel och år under promenadbilder, På väg förbi glömmer position), handover för morgonen · Var: lellehubo-ux/tidslager/main (commit efter 4c4bc8b) · Version: 2026-12-24 · Nästa: Lelle granskar utkast och provisoriska tolkningar, deploy standard

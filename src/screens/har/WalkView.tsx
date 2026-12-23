@@ -56,7 +56,7 @@ function Walking({ walk, file, item }: { walk: Walk; file: GeorefFile; item: Map
   const { width, height } = file.image;
   const active = following.step === 'locating' || following.step === 'found';
 
-  if (!item.zoom) return <p>{t('walk.notFound')}</p>;
+  if (!item.zoom) return <p>{t('walk.noMapImage')}</p>;
   return (
     <article>
       <h2>{walk.title}</h2>

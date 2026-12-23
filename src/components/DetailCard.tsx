@@ -1,3 +1,4 @@
+import { yearText } from '../arkivet/maps';
 import { LoadState } from '../data/LoadState';
 import { useJson } from '../data/useJson';
 import type { MapDetail } from '../types';
@@ -13,7 +14,12 @@ export function DetailCard({ id, heading = true }: { id: number; heading?: boole
       {(item) => (
         <section className="vanished-item">
           <CatalogImage thumb={item.thumb} zoom={item.zoom} alt={altText(item)} />
-          {heading && <h3>{item.title}</h3>}
+          {heading ? (
+            <h3>{item.title}</h3>
+          ) : (
+            // Without a heading the title and year still show, so a 2011 photo is never mistaken for 1909.
+            <p className="meta">{`${item.title}, ${yearText(item)}`}</p>
+          )}
           <ItemFacts item={item} />
         </section>
       )}
