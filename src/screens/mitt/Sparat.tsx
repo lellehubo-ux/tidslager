@@ -22,8 +22,13 @@ export function Sparat() {
                   <span className="map-row-title">{s.title}</span>
                 </span>
               </a>
-              <button type="button" className="action-button saved-remove" onClick={() => unsave(s.id)}>
-                {t('saved.removeRow', { title: s.title })}
+              <button
+                type="button"
+                className="action-button saved-remove"
+                aria-label={t('saved.removeRowLabel', { title: s.title })}
+                onClick={() => unsave(s.id)}
+              >
+                {t('saved.removeRow')}
               </button>
             </li>
           ))}

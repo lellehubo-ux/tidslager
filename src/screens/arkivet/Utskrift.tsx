@@ -5,7 +5,9 @@ import { zoomUrl } from '../../config';
 import { LoadState } from '../../data/LoadState';
 import { useJson } from '../../data/useJson';
 import { t } from '../../i18n/t';
+import { profile } from '../../profile';
 import type { MapDetail } from '../../types';
+import { BranchPlaceholder } from '../BranchPlaceholder';
 import { Kartboken } from './Kartboken';
 
 export const UTSKRIFT_PATH = '/arkivet/utskrift';
@@ -20,6 +22,8 @@ const CAPTION_MM = 30;
 // Utskrift: pick a map, then print its zoom image with the full source line on A4 or A3. utskrift/<mapId>.
 // For a large print from the original file there is `npm run a3` (README).
 export function Utskrift({ rest }: { rest: string[] }) {
+  // The branch decides where Utskrift is listed; features.print decides whether printing is offered at all.
+  if (!profile.features.print) return <BranchPlaceholder />;
   const [mapId] = rest;
   if (!mapId) return <Kartboken base={UTSKRIFT_PATH} intro="print.intro" />;
   return <PrintLoader id={mapId} />;

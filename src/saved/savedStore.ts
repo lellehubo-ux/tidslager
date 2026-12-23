@@ -36,13 +36,17 @@ function read(): SavedItem[] {
   return cachedList;
 }
 
-function write(list: SavedItem[]): void {
+/** False when the browser refused to store (private mode, full storage, policy). */
+function write(list: SavedItem[]): boolean {
+  let ok = true;
   try {
     window.localStorage.setItem(KEY, JSON.stringify(list));
   } catch (error) {
     console.error('Could not save', (error as Error).name);
+    ok = false;
   }
   window.dispatchEvent(new Event(CHANGE));
+  return ok;
 }
 
 function isSavedItem(value: unknown): value is SavedItem {
@@ -68,10 +72,10 @@ export function isSaved(list: readonly SavedItem[], id: number): boolean {
 }
 
 /** Newest first; saving an item again moves it to the top with the new path. */
-export function save(item: Omit<SavedItem, 'savedAt'>): void {
-  write([{ ...item, savedAt: new Date().toISOString() }, ...read().filter((s) => s.id !== item.id)]);
+export function save(item: Omit<SavedItem, 'savedAt'>): boolean {
+  return write([{ ...item, savedAt: new Date().toISOString() }, ...read().filter((s) => s.id !== item.id)]);
 }
 
-export function unsave(id: number): void {
-  write(read().filter((s) => s.id !== id));
+export function unsave(id: number): boolean {
+  return write(read().filter((s) => s.id !== id));
 }

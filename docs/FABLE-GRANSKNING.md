@@ -4,6 +4,53 @@ Utlåtanden från `fable-grindvakt` vid varje GRIND, nyast överst.
 
 ---
 
+## Fable-granskning – nattarbete 2026-12-24 (Tona, På väg förbi, Sparat, Utskrift, Försvunnet) – 2026-12-24
+
+Utlåtande: **GODKÄND MED ÄNDRINGAR**
+
+Underlag: `git log/diff 8ffd8d3..00f36f3` (fem commits, alla ändrade filer i src/, scripts/, docs/, content/, public/data/georef/), BESLUT.md (provisoriska poster överst), SPEC.md §3 och §6, docs/types.ts, BYGGSEKVENS steg 9, profiles/*.json. Körde `npx tsc -b` (rent), `npm test` (267 av 267 gröna, 32 filer), `npm run kurera:kontroll` (30 berättelser, 0 problem), `npm run forsvunnet:kontroll` (9 platser, 0 problem), `npm run build` (standard, ok). Läste alla nio utkast i `content/forsvunnet-utkast/` mot de tolv källposterna (5509, 4553, 7445, 16480, 4976, 10552, 5178, 8103, 3611, 16715, 23093, 5214) via ett node-skript mot råfilen. Egen affin anpassning av `31557.json` i node (RMS 5,0 m, största Börshuset 9,8 m, stämmer med BESLUT) och PIL-utsnitt kring alla tolv kontrollpunkter i `data/zoom/31557.jpg` samt de två nålarna i `data/zoom/9736.jpg`. Kontrollerade att utkasttexterna saknas i `dist/standard/` (grep på tre utkastunika fraser: inga träffar), att `private/`, `dist/`, `data/raw/`, `data/zoom/` är gitignorerade och att `git ls-files` saknar privata filer.
+
+Observera: under granskningen flyttades HEAD från 00f36f3 till 34063c7 (7fd8ee4 Promenader, 34063c7 Kartdetektiven) och `src/arkivet/detective*.ts` låg ospårade. Typkontroll, test och bygge kördes alltså på det trädet, men kodläsningen omfattar bara de fem beställda commitarna. Promenader och Kartdetektiven är inte granskade.
+
+### Sammanfattning per hård regel
+1. Fakta ur källor: alla nio utkast håller sig till posternas `beskrivning`. Varje sats i Barnhuset, Eldkvarn, Fatburen, Kungsholmsbron, Operan, Tullhuset, Klarakvarteren och Träsket återfinns ordagrant eller nära ordagrant i källan. Ingen slutsats utöver källan. En formulering är tvetydig (Katarinahissen, se Bör 1). Nålarna på 1855-kartan sitter på etiketterna "Eldqvarn" respektive "Fatburs Sjön" (verifierat i bild). Kontrollpunkterna på 1909-bladet sitter inuti rätt byggnad respektive på statysymbolen i alla tolv utsnitt.
+2. Licens: Försvunnet visar `ItemFacts` för varje post och för kartan; Utskriftens källrad har licens, objekt-ID, upphov, institution och länk. Klarakvarteren (CC-BY-NC-ND) är tillåtet i v1.
+3. Privat data: inget nytt i git, public eller dist. Sparat lagrar bara id, titel, år, miniatyr-URL och rutt. På väg förbi: positionen skickas ingenstans och loggas inte.
+4. Enkel: `profiles/enkel.json` oförändrad (`git diff --stat` tom), nya grenar saknas i enkels `modes`, `SaveButton` returnerar null via `pathFor(profile, 'sparat')`.
+5. Profilen som enda växel: inga `profile.id ===` eller `'enkel'` i src/ utöver `resolveProfileId.ts`. Geolocation styrs av `profile.features.geolocation`, Spara av grenen `sparat`.
+6. Alla nya UI-strängar i `sv.json`, kod och kommentarer på engelska.
+7. Inga långa tankstreck i `sv.json`, `content/` eller SPEC-tillägget.
+
+Filstorlekar: största nya fil är `Forsvunnet.tsx` 103 rader; `index.css` är nu 698 rader (se Kan vänta 1). `src/screens/tona/` innehåller `Forsvunnet.tsx`, `Tona.tsx`, `TonaView.tsx` (mappnamnet "tona" för läget Då och nu är inkonsekvent mot övriga mappar som heter efter läget, se Kan vänta 2).
+
+### Måste åtgärdas före nästa steg
+1. **Fel ordning på medelavvikelserna i Tona** – `src/screens/tona/TonaView.tsx:51–53` – `tona.accuracy` får `a = base.rmsM` (1909: 5 m) och `b = overlay.rmsM` (1855: 26 m), men rubriken och allt annat på skärmen är ordnat äldst → nyast ("1855 och 1909"). Skärmen säger därmed "1855 och 1909 ... ungefär 5 och 26 meter", vilket är omvänt. Ändra till `a: Math.round(olderTransform.rmsM), b: Math.round(newerTransform.rmsM)` där older/newer väljs med samma `overlayIsNewer` som redan finns (t.ex. `const [olderFit, newerFit] = overlayIsNewer ? [pair.base, pair.overlay] : [pair.overlay, pair.base]`). Lägg till ett test eller ändra strängen till "{a} meter för {yearA} och {b} meter för {yearB}" så att siffrorna bär sitt årtal.
+
+### Bör åtgärdas
+1. **"nya Slussen" i Katarinahissen-utkastet** – `content/forsvunnet-utkast/gamla-katarinahissen.json`, tredje meningen – källan (10552) säger "i samband med bygget av den nya trafikpunkten Slussen som invigdes 1935". "Nya Slussen" är i dag namnet på 2016–2025 års ombyggnad, så läsaren kan koppla rivningen till fel århundrade. Föreslagen lydelse, helt ur källan: "Hissen revs i samband med bygget av den nya trafikpunkten Slussen, som invigdes 1935, och en ny hiss invigdes på nästan samma plats den 15 oktober 1935." (Kontrollskriptet godtar den.)
+2. **Positionen i På väg förbi lever kvar hela sessionen** – `src/screens/har/PaVagForbi.tsx:18, 33–37` – `lastPosition` är modulglobal och nollställs aldrig. Den som går till På väg förbi en timme senare via menyn får en lista "inom 250 meter" räknad från en gammal position, med knappen i läge "Visa kartor härifrån" och utan att något säger att positionen är gammal. SPEC §6 säger "bara i minnet medan skärmen är öppen". Konkret: i `Nearby` lägg en `useEffect`-städning som sätter `lastPosition = null` om `window.location.hash` efter avmontering inte börjar med `#${FORBI_PATH}/` (samma princip som `forgetUnlessAncestor` i `src/nav/screenMemory.ts:26`). Då överlever positionen bara Tillbaka från en karta, som BESLUT avser.
+3. **"Ta bort"-knapparna i Sparat saknar namn på posten** – `src/screens/mitt/Sparat.tsx:24–26` och `src/i18n/sv.json` `saved.removeRow` – strängen är "Ta bort" utan `{title}`, trots att koden skickar `title`. Med flera sparade poster får skärmläsaren bara en rad likalydande knappar. Ändra till `aria-label={t('saved.removeRowLabel', { title: s.title })}` med ny sträng "Ta bort {title} ur Sparat" och behåll den synliga texten "Ta bort".
+4. **`features.print` används inte** – `src/screens/arkivet/Utskrift.tsx` och `docs/SPEC.md:34` – SPEC säger "bara standard, `features.print`", men skärmen styrs enbart av grenen `utskrift` i `modes`. Två växlar för samma sak kommer att glida isär. Välj en: antingen låt `Utskrift` returnera `<BranchPlaceholder />` när `!profile.features.print`, eller ta bort `features.print`-hänvisningen ur SPEC-raden (och på sikt ur profilerna).
+5. **Misslyckad lagring syns inte för användaren** – `src/saved/savedStore.ts:38–44` – `write()` sväljer felet (rätt, bara felnamnet loggas) och skickar ändå CHANGE-händelsen, så knappen hoppar tillbaka till "Spara" utan förklaring. Lägg till en returnerad boolean från `save()`/`unsave()` och visa `role="status"`-texten "Det gick inte att spara i den här webbläsaren." i `SaveButton` när den är false. Ingen popup, bara text (hård regel 4 gäller inte standard men samma stil används).
+
+### Kan vänta
+1. `src/index.css` är 698 rader; dela ut print-, tona- och sparat-reglerna i egna filer importerade från `index.css` (~200-radersregeln i globala instruktionerna).
+2. Mappnamnet `src/screens/tona/` rymmer nu även `Forsvunnet.tsx`; övriga mappar heter efter läget (`har/`, `arkivet/`, `mitt/`, `tidslinje/`). Byt till `src/screens/da-och-nu/` eller `daochnu/` vid nästa tillfälle när ingen annan ändring pågår i mappen.
+3. `useJsonMany` dubblerar fetch-, cache- och felhanteringen i `useJson` (`src/data/useJson.ts:47–81`). Låt `useJson(path)` bli ett tunt skal runt `useJsonMany([path])`.
+4. `Tona.tsx:31` räknar `mapPairs(fitAll(loaded))` i varje render. `useMemo` på `loaded` när antalet inpassade kartor växer.
+5. `useSaved()` och `useRoute()` prenumererar på window-händelser i varje `ItemFacts`, även när grenen saknas (enkel). Flytta `if (!pathFor(profile, 'sparat')) return null` till en yttre komponent utan hooks, så enkel-bygget inte lägger lyssnare per post.
+6. `Utskrift` förhandsvisar hela zoombilden (~3 000 px) på skärmen före utskrift. En `thumb`-förhandsvisning med byte till zoombilden först vid "Skriv ut" sparar data på telefon.
+7. Kontrollskriptet `forsvunnet-kontroll.mjs:40–42` slår ihop alla posters text, så ett tal i post A godkänner ett påstående som hör till post B. Räcker nu (en till två poster per plats), men nämn begränsningen i skriptets huvudkommentar som i `story-check.mjs`.
+8. `savedStore.test.ts` skriver `window` på `globalThis`; isolerat per testfil i Vitest, men en `afterAll` som tar bort det är billig försäkring.
+
+### Frågor till Lelle
+1. **Axel Oxenstiernas staty på 1909-bladet** – `public/data/georef/31557.json`, sista punkten – nålen sitter på en liten rund symbol i Riddarhusets trädgård, och kartans etikett intill lyder "HERCULES", inte Oxenstierna. Residualen mot OSM-koordinaten för Oxenstiernastatyn är bara 2,0 m, så läget är geometriskt konsekvent, men punkten saknar `mapLabel`. Vill Lelle behålla punkten (och sätta `mapLabel: "Hercules"` med en kommentar i BESLUT) eller byta till en punkt som kartan själv namnger?
+2. **Klarakvarteren** – `content/forsvunnet-utkast/klarakvarteren.json` – bilden (23093) visar Sergelgatan 12 vid Oxtorgsgatan. Källtexten knyter rivningen till Norrmalmsregleringen och nämner Klarakvarteren i samma stycke, men säger inte att huset låg i Klara. Under rubriken "Klarakvarteren" antyder platsen det. Är rubriken "Rivningarna i city" eller "Norrmalmsregleringen" (båda ord ur källan) ärligare, eller godtar Lelle källans egen sammanställning?
+3. **Spara från Tona och Försvunnet** – `src/saved/SaveButton.tsx:18` – posten sparas med rutten den visades i, så 1855-kartan sparad från Tona öppnar kartparet, inte kartan. Det följer BESLUT ("öppnar posten i den vy den sparades från"), men är det vad Lelle vill, eller ska Spara alltid öppna postens egen sida (`/arkivet/kartboken/<id>` för kartor)?
+4. **Steg 9 enligt BYGGSEKVENS** nämner också "kartprickar i Mitt Stockholm". Den delen är fortfarande inte byggd; På väg förbi använder pins i stället. Ska kartprickarna i Mitt Stockholm strykas ur BYGGSEKVENS eller ligga kvar som eget delsteg?
+
+---
+
 ## Fable-granskning – steg 9 del 1 (Kartan under fötterna, kartpunkter) – 2026-12-23
 
 **Utlåtande: GODKÄND MED ÄNDRINGAR**

@@ -34,6 +34,14 @@ function Nearby() {
     if (following.step === 'found') lastPosition = { lat: following.lat, lon: following.lon };
   }, [following]);
 
+  // The position survives only a trip to one of the listed maps and back (SPEC §6). Leaving any other way forgets it.
+  useEffect(
+    () => () => {
+      if (!window.location.hash.startsWith(`#${FORBI_PATH}/`)) lastPosition = null;
+    },
+    [],
+  );
+
   const position = following.step === 'found' ? following : lastPosition;
   const active = following.step === 'locating' || following.step === 'found';
 

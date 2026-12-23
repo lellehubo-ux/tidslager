@@ -1,5 +1,7 @@
 // Försvunnet Stockholm: checks place files against the raw posts (hard rule 1).
 // Usage: node scripts/forsvunnet-kontroll.mjs <dir>... Exit code 1 if any place has problems.
+// Limitation: the text is checked against all the place's posts together, so a number from post A also passes a
+// sentence that belongs to post B. Fine for one or two posts per place; read the text against each post when approving.
 import { createReadStream, existsSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
 import { createInterface } from 'node:readline';

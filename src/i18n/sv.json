@@ -208,7 +208,7 @@
   "tona.notFound": "Kartparet finns inte.",
   "tona.slider": "Tona mellan {a} och {b}",
   "tona.only": "Visa bara {year}",
-  "tona.accuracy": "Kartorna är inpassade med en medelavvikelse på ungefär {a} och {b} meter, så gator kan glida isär något där de möts.",
+  "tona.accuracy": "Kartorna är inpassade med en medelavvikelse på ungefär {a} meter för {yearA} och {b} meter för {yearB}, så gator kan glida isär något där de möts.",
   "tona.sources": "Kartorna",
   "forbi.intro": "Kartor som Stockholmskällan har markerat nära där du går. Listan uppdateras medan du rör dig. Positionen stannar i den här enheten.",
   "forbi.follow": "Visa kartor härifrån",
@@ -250,5 +250,7 @@
   "detective.score": "{right} rätt av {played}.",
   "detective.open": "Öppna kartan i Kartboken",
   "detective.next": "Nästa karta",
-  "detective.empty": "Det finns för få kartor att spela med."
+  "detective.empty": "Det finns för få kartor att spela med.",
+  "saved.removeRowLabel": "Ta bort {title} ur Sparat",
+  "saved.failed": "Det gick inte att spara i den här webbläsaren."
 }

@@ -1,0 +1,21 @@
+{
+  "mapId": 31552,
+  "image": { "width": 2350, "height": 3000 },
+  "method": "affine",
+  "points": [
+    { "name": "Klara kyrka", "px": 774, "py": 1075, "lat": 59.331188, "lon": 18.061561, "source": "OSM way/163637452", "mapLabel": "Klara Kyrka" },
+    { "name": "Jakobs kyrka", "px": 1370, "py": 1182, "lat": 59.330434, "lon": 18.070494, "source": "OSM way/16108404", "mapLabel": "Jakobs Kyrka" },
+    { "name": "Hedvig Eleonora kyrka", "px": 2043, "py": 557, "lat": 59.335226, "lon": 18.080595, "source": "OSM way/27741605", "mapLabel": "Hedv. Eleon. Kyrka" },
+    { "name": "Storkyrkan", "px": 1364, "py": 1796, "lat": 59.32576, "lon": 18.07039, "source": "OSM way/8049504", "mapLabel": "Nikolai Kyrka" },
+    { "name": "Maria Magdalena kyrka", "px": 1155, "py": 2681, "lat": 59.318974, "lon": 18.06722, "source": "OSM way/156840831", "mapLabel": "Maria Magdalena Kyrka" },
+    { "name": "Riddarholmskyrkan", "px": 978, "py": 1944, "lat": 59.324681, "lon": 18.064599, "source": "OSM way/23841420", "mapLabel": "Riddarholms kyrkan" },
+    { "name": "Tyska kyrkan", "px": 1448, "py": 2015, "lat": 59.324116, "lon": 18.071693, "source": "OSM way/8049509" },
+    { "name": "Nationalmuseum", "px": 1890, "py": 1440, "lat": 59.328492, "lon": 18.078148, "source": "OSM way/24968329", "mapLabel": "Nationalmuseum" },
+    { "name": "Obelisken", "px": 1444, "py": 1787, "lat": 59.325867, "lon": 18.071506, "source": "OSM node/300162703" },
+    { "name": "Gustav II Adolfs staty", "px": 1260, "py": 1335, "lat": 59.329321, "lon": 18.068734, "source": "OSM way/1275232253", "mapLabel": "Gustaf Adolfs torg" },
+    { "name": "Gustav III:s staty", "px": 1673, "py": 1674, "lat": 59.326734, "lon": 18.074966, "source": "OSM node/60191130" },
+    { "name": "Birger Jarls staty", "px": 930, "py": 1881, "lat": 59.325107, "lon": 18.063855, "source": "OSM node/410645926", "mapLabel": "Birger Jarls torg" },
+    { "name": "Gustav Vasas staty", "px": 1081, "py": 1811, "lat": 59.325728, "lon": 18.066041, "source": "OSM node/5086742621", "mapLabel": "Riddarhustorget" }
+  ],
+  "updated": "2026-12-24"
+}

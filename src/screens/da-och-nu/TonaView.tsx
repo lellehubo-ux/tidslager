@@ -18,6 +18,7 @@ interface Props {
 export function TonaView({ pair, baseItem, overlayItem }: Props) {
   const overlayIsNewer = (overlayItem.year.from ?? 0) >= (baseItem.year.from ?? 0);
   const [older, newer] = overlayIsNewer ? [baseItem, overlayItem] : [overlayItem, baseItem];
+  const [olderFit, newerFit] = overlayIsNewer ? [pair.base, pair.overlay] : [pair.overlay, pair.base];
   // 0 = older map only, 100 = newer map only.
   const [position, setPosition] = useState(50);
   const overlayOpacity = overlayIsNewer ? position / 100 : 1 - position / 100;
@@ -51,7 +52,12 @@ export function TonaView({ pair, baseItem, overlayItem }: Props) {
         opacity={overlayOpacity}
       />
       <p className="meta">
-        {t('tona.accuracy', { a: Math.round(pair.base.transform.rmsM), b: Math.round(pair.overlay.transform.rmsM) })}
+        {t('tona.accuracy', {
+          a: Math.round(olderFit.transform.rmsM),
+          yearA: a,
+          b: Math.round(newerFit.transform.rmsM),
+          yearB: b,
+        })}
       </p>
       <h2>{t('tona.sources')}</h2>
       {[older, newer].map((item) => (

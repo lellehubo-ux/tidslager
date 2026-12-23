@@ -2,6 +2,12 @@
 
 Svar vid varje GRIND, nyast överst.
 
+## 2026-12-24 natt – Fable-granskning av natten och 1909 översiktsblad (provisoriskt, väntar på Lelle)
+- **Fable: GODKÄND MED ÄNDRINGAR** (FABLE-GRANSKNING.md). Enligt nattbeskedet genomfördes utan fråga: Måste 1 (Tona visade medelavvikelserna i omvänd ordning, nu med årtal: "26 meter för 1855 och 5 meter för 1909"), Bör 1 (Katarinahissen: "den nya trafikpunkten Slussen, som invigdes 1935" i stället för "nya Slussen"), Bör 2 (På väg förbi glömmer positionen när man lämnar grenen på annat sätt än via en listad karta), Bör 3 (Ta bort-knapparna i Sparat har postens namn för skärmläsare), Bör 4 (Utskrift kräver även `features.print`), Bör 5 (texten "Det gick inte att spara i den här webbläsaren." när lagringen vägras), Kan vänta 2 (`src/screens/tona/` heter nu `src/screens/da-och-nu/`), 5 (SaveButton lägger inga lyssnare när profilen saknar Sparat) och 7 (kontrollskriptets begränsning i kommentaren). Övriga kan-vänta ligger kvar. Fables fyra frågor väntar på Lelle (Oxenstiernastatyn utan etikett, rubriken Klarakvarteren, vart Spara leder, kartprickar i Mitt Stockholm).
+- **1909 "Gustaf Adolfs torg" (31552)**, översiktsblad 1:4000 med norr uppåt (Norrmalm, Gamla stan, norra Södermalm): 13 punkter (kyrkor, Nationalmuseum, Obelisken, fyra statyer), affin, medelavvikelse 5,0 m, största 9,3 m. Karl XII:s staty ströks: symbolen jag valt låg 73 m fel.
+- **Tona hoppar över par från samma år** (31552 och 31557 är båda 1909). Nya paret 1855 och 1909 översikt.
+- **Minnen byggs inte:** minnen är privat data (hård regel 3). Format (import från `private/` som Släkten, eller skrivas i appen) är Lelles beslut.
+
 ## 2026-12-24 natt – Kartdetektiven (tolkning, provisoriskt, väntar på Lelle)
 - Tolkning: gissa årtalet. En detalj ur en karta, tre årtal, sedan hela kartan med källfält. Inga egna texter, bara katalogens bilder och fält. Kartor med vid datering (t.ex. "1500 till 1980") spelas inte.
 
