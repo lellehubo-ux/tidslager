@@ -29,9 +29,13 @@ export function pathFor(profile: Profile, id: string): string | undefined {
 // The hidden import page (SPEC §6). Not a mode, so it is resolved before the mode lookup.
 export const IMPORT_SEGMENT = 'import';
 
+// The control point tool (step 9). Dev server only: `import.meta.env.DEV` is false in every build.
+export const GEOREF_TOOL_SEGMENT = 'georef';
+
 export type Screen =
   | { kind: 'home' }
   | { kind: 'import' }
+  | { kind: 'georefTool'; mapId: string }
   | { kind: 'mode'; mode: ModeId }
   | { kind: 'branch'; mode: ModeId; branch: BranchId; rest: string[] };
 
@@ -39,6 +43,7 @@ export type Screen =
 export function resolveScreen(profile: Profile, segments: string[]): Screen {
   const [first, second] = segments;
   if (first === IMPORT_SEGMENT && profile.features.import) return { kind: 'import' };
+  if (first === GEOREF_TOOL_SEGMENT && second && import.meta.env.DEV) return { kind: 'georefTool', mapId: second };
   if (!first || !(first in profile.modes)) return { kind: 'home' };
   const mode = first as ModeId;
   if (second && modeOfBranch(profile, second) === mode) {

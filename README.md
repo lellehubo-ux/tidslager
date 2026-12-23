@@ -18,3 +18,13 @@ npm run a3 -- <kart-id> --zoom   # ur zoombilden i stället
 ```
 
 Skriptet skriver källa och ungefärlig dpi och varnar under 150 dpi.
+
+## Kartpunkter och kontrollpunkter (steg 9)
+```powershell
+npm run fetch:mappins             # data/kartpunkter.json, 1 anrop/s, cirka 7 min, kan avbrytas och återupptas
+npm run build:data                # lägger punkterna som pins i public/data
+```
+
+`data/kartpunkter.json` är gitignorerad. Saknas den när `build:data` körs försvinner `pins` ur katalogen, så kör `fetch:mappins` först på en ny dator.
+
+Kontrollpunkter för georefererade kartor ligger i `public/data/georef/<id>.json`. Verktyget `#/georef/<id>` finns bara på utvecklingsservern (`npm run dev`): tryck på kartan för att flytta en punkt och kopiera JSON till filen.

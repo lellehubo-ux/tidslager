@@ -1,0 +1,20 @@
+{
+  "mapId": 9736,
+  "image": { "width": 2620, "height": 3000 },
+  "method": "affine",
+  "points": [
+    { "name": "Storkyrkan", "px": 1466, "py": 1620, "lat": 59.32576, "lon": 18.07039, "source": "OSM way/8049504" },
+    { "name": "Riddarholmskyrkan", "px": 1295, "py": 1705, "lat": 59.324681, "lon": 18.064599, "source": "OSM way/23841420", "mapLabel": "Kyrkan" },
+    { "name": "Jakobs kyrka", "px": 1447, "py": 1335, "lat": 59.330434, "lon": 18.070494, "source": "OSM way/16108404" },
+    { "name": "Katarina kyrka", "px": 1782, "py": 2137, "lat": 59.317065, "lon": 18.07813, "source": "OSM way/37079169", "mapLabel": "St Catharina Kyrka" },
+    { "name": "Maria Magdalena kyrka", "px": 1422, "py": 2070, "lat": 59.318974, "lon": 18.06722, "source": "OSM way/156840831", "mapLabel": "St Maria Kyrka" },
+    { "name": "Hedvig Eleonora kyrka", "px": 1734, "py": 1031, "lat": 59.335226, "lon": 18.080595, "source": "OSM way/27741605" },
+    { "name": "Adolf Fredriks kyrka", "px": 1087, "py": 942, "lat": 59.337913, "lon": 18.060111, "source": "OSM way/42038493", "mapLabel": "Ad. Fredr. Kyrka" },
+    { "name": "Kungsholms kyrka", "px": 759, "py": 1516, "lat": 59.328923, "lon": 18.048754, "source": "OSM way/28300619", "mapLabel": "Ulrika Eleon. Kyrka" },
+    { "name": "Skeppsholmskyrkan", "px": 1859, "py": 1554, "lat": 59.326381, "lon": 18.082464, "source": "OSM way/27742094", "mapLabel": "Carl Johans Kyrka" },
+    { "name": "Kastellet", "px": 2135, "py": 1765, "lat": 59.322611, "lon": 18.090152, "source": "OSM way/49744847", "mapLabel": "Castellet" },
+    { "name": "Gamla observatoriet", "px": 883, "py": 747, "lat": 59.341511, "lon": 18.05467, "source": "OSM way/771856432", "mapLabel": "Observatorium" },
+    { "name": "Stora Blecktornet", "px": 2028, "py": 2672, "lat": 59.307483, "lon": 18.085108, "source": "OSM way/108017802", "mapLabel": "Stora Blecktornet" }
+  ],
+  "updated": "2026-12-23"
+}

@@ -7,6 +7,7 @@ import { INSTITUTIONS_SEGMENT, Institutions, Kartmakarna, MakerPage } from './ar
 import { DecadeScreen } from './tidslinje/DecadeScreen';
 import { ItemScreen } from './tidslinje/ItemScreen';
 import { BilderHarifran } from './har/BilderHarifran';
+import { KartanUnderFotterna } from './har/KartanUnderFotterna';
 import { MinaGator } from './mitt/MinaGator';
 import { Slakten } from './mitt/Slakten';
 import { AreaPicker, DecadeList, isKnownArea } from './tidslinje/Tidslinje';
@@ -34,6 +35,8 @@ export function BranchScreen({ branch, rest }: { branch: BranchId; rest: string[
     }
     case 'bilder-harifran':
       return <BilderHarifran rest={rest} />;
+    case 'kartan-under-fotterna':
+      return <KartanUnderFotterna rest={rest} />;
     case 'mina-gator':
       return <MinaGator rest={rest} />;
     case 'slakten':

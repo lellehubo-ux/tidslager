@@ -4,6 +4,44 @@ Utlåtanden från `fable-grindvakt` vid varje GRIND, nyast överst.
 
 ---
 
+## Fable-granskning – steg 9 del 1 (Kartan under fötterna, kartpunkter) – 2026-12-23
+
+**Utlåtande: GODKÄND MED ÄNDRINGAR**
+
+**Underlag:** `git status`/`git diff` (ej committat), alla nya filer under `src/georef/`, `src/har/`, `src/screens/har/`, `src/screens/georef/`, `src/components/PinnedMap.tsx`, `scripts/fetch-mappins.mjs`, `scripts/lib/sweref.mjs`, `public/data/georef/*.json`, diffarna i `docs/types.ts`, `docs/SPEC.md`, `routes.ts`, `App.tsx`, `cacheRules.ts`, `sv.json`, `index.css`, `item.mjs`, `catalogue.mjs`, `build-data.mjs`, BESLUT.md (överst), profilerna. Körde `npx tsc -b` (rent), `npm test` (250 av 250 gröna), `npm run build` (standard, 52 förcachade poster), stickprov av `public/data` med node, kontaktkarta av de 12 kontrollpunkterna ur `data/zoom/9736.jpg` med PIL, oberoende kontroll av SWEREF-formlerna.
+
+**Verifierat utan anmärkning**
+- *Hårda regler:* inga `profile.id ===`/`'enkel'` i `src/` utöver `resolveProfileId.ts`; alla UI-strängar i `sv.json`; inget långt tankstreck; `data/kartpunkter.json` är gitignorerad; inget ur `private/` i `git ls-files`; alla 476 kartor i `kartor.json` har `licence`; FotterMap visar `ItemFacts` (upphov, institution, licens, källänk) och OSM-attribution med länk.
+- *Integritet (regel 3, SPEC §6):* positionen finns bara i React-state i `useFollowPosition.ts`; ingen `localStorage`/`sessionStorage`/`location.hash`/`console` med position i någon ny fil; rutten bär bara kart-id; `clearWatch` vid stopp och avmontering. SPEC §6 uppdaterad.
+- *Enkel:* `profiles/enkel.json` saknar grenen och `geolocation: false`; frysen på `enkel-v1.0` berörs inte. Ett enkel-bygge från main skulle bara få två små georef-filer i precache och ~2 kB extra strängar.
+- *Dev-verktyget:* `dist/standard/assets/index-*.js` saknar `Georef tool load failed`, `georef-table`, `georef-form`, `writeText`; bara strängen "Utvecklarverktyg" (sv.json) följer med, som uppgivet. Ingen separat chunk.
+- *sweref.mjs:* koefficienterna (β1–β4, δ1–δ4, A/B/C/D och A*–D*, Â, GRS80 f, lon0 18, k0 1, FE 150 000) stämmer med Lantmäteriets Gauss-Krüger-serier. Oberoende kontroll: meridianbågen från ekvatorn till 60° blir 6 654 072,8 m med formlerna, vilket är det kända värdet för GRS80. Rundtur < 1 mm i testerna. Stickprov: Slussenstiften hamnar 110 m från Södermalmstorg, rimligt för en redaktionell markering.
+- *Kartpunkter:* 361 kartor, 1 481 punkter, lat 59,20–59,43, lon 17,79–18,26 (alla inom Storstockholm). `kartor.json`, `gator/hornsgatan.json`, `omraden/city/1850.json`, `dagens/8560.json` är identiska med HEAD när `pins` strippas. `pins` sätts bara för `typ === 'Karta'` (`item.mjs:61`, test finns).
+- *Kontrollpunkter 9736:* bildstorlek 2620×3000 stämmer med filen. Kontaktkartan visar korsen på eller intill rätt etikett för Castellet, Observatorium, St Catharina Kyrka, St Maria Kyrka, Ad. Fredr. Kyrka, Ulrika Eleon. Kyrka, Carl Johans Kyrka, Riddarholmskyrkan, Jakobs kyrka, Storkyrkan (strax sydväst om Slottet) och Stora Blecktornet. Affin med RMS 25,7 m och max 42 m är internt konsekvent, och `georefData.test.ts` låser varje punkt under 60 m.
+
+### Måste åtgärdas före nästa steg
+1. **Osäkerhetsringen blir en ellips, inte en cirkel** – `src/components/PinnedMap.tsx:77` – `pinStyle` sätter både `width` och `height` till `(2·radiusPx/width)·100 %`, men procent i `height` räknas mot boxens *höjd*. På 9736 (3000/2620) blir ringen 15 % högre än bred, och felet växer med kartans format. Ändra raden till `style.width = \`${((2 * radiusPx) / width) * 100}%\`; style.height = \`${((2 * radiusPx) / height) * 100}%\`;` (eller sätt bara `width` och lägg `aspect-ratio: 1` på `.pin-ring` i `index.css`). Lägg till ett test i `pin.test.ts` eller ett litet test av `pinStyle` som kontrollerar att bredd- och höjdprocenten skiljer sig med kvoten `width/height`.
+
+### Bör åtgärdas
+1. **Oanvänd sträng** – `src/i18n/sv.json:173` `fotter.points` används ingenstans (tidigare grindar städade bort sådana). Antingen visa antalet i listan (`KartanUnderFotterna.tsx` MapList, t.ex. som `meta`-rad under varje `MapRow`) eller ta bort nyckeln.
+2. **README saknar det nya skriptet** – `README.md` dokumenterar `npm run a3` men inte `npm run fetch:mappins` (och att det skriver `data/kartpunkter.json`, som behövs lokalt för att `build-data` ska ge `pins`). Lägg till en rad bredvid `a3`, annars försvinner `pins` tyst vid nästa ombyggnad på en annan dator.
+3. **Fel i georef-filen kraschar skärmen** – `src/screens/har/FotterMap.tsx:27` `fitTransform` kastar `GeorefError` inuti `useMemo` utan fångst, vilket ger vit skärm i stället för text. Testet skyddar committade filer, men en framtida fil med 2 punkter och `method: 'affine'` passerar inte testet förrän det körs. Fånga felet och visa `fotter.notFound` (eller en ny sträng `fotter.badFile`).
+4. **Källhänvisning för `pins`** – GRIND 7 svar 3 säger "lagras i katalogen med källhänvisning". Nu finns källan bara som kommentar i `docs/types.ts:58`. Räcker för datan (källan är alltid `getmappin`), men lås presentationen redan nu: lägg en rad i SPEC §5 (data) om att `pins` alltid visas med texten "ungefär här" och Stockholmskällan som källa, så att delsteget "kartprickar i Mitt Stockholm" inte behöver gissa.
+
+### Kan vänta
+1. **RMS underskattar kartfelet något** – `src/georef/pin.ts:20`: med 12 punkter och 6 parametrar (redundans 18 av 24 observationer) är den väntevärdesriktiga spridningen `rmsM · sqrt(2n/(2n−p))` = 25,7 × 1,15 ≈ 29,7 m. `GeoTransform.redundancy` finns redan; faktorn `Math.sqrt((2 * t.pointCount) / t.redundancy)` kan läggas i `placePin`. Påverkar bara ringen och texten med några meter.
+2. **Timeout medan positionen söks** – `useFollowPosition.ts:36–43`: vid kod 3 utan tidigare träff visas felet men `watchPosition` fortsätter i bakgrunden tills man lämnar skärmen eller trycker igen. Harmlöst (ingen data lämnar enheten) men knappen säger "Visa var jag är" medan bevakningen pågår. Rensa bevakningen även vid timeout när `prev.step !== 'found'`.
+3. `.har-position` och `.har-status` saknar CSS (gäller även BilderHarifran sedan steg 8). Ingen regression.
+4. `fotter.here` ("stämmer på ungefär X meter") beskriver ett 1-sigma-värde (ca 63 %). Ordet "ungefär" bär det, men en 2-sigma-ring är vanligare på kartor. Se fråga 2.
+5. `mapLabel` saknas för Storkyrkan, Jakobs kyrka och Hedvig Eleonora kyrka i `9736.json`; fältet är frivilligt men gör framtida kontroll lättare.
+6. `KartanUnderFotterna.tsx:15` läser hela `kartor.json` (476 poster) för en lista på en karta. Fungerar, och filen är redan förcachad.
+
+### Frågor till Lelle
+1. **Attribution för kartpunkterna när de visas:** räcker "Stockholmskällans markering, ungefär här" som formulering (SPEC §7 säger "ungefär här"), eller vill Lelle att varje prick länkar till posten? Avgör hur `pins` ska beskrivas i SPEC §5 (Bör 4).
+2. **Ringens storlek:** ska ringen visa 1 sigma (dagens, "rot ur kvadratsumman") eller fördubblas till ungefär 95 % (vanligt i karttjänster)? Enradsändring i `pin.ts` när svaret finns.
+
+---
+
 ## Fable-granskning – kod 2026-12-23 (c31f011, 7935350) – 2026-12-23
 Utlåtande: GODKÄND
 Underlag: `git show c31f011`, `git show 7935350`, `git diff enkel-v1.0 HEAD` (profiles/enkel.json oförändrad), BESLUT.md-posten 2026-12-23, FABLE-GRANSKNING.md (GRIND 7-underlaget), BYGGSEKVENS steg 9, types.ts, alla filer i `src/georef/` inklusive testerna, ItemFacts.tsx, DecadeScreen.tsx, BranchScreen.tsx (DecadeScreen har `key`), BilderHarifran.tsx, story-check.mjs, vite.config.ts, tokens.json, vite-plugin-pwa:s typer (`includeManifestIcons` finns). Kört `npx tsc -b` (rent), `npm test` (234/234 gröna), `npm run kurera:kontroll` (30 berättelser, 0 problem). Stickprov med node mot `public/data/kartor.json` och `public/data/omraden/*`. Kontrollerat: inga `profile.id ===`/`'enkel'` i `src/` utom resolveProfileId.ts, inget långt tankstreck i sv.json/content/src/georef, inget `private/` i `git ls-files`. Inga filer ändrade.

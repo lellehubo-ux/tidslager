@@ -26,7 +26,7 @@ function fullKind(url) {
  * @param {import('../../docs/types').RawPost} post
  * @param {{ probe?: Record<string, { bytes?: number, contentType?: string, status?: number }> }} [options]
  */
-export function toItem(post, { probe = {}, zoomIds = new Set() } = {}) {
+export function toItem(post, { probe = {}, zoomIds = new Set(), mapPins = {} } = {}) {
   const full = safeUrl(post.huvudfil);
   const probed = probe[post.id];
   const kindFromProbe = probed?.contentType
@@ -57,6 +57,8 @@ export function toItem(post, { probe = {}, zoomIds = new Set() } = {}) {
     ...(probed?.bytes ? { fullBytes: probed.bytes } : {}),
     alt: post.bild_alt,
     sourceUrl: post.url,
+    // Approximate positions from Stockholmskällan's map (scripts/fetch-mappins.mjs), maps only.
+    ...(post.typ === 'Karta' && mapPins[post.id]?.pins?.length ? { pins: mapPins[post.id].pins } : {}),
     areas: areasOf(post),
     streets: [...streetsOf(post).keys()],
     blocks: post.plats_kvarter ?? [],

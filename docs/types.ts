@@ -55,6 +55,7 @@ export interface Item {
   fullDead?: boolean;          // probe answered something other than 200: no "open original", no zoom image
   alt: string;
   sourceUrl: string;
+  pins?: { lat: number; lon: number }[]; // maps only: Stockholmskällan's own geotags (getmappin, EPSG:3011 -> WGS84), approximate
   areas: string[];             // area ids, e.g. 'gamla-stan'
   streets: string[];           // street slugs, whole-word matches only
   blocks: string[];            // kvarter
@@ -108,6 +109,29 @@ export type StreetList = PagedList & { slug: string; name: string; count: number
 export interface Area { id: string; name: string; pattern: string; itemIds: number[] }
 
 export interface StreetIndexEntry { slug: string; name: string; count: number; aliasOf?: string }
+
+// ---- Georeferencing (public/data/georef/, step 9, GRIND 7 path B1) ----
+
+// georef/index.json: maps that have control points, in the order the picker shows them.
+export interface GeorefIndexEntry { mapId: number; pointCount: number } // title, year etc. come from kartor.json
+
+// georef/<mapId>.json. Pixels are in the zoom image (data/zoom/<mapId>.jpg); the transform is fitted
+// on the device from the points (src/georef), so accuracy is always computed, never stored.
+export interface GeorefFile {
+  mapId: number;
+  image: { width: number; height: number };
+  method?: 'helmert' | 'affine' | 'polynomial'; // omitted = automatic by point count
+  points: GeorefPoint[];
+  updated: string;             // YYYY-MM-DD
+}
+
+export interface GeorefPoint {
+  name: string;                // landmark as it appears in both the map and today, e.g. "Katarina kyrka"
+  px: number; py: number;
+  lat: number; lon: number;
+  source: string;              // where lat/lon come from, e.g. "OSM way/37079169"; never the city's map layers
+  mapLabel?: string;           // text on the historical map that identifies the spot, e.g. "St Catharina Kyrka"
+}
 
 // ---- Curated content (content/) ----
 

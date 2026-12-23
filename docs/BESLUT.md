@@ -2,6 +2,18 @@
 
 Svar vid varje GRIND, nyast överst.
 
+## 2026-12-23 – Steg 9 del 1: Kartan under fötterna och kartpunkter (tekniska val, ingen GRIND)
+- **Pilot 1855 (9736), inte 1909:** zoombilderna för 31530 (1909) och 9895 (1899) är titelblad. 1909 finns bara som 12 blad. 1855 "Vägvisare inom Stockholm" är hela staden med norr uppåt (Lelle godkände 2026-12-23).
+- **Kontrollpunkter:** 12 byggnader som fanns 1855 och finns kvar (kyrkor, Kastellet, Gamla observatoriet, Stora Blecktornet). Koordinater ur OSM via Nominatim, med OSM-id per punkt, aldrig ur stadens lager. Pixlarna är satta av Claude utifrån kartans egna etiketter (t.ex. "St Catharina Kyrka", "Castellet") i förstorade utsnitt, och kontrollerade genom att räkna fram varje punkt utan den själv. Långholmen, Klara, Sabbatsberg och Tyska kyrkan uteslöts eftersom byggnaden inte gick att peka ut säkert.
+- **Metod affin, låst i filen:** medelavvikelse 25,7 m, största 42 m (Maria Magdalena). Polynomet gav 23,3 m men kan svänga i kanterna med 12 punkter. Kartan är monterad i 20 delar på väv, och skarvarna ger en del av felet.
+- **Nålen:** ringens radie är kartans medelavvikelse och telefonens noggrannhet sammanlagt (rot ur kvadratsumman), avrundad uppåt till 5 m. Nålen behåller sin storlek vid zoom, ringen följer kartan. Positionen följs med `watchPosition` först när man trycker "Visa var jag är" och bara medan skärmen är öppen, och hamnar aldrig i rutt, lagring, logg eller nätanrop.
+- **Verktyget `#/georef/<id>`** finns bara på utvecklingsservern (`import.meta.env.DEV`, lazy import). Koden finns inte i bygget; bara dess strängar i sv.json (cirka 1 kB).
+- **Kartpunkter (GRIND 7 fråga 3):** `npm run fetch:mappins`, 375 anrop i 1/s, 0 fel, 361 kartor med 1 481 punkter (14 hade bara platshållaren). EPSG:3011 räknas om till WGS84 med Lantmäteriets formler (`scripts/lib/sweref.mjs`). Rådata i `data/kartpunkter.json` (gitignored, som `kartor-filer.json`), i katalogen som `pins`. Ombyggnaden av public/data ändrade inget annat än `pins`. Punkterna visas inte än (kartprickar i Mitt Stockholm är ett senare delsteg).
+- **Fable-granskning (GODKÄND MED ÄNDRINGAR), Lelles val:** Måste 1 (ringen var en ellips, nu rund, test i `pinStyle.test.ts`) och Bör 1–3 (antal kontrollpunkter i kartlistan via `MapRow note`, README för `fetch:mappins`, text i stället för vit skärm vid trasig punktfil, `fotter.badFile`) genomförda. Bör 4 genomförd efter svaret på fråga 1. Kan vänta 1–6 ligger kvar.
+- **Fables fråga 1, kartprickar:** visas med texten "Stockholmskällans markering, ungefär här" och länk till kartans post (SPEC §5).
+- **Fables fråga 2, ringen:** som nu, ett typiskt fel (1 sigma), inte fördubblad.
+- **Arbetssätt från 2026-12-23 kväll:** Lelle bad om att bygga vidare i flera steg under natten utan att stanna och fråga. Vid en GRIND körs Fable, det rekommenderade alternativet väljs provisoriskt och loggas som "provisoriskt, väntar på Lelle". Ingen deploy.
+
 ## 2026-12-23 – GRIND 7, georeferering i steg 9
 - **Fråga 1, väg:** hybrid. Egen georeferering (B1) av 1909, 1855 och 1733 med kontrollpunkter på zoombilderna och `src/georef/`, licensrent (CC-BY) och offline. Stadens lager `WMS_UTBF_*` (väg A1) används först efter skriftligt medgivande, eftersom licensen förbehåller alla rättigheter. A1 byggs inte i appen före svaret.
 - **Fråga 2, brevet till dpmap@stockholm.se:** vänta. Inget brev förrän B1 visar att stadens lager behövs. Medveten avvikelse från Fables rekommendation; A1 ligger därmed vilande.

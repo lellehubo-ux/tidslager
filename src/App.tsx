@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { t } from './i18n/t';
 import { BackButton } from './nav/BackButton';
 import { BottomTabs } from './nav/BottomTabs';
@@ -11,6 +11,9 @@ import { BranchScreen } from './screens/BranchScreen';
 import { Home } from './screens/Home';
 import { ImportScreen } from './screens/ImportScreen';
 import { ModeScreen } from './screens/ModeScreen';
+
+// Loaded only on the dev server; the build drops it because import.meta.env.DEV is false there.
+const GeorefTool = import.meta.env.DEV ? lazy(() => import('./screens/georef/GeorefTool')) : null;
 
 // App shell: header row, one screen, and navigation as the profile prescribes.
 export function App() {
@@ -26,6 +29,17 @@ export function App() {
       title = t('import.title');
       screen = <ImportScreen />;
       back = '/';
+      break;
+    case 'georefTool':
+      title = t('georefTool.title');
+      back = '/';
+      if (GeorefTool) {
+        screen = (
+          <Suspense fallback={<p role="status">{t('data.loading')}</p>}>
+            <GeorefTool mapId={resolved.mapId} />
+          </Suspense>
+        );
+      }
       break;
     case 'branch':
       mode = resolved.mode;

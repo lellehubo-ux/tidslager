@@ -19,13 +19,13 @@ function bySort(a, b) {
  * @param {import('../../docs/types').RawPost[]} posts
  * @param {{ probe?: Record<string, object> }} [options]
  */
-export function buildCatalogue(posts, { probe = {}, zoomIds = new Set() } = {}) {
+export function buildCatalogue(posts, { probe = {}, zoomIds = new Set(), mapPins = {} } = {}) {
   const items = [];
   const nameVotes = new Map(); // slug -> Map(name -> count)
   const streetPosts = new Map(); // slug -> post count (all types)
 
   for (const post of posts) {
-    const item = toItem(post, { probe, zoomIds });
+    const item = toItem(post, { probe, zoomIds, mapPins });
     items.push({ post, item });
     for (const [slug, name] of streetsOf(post)) {
       streetPosts.set(slug, (streetPosts.get(slug) ?? 0) + 1);

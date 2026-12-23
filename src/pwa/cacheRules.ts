@@ -19,4 +19,6 @@ export const PRECACHED_CATALOGUE = [
   'data/gator/index.json',
   // Dagens tidsresa is the start screen, so its ~30 small files must work offline (SPEC §6).
   'data/dagens/*.json',
+  // Kartan under fötterna is used outdoors, often with poor coverage: the control points are a few kB.
+  'data/georef/*.json',
 ];

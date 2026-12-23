@@ -60,6 +60,12 @@ describe('toItem', () => {
     expect(toItem(raw, { zoomIds: new Set([1]) }).zoom).toBeUndefined();
     expect(toItem({ ...raw, typ: 'Foto' }, { zoomIds: new Set([27670]) }).zoom).toBeUndefined();
   });
+  it('carries map pins only for maps that have real ones', () => {
+    const pins = { 27670: { status: 200, pins: [{ lat: 59.32, lon: 18.07 }] }, 2: { status: 200, pins: [] } };
+    expect(toItem(raw, { mapPins: pins }).pins).toEqual([{ lat: 59.32, lon: 18.07 }]);
+    expect(toItem({ ...raw, id: 2 }, { mapPins: pins }).pins).toBeUndefined();
+    expect(toItem({ ...raw, typ: 'Foto' }, { mapPins: pins }).pins).toBeUndefined();
+  });
   it('uses the probed content type for a live file', () => {
     const item = toItem(raw, { probe: { 27670: { status: 200, contentType: 'image/jpeg', bytes: 5 } } });
     expect(item).toMatchObject({ fullKind: 'image', fullBytes: 5 });

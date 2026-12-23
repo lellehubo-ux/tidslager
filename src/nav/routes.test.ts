@@ -29,6 +29,12 @@ describe('routes', () => {
 });
 
 describe('resolveScreen', () => {
+  it('resolves the control point tool on the dev server, and only with a map id', () => {
+    // Vitest runs with import.meta.env.DEV true; production builds never reach this branch.
+    expect(resolveScreen(standard as Profile, ['georef', '9736'])).toEqual({ kind: 'georefTool', mapId: '9736' });
+    expect(resolveScreen(standard as Profile, ['georef'])).toEqual({ kind: 'home' });
+  });
+
   it('resolves the hidden import page before the mode lookup, in both profiles', () => {
     expect(resolveScreen(enkel as Profile, ['import'])).toEqual({ kind: 'import' });
     expect(resolveScreen(standard as Profile, ['import'])).toEqual({ kind: 'import' });

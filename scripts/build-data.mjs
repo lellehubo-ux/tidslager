@@ -11,6 +11,7 @@ import { writeJson, writePaged } from './lib/write-json.mjs';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const rawPath = join(root, 'data/raw/poster.jsonl');
 const probePath = join(root, 'data/kartor-filer.json');
+const mapPinsPath = join(root, 'data/kartpunkter.json');
 const outDir = join(root, 'public/data');
 
 function readPosts() {
@@ -28,6 +29,12 @@ function readPosts() {
 function readProbe() {
   if (!existsSync(probePath)) return {};
   return JSON.parse(readFileSync(probePath, 'utf8'));
+}
+
+/** Map pins from scripts/fetch-mappins.mjs; without the file the catalogue simply has no pins. */
+function readMapPins() {
+  if (!existsSync(mapPinsPath)) return {};
+  return JSON.parse(readFileSync(mapPinsPath, 'utf8'));
 }
 
 /** Ids of maps that have a rendered zoom image in data/zoom/ (step 1b). */
@@ -67,7 +74,8 @@ function main() {
   const posts = readPosts();
   const probe = readProbe();
   const zoomIds = readZoomIds();
-  const catalogue = buildCatalogue(posts, { probe, zoomIds });
+  const mapPins = readMapPins();
+  const catalogue = buildCatalogue(posts, { probe, zoomIds, mapPins });
   catalogue.probe = probe;
   clean();
 
@@ -77,7 +85,7 @@ function main() {
 
   const storyIds = readStoryItemIds();
   for (const post of posts.filter((p) => storyIds.has(p.id))) {
-    writeJson(join(outDir, 'dagens', `${post.id}.json`), toDetail(post, toItem(post, { probe, zoomIds })));
+    writeJson(join(outDir, 'dagens', `${post.id}.json`), toDetail(post, toItem(post, { probe, zoomIds, mapPins })));
   }
   storyIds.forEach((id) => {
     if (!existsSync(join(outDir, 'dagens', `${id}.json`))) throw new Error(`Story item ${id} is not in poster.jsonl`);

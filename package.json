@@ -21,7 +21,8 @@
     "kurera": "node scripts/kurera.mjs",
     "kurera:kontroll": "node scripts/kurera-kontroll.mjs content/dagens content/dagens-utkast",
     "slakt": "node scripts/slakt-filter.mjs",
-    "a3": "node scripts/a3-tryck.mjs"
+    "a3": "node scripts/a3-tryck.mjs",
+    "fetch:mappins": "node scripts/fetch-mappins.mjs"
   },
   "dependencies": {
     "@fontsource-variable/jost": "^5.3.0",
