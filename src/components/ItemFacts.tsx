@@ -1,6 +1,7 @@
 import { fileInfo, isTooLarge } from '../arkivet/fileInfo';
 import { t } from '../i18n/t';
 import { profile } from '../profile';
+import { SaveButton } from '../saved/SaveButton';
 import type { ListItem } from '../types';
 
 type FactsItem = ListItem & { citation?: string; rights?: string };
@@ -39,6 +40,7 @@ export function ItemFacts({ item }: { item: FactsItem }) {
       </p>
       {/* Photos in the area and street files often have full === thumb and no known size: the button would only
           reopen the image already shown, so it is left out. Maps keep it (they carry fullBytes and show a zoom image). */}
+      <SaveButton item={item} />
       {item.fullDead ? (
         <p className="meta">{t('original.missing')}</p>
       ) : isTooLarge(item, profile.maxOriginalBytes) ? (

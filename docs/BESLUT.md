@@ -2,6 +2,9 @@
 
 Svar vid varje GRIND, nyast överst.
 
+## 2026-12-23 natt – Sparat (tolkning, provisoriskt, väntar på Lelle)
+- Tolkning: bokmärken. "Spara" under varje karta och bild i standard, listan under Mitt Stockholm › Sparat, nyast först, öppnar posten i den vy den sparades från. Bara localStorage i den här webbläsaren: ingen synk, ingen export. Enkel har inte grenen och visar ingen knapp (profilens `modes`, inte profil-id).
+
 ## 2026-12-23 natt – På väg förbi (tolkning, provisoriskt, väntar på Lelle)
 - SPEC beskriver inte grenen. Tolkning: kartor vars markering i Stockholmskällan (`pins`) ligger nära där man går, uppdaterat medan man rör sig. 250 m, annars 1 000 m, högst 30. Kartan öppnas i grenen (`pa-vag-forbi/<id>`), så Tillbaka leder till listan. Lätt att ändra om Lelle menade något annat.
 

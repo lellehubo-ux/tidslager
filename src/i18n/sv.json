@@ -217,5 +217,10 @@
   "forbi.count.one": "En karta är markerad inom {metres} meter.",
   "forbi.wider": "Inga kartor är markerade inom {near} meter. Här är kartor inom {far} meter.",
   "forbi.none": "Inga kartor är markerade inom {metres} meter.",
-  "forbi.distance": "Stockholmskällans markering, ungefär {metres} m härifrån"
+  "forbi.distance": "Stockholmskällans markering, ungefär {metres} m härifrån",
+  "saved.save": "Spara",
+  "saved.remove": "Sparad. Ta bort ur Sparat",
+  "saved.intro": "Kartor och bilder du har sparat. Listan finns bara i den här webbläsaren.",
+  "saved.empty": "Du har inte sparat något än. Tryck Spara under en karta eller bild.",
+  "saved.removeRow": "Ta bort"
 }

@@ -613,3 +613,17 @@ section + section {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
+
+/* Sparat */
+.save-button {
+  margin: 0 0.5rem 0.5rem 0;
+}
+
+.save-button[aria-pressed='true'] {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.saved-remove {
+  margin: 0.25rem 0 0.75rem;
+}

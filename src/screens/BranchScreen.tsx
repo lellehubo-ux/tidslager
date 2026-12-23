@@ -12,6 +12,7 @@ import { PaVagForbi } from './har/PaVagForbi';
 import { Tona } from './tona/Tona';
 import { MinaGator } from './mitt/MinaGator';
 import { Slakten } from './mitt/Slakten';
+import { Sparat } from './mitt/Sparat';
 import { AreaPicker, DecadeList, isKnownArea } from './tidslinje/Tidslinje';
 
 // Picks the screen for a branch. `rest` is what follows the branch in the route, e.g. a map id or a maker slug.
@@ -47,6 +48,8 @@ export function BranchScreen({ branch, rest }: { branch: BranchId; rest: string[
       return <MinaGator rest={rest} />;
     case 'slakten':
       return <Slakten rest={rest} />;
+    case 'sparat':
+      return <Sparat />;
     default:
       return <BranchPlaceholder />;
   }
