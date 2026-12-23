@@ -144,6 +144,17 @@ export interface DailyStory {
   areas?: string[];
 }
 
+// content/forsvunnet/ (approved) and content/forsvunnet-utkast/ (drafts, dev server only): Försvunnet Stockholm.
+export interface VanishedPlace {
+  id: string;
+  title: string;               // the place, e.g. "Fatburssjön"
+  itemIds: number[];           // pictures and maps of it; facts in `text` come only from these posts
+  text: string;                // 2–4 sentences
+  sourceUrls: string[];        // the posts' urls, same order as itemIds
+  approved: boolean;           // Lelle approves before it is shown
+  onMap?: { mapId: number; px: number; py: number; mapLabel: string }; // where the place is drawn on a georeferenced map, by its own label
+}
+
 export interface MakerText {
   slug: string;                // MapMaker.slug
   text: string;                // facts only from posts and temasidor

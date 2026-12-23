@@ -32,7 +32,8 @@ Varje gren är en egen route och en egen mapp i `src/modes/<läge>/<gren>/`. En 
 - **På väg förbi (bara standard, steg 9):** "Visa kartor härifrån" följer positionen och listar kartor vars `pins` ligger inom 250 m (annars 1 000 m), närmast först, högst 30, med texten "Stockholmskällans markering, ungefär N m härifrån". Inga nätanrop: punkterna ligger i `kartor.json`. Senaste positionen hålls bara i minnet så att Tillbaka från en karta visar samma lista.
 - **Sparat (bara standard):** knappen "Spara" under en karta eller bild (i `ItemFacts`, visas bara när profilen har grenen `sparat`). Listan ligger i webbläsarens localStorage (`tidslager.sparat`: id, titel, år, miniatyr och rutten den sparades från), synkas inte och skickas aldrig.
 - **Utskrift (bara standard, `features.print`):** samma lista som Kartboken, sedan en utskriftsvy med zoombilden och källraden (titel, år, upphov, institution, objekt-ID, licens, länk till posten). A4 eller A3, stående eller liggande efter kartans form (`@page` sätts bara på den skärmen). Stora tryck ur huvudfilen görs med `npm run a3`.
-- **Kartdetektiven, Promenader, Försvunnet, Minnen:** efter jul, se BYGGSEKVENS.
+- **Försvunnet Stockholm (bara standard):** platser som inte finns kvar, en fil per plats i `content/forsvunnet/` (godkänd) eller `content/forsvunnet-utkast/` (bara utvecklingsservern), typ `VanishedPlace`. Text på 2–4 meningar bara ur de angivna posternas fält, kontrolleras med `npm run forsvunnet:kontroll`. Varje post visas med bild och alla källfält. När platsen står utskriven på en inpassad karta får den en nål där kartans egen etikett står (`onMap.mapLabel`). Godkännande: flytta filen till `content/forsvunnet/` och sätt `approved: true`.
+- **Kartdetektiven, Promenader, Minnen:** efter jul, se BYGGSEKVENS.
 
 ## 4. Design
 

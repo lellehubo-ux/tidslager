@@ -40,34 +40,49 @@ function properWords(text) {
 }
 
 /**
+ * The checks every curated text shares: no long dash, 2–4 sentences, and every number and proper-looking word
+ * found in the source text (lower-cased fields of one or more posts).
+ * @param {string} text
+ * @param {string} source
+ * @returns {string[]}
+ */
+export function checkText(text, source) {
+  const problems = [];
+  if (text.includes('—')) problems.push('långt tankstreck (—) i texten');
+  const count = sentencesOf(text).length;
+  if (count < MIN_SENTENCES || count > MAX_SENTENCES) problems.push(`${count} meningar (ska vara ${MIN_SENTENCES}–${MAX_SENTENCES})`);
+
+  for (const number of new Set(text.match(/\d+/g) ?? [])) {
+    if (!source.includes(number)) problems.push(`talet ${number} finns inte i postens fält`);
+  }
+  // A count written in letters ("tre trappor") passes when the post has the same word or the digits ("3 trappor").
+  const words = text.toLowerCase().match(/\p{L}+/gu) ?? [];
+  for (const word of new Set(words.filter((w) => Object.hasOwn(NUMBER_WORDS, w)))) {
+    if (!hasWhole(source, word) && !hasWhole(source, String(NUMBER_WORDS[word]))) {
+      problems.push(`talet "${word}" finns inte i postens fält`);
+    }
+  }
+  for (const word of new Set(properWords(text))) {
+    const stem = word.toLowerCase().slice(0, STEM_LENGTH);
+    if (!source.includes(stem)) problems.push(`ordet "${word}" finns inte i postens fält`);
+  }
+  return problems;
+}
+
+/** Lower-cased text of all fields a curated text may draw facts from, for one or more posts. */
+export function sourceTextOf(posts) {
+  return posts.map(sourceText).join(' ');
+}
+
+/**
  * @param {{ id: string, itemId: number, text: string, sourceUrls: string[] }} story
  * @param {object | undefined} post raw post with `story.itemId`
  * @returns {string[]} problems, empty when the story passes
  */
 export function checkStory(story, post) {
   if (!post) return [`itemId ${story.itemId} finns inte i råfilen`];
-  const problems = [];
-  const source = sourceText(post);
-
-  if (story.text.includes('—')) problems.push('långt tankstreck (—) i texten');
-  const count = sentencesOf(story.text).length;
-  if (count < MIN_SENTENCES || count > MAX_SENTENCES) problems.push(`${count} meningar (ska vara ${MIN_SENTENCES}–${MAX_SENTENCES})`);
+  const problems = checkText(story.text, sourceText(post));
   if (story.sourceUrls.length !== 1 || story.sourceUrls[0] !== post.url) problems.push(`sourceUrls ska vara [${post.url}]`);
   if (story.approved !== false && story.approved !== true) problems.push('approved saknas');
-
-  for (const number of new Set(story.text.match(/\d+/g) ?? [])) {
-    if (!source.includes(number)) problems.push(`talet ${number} finns inte i postens fält`);
-  }
-  // A count written in letters ("tre trappor") passes when the post has the same word or the digits ("3 trappor").
-  const words = story.text.toLowerCase().match(/\p{L}+/gu) ?? [];
-  for (const word of new Set(words.filter((w) => Object.hasOwn(NUMBER_WORDS, w)))) {
-    if (!hasWhole(source, word) && !hasWhole(source, String(NUMBER_WORDS[word]))) {
-      problems.push(`talet "${word}" finns inte i postens fält`);
-    }
-  }
-  for (const word of new Set(properWords(story.text))) {
-    const stem = word.toLowerCase().slice(0, STEM_LENGTH);
-    if (!source.includes(stem)) problems.push(`ordet "${word}" finns inte i postens fält`);
-  }
   return problems;
 }

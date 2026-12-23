@@ -230,5 +230,10 @@
   "print.loading": "Hämtar kartan",
   "print.hint": "Välj skrivare eller Spara som PDF i utskriftsrutan. Utskriften görs från zoombilden, cirka 3 000 pixlar.",
   "print.noImage": "Den här kartan har ingen zoombild att skriva ut.",
-  "print.from": "Utskrift från Tidslager. Bilden kommer från Stockholmskällan."
+  "print.from": "Utskrift från Tidslager. Bilden kommer från Stockholmskällan.",
+  "forsvunnet.intro": "Platser i Stockholm som inte finns kvar: sjöar som fyllts igen, hus som rivits och broar som ersatts. Texterna bygger bara på Stockholmskällans egna beskrivningar.",
+  "forsvunnet.empty": "Det finns inga godkända platser ännu.",
+  "forsvunnet.notFound": "Platsen finns inte.",
+  "forsvunnet.onMap": "På kartan {title}",
+  "forsvunnet.mapLabel": "Nålen sitter där kartan skriver \"{label}\"."
 }

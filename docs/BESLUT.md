@@ -2,6 +2,11 @@
 
 Svar vid varje GRIND, nyast överst.
 
+## 2026-12-23 natt – Försvunnet Stockholm (tolkning och utkast, väntar på Lelle)
+- Tolkning: platser som inte finns kvar, berättade med Stockholmskällans egna texter, med nål på en inpassad karta när kartan själv namnger platsen. Kandidater söktes i råfilen med ett skript (ord som "revs", "fylldes igen", "brann ner"), 246 träffar.
+- **9 utkast** i `content/forsvunnet-utkast/` (`approved: false`, syns bara på utvecklingsservern, inte i bygget): Fatburssjön och Eldkvarn med nål på 1855-kartan ("Fatburs Sjön", "Eldqvarn"), samt Gamla Operan, Gamla Katarinahissen, Träsket, Barnhuset vid Drottninggatan, Tullhuset vid Hornstull, Klarakvarteren och Gamla Kungsholmsbron utan nål (kartan namnger dem inte, eller de saknas på kartan). `npm run forsvunnet:kontroll`: 9 platser, 0 problem. Klarakvarterens bild är CC-BY-NC-ND (tillåtet i v1).
+- Faktakontrollen är bruten ut ur `story-check.mjs` (`checkText`, `sourceTextOf`) så att den kan köras mot flera poster. Detaljfilerna för platsernas poster skrivs till `public/data/dagens/<id>.json` som för Dagens.
+
 ## 2026-12-23 natt – Utskrift i appen (tolkning, provisoriskt, väntar på Lelle)
 - Tolkning: utskrift av zoombilden (cirka 3 000 px) med full källrad, A4 eller A3, riktning efter kartans form. Provat med Chromes PDF-utskrift: en A3-sida, kartan fyller bredden, rubrikrad och flikar dolda. För stora tryck finns `npm run a3` ur huvudfilen.
 

@@ -1,0 +1,20 @@
+{
+  "id": "fatburen",
+  "title": "Fatburssjön",
+  "itemIds": [
+    7445,
+    16480
+  ],
+  "text": "Sjön Fatburen låg ungefär där Fatbursparken och Södermalmsallén ligger idag. Den fylldes igen i slutet av 1850-talet, i samband med att järnvägsområdet vid Södra bangården började anläggas. Väderkvarnen Fatburan revs cirka 1892, men namnet lever kvar i Fatburs Kvarngata.",
+  "sourceUrls": [
+    "https://stockholmskallan.stockholm.se/post/7445",
+    "https://stockholmskallan.stockholm.se/post/16480"
+  ],
+  "approved": false,
+  "onMap": {
+    "mapId": 9736,
+    "px": 1499,
+    "py": 2359,
+    "mapLabel": "Fatburs Sjön"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "eldkvarn",
+  "title": "Eldkvarn",
+  "itemIds": [
+    4553
+  ],
+  "text": "Eldkvarn var en ångdriven kvarn. Den brann ner den 31 oktober 1878. På tomten ligger idag Stadshuset.",
+  "sourceUrls": [
+    "https://stockholmskallan.stockholm.se/post/4553"
+  ],
+  "approved": false,
+  "onMap": {
+    "mapId": 9736,
+    "px": 947,
+    "py": 1573,
+    "mapLabel": "Eldqvarn"
+  }
+}
