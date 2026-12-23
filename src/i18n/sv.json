@@ -200,5 +200,14 @@
   "georefTool.copy": "Kopiera JSON",
   "georefTool.copied": "Kopierat.",
   "georefTool.residual": "{metres} m",
-  "fotter.badFile": "Kartan går inte att visa just nu. Kontrollpunkterna för den här kartan är felaktiga."
+  "fotter.badFile": "Kartan går inte att visa just nu. Kontrollpunkterna för den här kartan är felaktiga.",
+  "tona.intro": "Två gamla kartor över samma plats, inpassade mot varandra. Dra reglaget för att tona från den ena till den andra.",
+  "tona.choose": "Välj kartor",
+  "tona.pair": "{a} och {b}",
+  "tona.empty": "Det finns inga inpassade kartor som täcker samma plats ännu.",
+  "tona.notFound": "Kartparet finns inte.",
+  "tona.slider": "Tona mellan {a} och {b}",
+  "tona.only": "Visa bara {year}",
+  "tona.accuracy": "Kartorna är inpassade med en medelavvikelse på ungefär {a} och {b} meter, så gator kan glida isär något där de möts.",
+  "tona.sources": "Kartorna"
 }

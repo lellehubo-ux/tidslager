@@ -2,6 +2,11 @@
 
 Svar vid varje GRIND, nyast överst.
 
+## 2026-12-23 natt – Steg 9 del 2: 1909-bladet och Tona mellan åren (tekniska val, ingen GRIND)
+- **1909 "Staden inom broarna" (31557)** inpassad med 12 punkter: kyrkor, Riddarhuset, Börshuset och fem statyer som stod där 1909 (Gustav III 1808, Obelisken 1799, Birger Jarl 1854, Gustav Vasa på Riddarhustorget, Gustav II Adolf). Karl XIV Johan utesluten eftersom statyn är flyttad under Slussenbygget, Sankt Göran på Köpmantorget eftersom kopian kom 1912. Affin, medelavvikelse 5,0 m, största 9,8 m (Börshuset, stor byggnad). Kartan har norr åt vänster.
+- **1733 (8560) väntar:** i 3000 px är kyrkorna bokstäver ur en teckenförklaring och går inte att peka ut säkert. Bladen 31581–31592 har högre upplösning men är tolv separata kartor.
+- **Tona:** botten är kartan med minst meter per pixel (mest detalj), alltså 1909-bladet, och 1855 läggs ovanpå. Reglaget går alltid från äldre till nyare karta, oavsett vilken som är botten. Båda kartornas källfält visas.
+
 ## 2026-12-23 – Steg 9 del 1: Kartan under fötterna och kartpunkter (tekniska val, ingen GRIND)
 - **Pilot 1855 (9736), inte 1909:** zoombilderna för 31530 (1909) och 9895 (1899) är titelblad. 1909 finns bara som 12 blad. 1855 "Vägvisare inom Stockholm" är hela staden med norr uppåt (Lelle godkände 2026-12-23).
 - **Kontrollpunkter:** 12 byggnader som fanns 1855 och finns kvar (kyrkor, Kastellet, Gamla observatoriet, Stora Blecktornet). Koordinater ur OSM via Nominatim, med OSM-id per punkt, aldrig ur stadens lager. Pixlarna är satta av Claude utifrån kartans egna etiketter (t.ex. "St Catharina Kyrka", "Castellet") i förstorade utsnitt, och kontrollerade genom att räkna fram varje punkt utan den själv. Långholmen, Klara, Sabbatsberg och Tyska kyrkan uteslöts eftersom byggnaden inte gick att peka ut säkert.

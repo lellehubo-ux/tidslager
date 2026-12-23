@@ -1,0 +1,20 @@
+{
+  "mapId": 31557,
+  "image": { "width": 2355, "height": 3000 },
+  "method": "affine",
+  "points": [
+    { "name": "Storkyrkan", "px": 1072, "py": 1337, "lat": 59.32576, "lon": 18.07039, "source": "OSM way/8049504", "mapLabel": "St Nikolai Kyrka" },
+    { "name": "Finska kyrkan", "px": 1097, "py": 1092, "lat": 59.325672, "lon": 18.072327, "source": "OSM way/108375145", "mapLabel": "Finska Kyrkan" },
+    { "name": "Tyska kyrkan", "px": 1502, "py": 1189, "lat": 59.324116, "lon": 18.071693, "source": "OSM way/8049509", "mapLabel": "St Gertruds Kyrka" },
+    { "name": "Riddarholmskyrkan", "px": 1337, "py": 2107, "lat": 59.324681, "lon": 18.064599, "source": "OSM way/23841420", "mapLabel": "Riddarholms-kyrkan" },
+    { "name": "Riddarhuset", "px": 1022, "py": 1965, "lat": 59.32595, "lon": 18.065779, "source": "OSM way/8049544", "mapLabel": "Riddarhuset" },
+    { "name": "Börshuset", "px": 1177, "py": 1310, "lat": 59.325336, "lon": 18.070867, "source": "OSM relation/255059", "mapLabel": "Rådstugan Börsen" },
+    { "name": "Obelisken", "px": 1036, "py": 1197, "lat": 59.325867, "lon": 18.071506, "source": "OSM node/300162703" },
+    { "name": "Gustav Vasas staty", "px": 1090, "py": 1907, "lat": 59.325728, "lon": 18.066041, "source": "OSM node/5086742621" },
+    { "name": "Birger Jarls staty", "px": 1229, "py": 2207, "lat": 59.325107, "lon": 18.063855, "source": "OSM node/410645926", "mapLabel": "Birger Jarls torg" },
+    { "name": "Gustav III:s staty", "px": 812, "py": 737, "lat": 59.326734, "lon": 18.074966, "source": "OSM node/60191130", "mapLabel": "Gustaf III:s staty" },
+    { "name": "Gustav II Adolfs staty", "px": 148, "py": 1558, "lat": 59.329321, "lon": 18.068734, "source": "OSM way/1275232253", "mapLabel": "Gustaf Adolfs torg" },
+    { "name": "Axel Oxenstiernas staty", "px": 952, "py": 2019, "lat": 59.326191, "lon": 18.065301, "source": "OSM node/6570360013" }
+  ],
+  "updated": "2026-12-23"
+}
