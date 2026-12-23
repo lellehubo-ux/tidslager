@@ -37,11 +37,13 @@ export function ItemFacts({ item }: { item: FactsItem }) {
           {t('home.dagens.openSource')}
         </a>
       </p>
+      {/* Photos in the area and street files often have full === thumb and no known size: the button would only
+          reopen the image already shown, so it is left out. Maps keep it (they carry fullBytes and show a zoom image). */}
       {item.fullDead ? (
         <p className="meta">{t('original.missing')}</p>
       ) : isTooLarge(item, profile.maxOriginalBytes) ? (
         <p className="meta">{t('original.tooLarge', { info: fileInfo(item) })}</p>
-      ) : (
+      ) : item.full === item.thumb && item.fullBytes === undefined ? null : (
         <a className="action-button original-link" href={item.full} target={newTab} rel="noreferrer">
           {t('original.open', { info: fileInfo(item) })}
         </a>

@@ -13,6 +13,8 @@ export default defineConfig(({ mode }) => {
   const profileId = resolveProfileId(mode);
   const profilePath = fileURLToPath(new URL(`./profiles/${profileId}.json`, import.meta.url));
   const profile = JSON.parse(readFileSync(profilePath, 'utf8')) as { appName: string; description: string; icon: string };
+  // Manifest colours come from the theme tokens, so the paper colour lives in one place.
+  const tokens = JSON.parse(readFileSync(new URL('./src/theme/tokens.json', import.meta.url), 'utf8')) as { light: { paper: string } };
 
   return {
     // Relative base: the app is served from a repo sub-path on GitHub Pages and uses hash routes.
@@ -33,6 +35,8 @@ export default defineConfig(({ mode }) => {
       },
       VitePWA({
         registerType: 'autoUpdate',
+        // The glob below already precaches the root icons; adding the manifest icons again listed them twice.
+        includeManifestIcons: false,
         manifest: {
           id: profileId,
           name: profile.appName,
@@ -41,8 +45,8 @@ export default defineConfig(({ mode }) => {
           lang: 'sv',
           start_url: '.',
           display: 'standalone',
-          background_color: '#f6f1e7',
-          theme_color: '#f6f1e7',
+          background_color: tokens.light.paper,
+          theme_color: tokens.light.paper,
           icons: [
             { src: `${profile.icon}.svg`, sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
             { src: `${profile.icon}-192.png`, sizes: '192x192', type: 'image/png', purpose: 'any' },

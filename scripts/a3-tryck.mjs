@@ -122,7 +122,10 @@ async function main() {
   const textWidth = w - 2 * MARGIN;
 
   // Caption, bottom up: source link, catalogue fields, title with year.
-  const titleLines = wrap(`${map.title} ${map.year?.label ?? ''}`.trim(), bold, 13, textWidth);
+  // Many titles already end with the year ("... 1850"); do not repeat it.
+  const yearLabel = map.year?.label ?? '';
+  const title = yearLabel && !map.title.trim().endsWith(yearLabel) ? `${map.title} ${yearLabel}` : map.title;
+  const titleLines = wrap(title.trim(), bold, 13, textWidth);
   const facts = [map.creator, map.institution, map.objectId, map.licence].filter(Boolean).join(' · ');
   const factLines = wrap(facts, regular, 9, textWidth);
   const lines = [

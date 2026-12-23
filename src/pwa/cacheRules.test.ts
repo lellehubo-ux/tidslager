@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ZOOM_BASE_URL, zoomUrl } from '../config';
 import { CATALOGUE_PATTERN, SOURCE_IMAGE_PATTERN, ZOOM_IMAGE_PATTERN } from './cacheRules';
 
 describe('SOURCE_IMAGE_PATTERN', () => {
@@ -35,5 +36,11 @@ describe('ZOOM_IMAGE_PATTERN', () => {
   it('matches only the zoom repo', () => {
     expect(ZOOM_IMAGE_PATTERN.test('https://lellehubo-ux.github.io/tidslager-zoom/92.jpg')).toBe(true);
     expect(ZOOM_IMAGE_PATTERN.test('https://lellehubo-ux.github.io/other-repo/x.jpg')).toBe(false);
+  });
+
+  // The host lives in two places (config.ts and cacheRules.ts); this locks them together.
+  it('matches urls built from ZOOM_BASE_URL', () => {
+    expect(ZOOM_IMAGE_PATTERN.test(zoomUrl('92.jpg'))).toBe(true);
+    expect(ZOOM_IMAGE_PATTERN.test(ZOOM_BASE_URL)).toBe(true);
   });
 });

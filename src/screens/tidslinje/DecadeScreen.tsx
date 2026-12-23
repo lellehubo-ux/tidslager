@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { PagedRows } from '../../components/PagedRows';
 import { LoadState } from '../../data/LoadState';
 import { useJson } from '../../data/useJson';
@@ -27,12 +27,19 @@ function DecadeBody({ index, area, decade }: { index: AreaIndex; area: string; d
   const memoryKey = base.slice(1);
   const [rows, setRowsState] = useState(() => rowsToShow(recalled(memoryKey).rows, entry?.count ?? 0));
   useRestoreScroll(memoryKey);
+  // The last "Visa fler" unmounts its own button; focus then moves to the status line instead of falling to body.
+  const allShown = useRef<HTMLParagraphElement>(null);
+  const [focusAllShown, setFocusAllShown] = useState(false);
+  useEffect(() => {
+    if (focusAllShown) allShown.current?.focus();
+  }, [focusAllShown]);
 
   if (!entry) return <p>{t('tidslinje.notFound')}</p>;
   const showMore = () => {
     const next = rowsToShow(rows + ROWS_PER_STEP, entry.count);
     remember(memoryKey, { rows: next });
     setRowsState(next);
+    if (next >= entry.count) setFocusAllShown(true);
   };
 
   return (
@@ -45,6 +52,11 @@ function DecadeBody({ index, area, decade }: { index: AreaIndex; area: string; d
         <button type="button" className="action-button" onClick={showMore}>
           {t('tidslinje.more', { count: entry.count - rows })}
         </button>
+      )}
+      {rows >= entry.count && entry.count > ROWS_PER_STEP && (
+        <p ref={allShown} tabIndex={-1} role="status" className="meta">
+          {t('tidslinje.all', { count: entry.count })}
+        </p>
       )}
       <DecadeNav index={index} area={area} decade={decade} />
     </div>

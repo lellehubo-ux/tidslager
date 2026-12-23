@@ -34,6 +34,22 @@ describe('checkStory', () => {
     );
   });
 
+  it('flags a number written in letters that is not in the post', () => {
+    const problems = checkStory({ ...story, text: 'Efter branden ritades tre kartor. Den gäller Norrmalm.' }, post);
+    expect(problems).toContain('talet "tre" finns inte i postens fält');
+  });
+
+  it('accepts a number in letters when the post has the word or the digits', () => {
+    const text = 'Efter branden ritades tre kartor. Den gäller Norrmalm och tolv kvarter.';
+    expect(checkStory({ ...story, text }, { ...post, beskrivning: `${post.beskrivning} Tre kartor, 12 kvarter.` })).toEqual([]);
+  });
+
+  it('does not count digits inside a longer number', () => {
+    // "1731" contains no whole 3, so "tre" must still be flagged.
+    const problems = checkStory({ ...story, text: 'Efter branden ritades tre kartor. Den gäller Norrmalm.' }, { ...post, beskrivning: 'Klara 1731.' });
+    expect(problems).toContain('talet "tre" finns inte i postens fält');
+  });
+
   it('flags a proper name that is not in the post', () => {
     const problems = checkStory({ ...story, text: 'Efter branden ritades en karta. Den gjordes av Hårleman.' }, post);
     expect(problems).toContain('ordet "Hårleman" finns inte i postens fält');

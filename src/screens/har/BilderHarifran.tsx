@@ -121,6 +121,7 @@ function PositionFinder({ streets }: { streets: StreetIndexEntry[] }) {
         >
           {t('har.attribution.link')}
         </a>
+        {t('har.attribution.after')}
       </p>
     </section>
   );
