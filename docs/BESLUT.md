@@ -2,6 +2,9 @@
 
 Svar vid varje GRIND, nyast överst.
 
+## 2026-12-23 natt – På väg förbi (tolkning, provisoriskt, väntar på Lelle)
+- SPEC beskriver inte grenen. Tolkning: kartor vars markering i Stockholmskällan (`pins`) ligger nära där man går, uppdaterat medan man rör sig. 250 m, annars 1 000 m, högst 30. Kartan öppnas i grenen (`pa-vag-forbi/<id>`), så Tillbaka leder till listan. Lätt att ändra om Lelle menade något annat.
+
 ## 2026-12-23 natt – Steg 9 del 2: 1909-bladet och Tona mellan åren (tekniska val, ingen GRIND)
 - **1909 "Staden inom broarna" (31557)** inpassad med 12 punkter: kyrkor, Riddarhuset, Börshuset och fem statyer som stod där 1909 (Gustav III 1808, Obelisken 1799, Birger Jarl 1854, Gustav Vasa på Riddarhustorget, Gustav II Adolf). Karl XIV Johan utesluten eftersom statyn är flyttad under Slussenbygget, Sankt Göran på Köpmantorget eftersom kopian kom 1912. Affin, medelavvikelse 5,0 m, största 9,8 m (Börshuset, stor byggnad). Kartan har norr åt vänster.
 - **1733 (8560) väntar:** i 3000 px är kyrkorna bokstäver ur en teckenförklaring och går inte att peka ut säkert. Bladen 31581–31592 har högre upplösning men är tolv separata kartor.

@@ -209,5 +209,13 @@
   "tona.slider": "Tona mellan {a} och {b}",
   "tona.only": "Visa bara {year}",
   "tona.accuracy": "Kartorna är inpassade med en medelavvikelse på ungefär {a} och {b} meter, så gator kan glida isär något där de möts.",
-  "tona.sources": "Kartorna"
+  "tona.sources": "Kartorna",
+  "forbi.intro": "Kartor som Stockholmskällan har markerat nära där du går. Listan uppdateras medan du rör dig. Positionen stannar i den här enheten.",
+  "forbi.follow": "Visa kartor härifrån",
+  "forbi.stop": "Sluta följa",
+  "forbi.count": "{count} kartor är markerade inom {metres} meter.",
+  "forbi.count.one": "En karta är markerad inom {metres} meter.",
+  "forbi.wider": "Inga kartor är markerade inom {near} meter. Här är kartor inom {far} meter.",
+  "forbi.none": "Inga kartor är markerade inom {metres} meter.",
+  "forbi.distance": "Stockholmskällans markering, ungefär {metres} m härifrån"
 }
