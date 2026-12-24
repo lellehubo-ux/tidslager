@@ -6,7 +6,7 @@ Uppdaterad 2026-12-24 efter nattens agentarbete (skriven ursprungligen 2026-11-2
 
 **enkel** är fryst sedan 2026-12-15 (tagg `enkel-v1.0` = `ad71cd2`, utlagd). Buggrättningar bara på grenen `enkel-1.x`.
 
-**standard** har fått steg 9 och resten av grenarna natten 2026-12-23/24 (allt pushat till main, **inget utlagt efter `c31f011`**; senaste deploy av standard var 2026-12-23 kväll):
+**standard** har fått steg 9 och resten av grenarna natten 2026-12-23/24 (allt pushat till main, **utlagt 2026-12-24 från `c7ae066`**):
 - **Kartan under fötterna:** nål med egen position och osäkerhetsring på inpassade kartor: 1855 (26 m), 1909 översikt "Gustaf Adolfs torg" (5 m), 1909 "Staden inom broarna" (5 m). Kontrollpunkter i `public/data/georef/`, dolt verktyg `#/georef/<id>` på utvecklingsservern.
 - **Tona mellan åren:** 1855 över 1909 med reglage (två par).
 - **På väg förbi:** kartor som Stockholmskällan markerat nära där du går (`pins`, 361 kartor, hämtade med `npm run fetch:mappins`).
@@ -20,8 +20,8 @@ Uppdaterad 2026-12-24 efter nattens agentarbete (skriven ursprungligen 2026-11-2
 1. **Granska utkasten:** `content/forsvunnet-utkast/` (9) och `content/promenader-utkast/` (1). Syns bara med `npm run dev`. Godkänn genom att flytta filen till `content/forsvunnet/` respektive `content/promenader/` och sätta `approved: true`.
 2. **Provisoriska tolkningar** (överst i BESLUT.md): På väg förbi, Sparat, Utskrift, Försvunnet, Promenader, Kartdetektiven. Ändra det som inte stämmer med vad du menade.
 3. **Fables frågor** (de två översta posterna i FABLE-GRANSKNING.md): punkter utan kartetikett (Oxenstierna m.fl.), rubriken "Klarakvarteren", vart Spara leder, kartprickar i Mitt Stockholm, promenadens bilder 1681–2011, kopior i Kartdetektiven.
-4. **Minnen** är inte byggd: privat data, du väljer format (import som Släkten eller skrivas i appen).
-5. **Deploy av standard** när du vill: `.\scripts\deploy.ps1 -Only standard`, och prova på telefonen ute (Kartan under fötterna, På väg förbi, Promenader).
+4. **Minnen** är inte byggd (Lelle 2026-12-24: ok att vänta). Privat data, du väljer format när det blir aktuellt.
+5. ~~Deploy av standard~~ klart 2026-12-24 (`c7ae066`). Prova på telefonen ute: Kartan under fötterna, På väg förbi, Promenader.
 6. Brevet till staden om kartlagren väntar (GRIND 7 fråga 2).
 
 ### Kvar sedan tidigare
