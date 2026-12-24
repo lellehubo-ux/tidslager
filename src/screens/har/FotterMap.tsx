@@ -3,6 +3,8 @@ import type { ReactZoomPanPinchContentRef } from 'react-zoom-pan-pinch';
 import { ItemFacts } from '../../components/ItemFacts';
 import { PinnedMap, pinStyle } from '../../components/PinnedMap';
 import { altText } from '../../components/altText';
+import { IconLocate } from '../../components/icons';
+import { MapCaption } from '../../components/MapCaption';
 import { LoadState } from '../../data/LoadState';
 import { useJson } from '../../data/useJson';
 import { placePin } from '../../georef/pin';
@@ -10,6 +12,7 @@ import { fitTransform, type GeoTransform } from '../../georef/transform';
 import { useFollowPosition, type Following } from '../../har/useFollowPosition';
 import { t } from '../../i18n/t';
 import { profile } from '../../profile';
+import { premium } from '../../profile/look';
 import type { GeorefFile, ListItem } from '../../types';
 
 // One georeferenced map with the user's pin. The transform is fitted here from the control points,
@@ -54,28 +57,29 @@ function PinScreen({ item, file, transform }: { item: ListItem; file: GeorefFile
   }, [shownPin]);
 
   if (!item.zoom) return <p>{t('fotter.notFound')}</p>;
-  return (
-    <article>
-      <h2>{item.title}</h2>
-      {canLocate ? (
-        <FollowControls following={following} start={start} stop={stop} pin={pin} />
-      ) : (
-        <p>{t('fotter.noGeolocation')}</p>
+  const { width, height } = file.image;
+  const map = (
+    <PinnedMap
+      zoom={item.zoom}
+      width={width}
+      height={height}
+      alt={altText(item)}
+      wrapperRef={zoomRef}
+      caption={<MapCaption items={[item]} />}
+      // Premium look: the main action floats on the map, within reach of the thumb, also in full screen.
+      actions={premium && canLocate ? <FollowButton following={following} start={start} stop={stop} floating /> : undefined}
+    >
+      {pin?.inside && (
+        <>
+          <span className="pin-ring" style={pinStyle(pin.px, pin.py, width, height, pin.radiusPx)} />
+          <span ref={pinRef} className="pin" role="img" aria-label={t('fotter.pin')} style={pinStyle(pin.px, pin.py, width, height)} />
+        </>
       )}
-      <PinnedMap zoom={item.zoom} width={file.image.width} height={file.image.height} alt={altText(item)} wrapperRef={zoomRef}>
-        {pin?.inside && (
-          <>
-            <span className="pin-ring" style={pinStyle(pin.px, pin.py, file.image.width, file.image.height, pin.radiusPx)} />
-            <span
-              ref={pinRef}
-              className="pin"
-              role="img"
-              aria-label={t('fotter.pin')}
-              style={pinStyle(pin.px, pin.py, file.image.width, file.image.height)}
-            />
-          </>
-        )}
-      </PinnedMap>
+    </PinnedMap>
+  );
+  const status = <FollowStatus following={following} pin={pin} />;
+  const sources = (
+    <>
       <p className="meta">
         {t('fotter.method', { count: transform.pointCount, metres: Math.round(transform.rmsM) })}
         <br />
@@ -91,29 +95,62 @@ function PinScreen({ item, file, transform }: { item: ListItem; file: GeorefFile
         {t('har.attribution.after')}
       </p>
       <ItemFacts item={item} />
+    </>
+  );
+
+  if (premium) {
+    // Map first: the title, then the map with the button on it, the status right under it.
+    return (
+      <article className="map-detail">
+        <div className="map-detail-map">
+          <h2>{item.title}</h2>
+          {map}
+          {canLocate ? <div className="har-position">{status}</div> : <p>{t('fotter.noGeolocation')}</p>}
+        </div>
+        <div className="map-detail-text">{sources}</div>
+      </article>
+    );
+  }
+  return (
+    <article>
+      <h2>{item.title}</h2>
+      {canLocate ? (
+        <section className="har-position">
+          <FollowButton following={following} start={start} stop={stop} />
+          {status}
+        </section>
+      ) : (
+        <p>{t('fotter.noGeolocation')}</p>
+      )}
+      {map}
+      {sources}
     </article>
   );
 }
 
-interface ControlsProps {
+interface FollowProps {
   following: Following;
   start: () => void;
   stop: () => void;
-  pin: ReturnType<typeof placePin> | null;
+  floating?: boolean;
 }
 
-function FollowControls({ following, start, stop, pin }: ControlsProps) {
+function FollowButton({ following, start, stop, floating = false }: FollowProps) {
   const active = following.step === 'locating' || following.step === 'found';
   return (
-    <section className="har-position">
-      <button type="button" className="action-button" onClick={active ? stop : start}>
-        {active ? t('fotter.stop') : t('fotter.follow')}
-      </button>
-      <p role="status" className="har-status">
-        {following.step === 'locating' && t('fotter.locating')}
-        {pin && (pin.inside ? t('fotter.here', { metres: pin.metres }) : t('fotter.outside'))}
-        {following.step === 'error' && t(following.message)}
-      </p>
-    </section>
+    <button type="button" className={`action-button is-primary${floating ? ' is-floating' : ''}`} onClick={active ? stop : start}>
+      {floating && <IconLocate />}
+      {active ? t('fotter.stop') : t('fotter.follow')}
+    </button>
+  );
+}
+
+function FollowStatus({ following, pin }: { following: Following; pin: ReturnType<typeof placePin> | null }) {
+  return (
+    <p role="status" className="har-status">
+      {following.step === 'locating' && t('fotter.locating')}
+      {pin && (pin.inside ? t('fotter.here', { metres: pin.metres }) : t('fotter.outside'))}
+      {following.step === 'error' && t(following.message)}
+    </p>
   );
 }

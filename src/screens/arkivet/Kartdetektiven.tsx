@@ -123,7 +123,7 @@ function Answer({ round, right, onNext }: { round: Round; right: boolean; onNext
   const m = round.answer;
   return (
     <div className="detective-answer">
-      <p role="alert">{right ? t('detective.right', { year: yearText(m) }) : t('detective.wrong', { year: yearText(m) })}</p>
+      <p role="alert" className={`detective-verdict ${right ? 'is-right' : 'is-wrong'}`}>{right ? t('detective.right', { year: yearText(m) }) : t('detective.wrong', { year: yearText(m) })}</p>
       <img className="catalog-image" src={m.thumb} alt="" />
       <h3>{m.title}</h3>
       <ItemFacts item={m} />
@@ -132,7 +132,7 @@ function Answer({ round, right, onNext }: { round: Round; right: boolean; onNext
           {t('detective.open')}
         </a>
       </p>
-      <button type="button" className="action-button" onClick={onNext}>
+      <button type="button" className="action-button is-primary" onClick={onNext}>
         {t('detective.next')}
       </button>
     </div>

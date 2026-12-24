@@ -1,0 +1,23 @@
+// Catalogue maps shown as pictures on the mode and branch cards (premium look). Only public catalogue posts,
+// never private data (hard rule 3). cardImages.test.ts checks that each id is a map with a thumbnail.
+export const CARD_IMAGES: Record<string, number> = {
+  har: 31557,
+  'da-och-nu': 9736,
+  arkivet: 8955,
+  'mitt-stockholm': 33635,
+  'bilder-harifran': 31856,
+  'kartan-under-fotterna': 9736,
+  promenader: 31557,
+  'pa-vag-forbi': 31647,
+  tidslinje: 28795,
+  tona: 31552,
+  forsvunnet: 35390,
+  kartboken: 24365,
+  kartmakarna: 31587,
+  kartdetektiven: 33635,
+  utskrift: 9714,
+  'mina-gator': 31566,
+  slakten: 34344,
+  minnen: 31818,
+  sparat: 31550,
+};

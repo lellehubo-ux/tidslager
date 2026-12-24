@@ -3,8 +3,10 @@ import { yearText } from '../../arkivet/maps';
 import { ItemFacts } from '../../components/ItemFacts';
 import { OverlayMap } from '../../components/OverlayMap';
 import { altText } from '../../components/altText';
+import { MapCaption } from '../../components/MapCaption';
 import type { MapPair } from '../../georef/pairs';
 import { t } from '../../i18n/t';
+import { premium } from '../../profile/look';
 import type { ListItem } from '../../types';
 
 interface Props {
@@ -26,30 +28,36 @@ export function TonaView({ pair, baseItem, overlayItem }: Props) {
 
   const a = yearText(older);
   const b = yearText(newer);
+  // Plain look: the slider above the map. Premium look: a panel on the map's lower edge, also in full screen.
+  const fadeControl = (
+    <div className="fade-control">
+      <button type="button" className="action-button fade-year" onClick={() => setPosition(0)} aria-label={t('tona.only', { year: a })}>
+        {a}
+      </button>
+      <input
+        type="range"
+        min={0}
+        max={100}
+        value={position}
+        onChange={(e) => setPosition(Number(e.target.value))}
+        aria-label={t('tona.slider', { a, b })}
+      />
+      <button type="button" className="action-button fade-year" onClick={() => setPosition(100)} aria-label={t('tona.only', { year: b })}>
+        {b}
+      </button>
+    </div>
+  );
   return (
     <article>
       <h2>{t('tona.pair', { a, b })}</h2>
-      <div className="fade-control">
-        <button type="button" className="action-button fade-year" onClick={() => setPosition(0)} aria-label={t('tona.only', { year: a })}>
-          {a}
-        </button>
-        <input
-          type="range"
-          min={0}
-          max={100}
-          value={position}
-          onChange={(e) => setPosition(Number(e.target.value))}
-          aria-label={t('tona.slider', { a, b })}
-        />
-        <button type="button" className="action-button fade-year" onClick={() => setPosition(100)} aria-label={t('tona.only', { year: b })}>
-          {b}
-        </button>
-      </div>
+      {!premium && fadeControl}
       <OverlayMap
         base={{ zoom: baseItem.zoom, ...pair.base.file.image, alt: altText(baseItem) }}
         overlay={{ zoom: overlayItem.zoom, ...pair.overlay.file.image, alt: altText(overlayItem) }}
         matrix={pair.matrix}
         opacity={overlayOpacity}
+        caption={<MapCaption items={[older, newer]} />}
+        actions={premium ? fadeControl : undefined}
       />
       <p className="meta">
         {t('tona.accuracy', {

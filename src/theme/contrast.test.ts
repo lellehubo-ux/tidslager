@@ -18,6 +18,8 @@ export function contrast(a: string, b: string): number {
 describe.each([
   ['light', tokens.light],
   ['dark', tokens.dark],
+  ['premium light', tokens.premium.light],
+  ['premium dark', tokens.premium.dark],
 ])('%s theme contrast (SPEC §4)', (_name, c) => {
   it('body text reaches AAA (7:1) on paper and surface', () => {
     expect(contrast(c.ink, c.paper)).toBeGreaterThanOrEqual(7);
@@ -32,5 +34,19 @@ describe.each([
 
   it('text on accent buttons reaches AA', () => {
     expect(contrast(c.onAccent, c.accent)).toBeGreaterThanOrEqual(4.5);
+  });
+});
+
+describe.each([
+  ['premium light', tokens.premium.light],
+  ['premium dark', tokens.premium.dark],
+])('%s extra tokens', (_name, c) => {
+  it('body text reaches AAA on raised surfaces and success reaches AA', () => {
+    expect(contrast(c.ink, c.surfaceRaised)).toBeGreaterThanOrEqual(7);
+    expect(contrast(c.success, c.paper)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('accent text reaches AA on the soft accent surface (secondary buttons)', () => {
+    expect(contrast(c.accent, c.accentSoft)).toBeGreaterThanOrEqual(4.5);
   });
 });

@@ -2,6 +2,13 @@
 
 Svar vid varje GRIND, nyast överst.
 
+## 2026-12-24 – Premiumutseende för standard (UX-översynen)
+- **Lelle valde:** bygg förslag 1–21 ur `docs/UX-OVERSYN.md` (Måste och Bör), med rapportens visuella riktning (varmt papper, oxblodsröd accent, guld för detaljer, mjuka skuggor).
+- **Brytaren:** nytt profilfält `look` (`"premium"` i standard, saknas i enkel = `"plain"`). `applyTheme` skriver `data-look` på `<html>` och väljer tokengruppen `premium` i `tokens.json`. All ny stil ligger i `src/theme/premium.css` under `[data-look='premium']`. Komponenter läser `premium` ur `src/profile/look.ts`, aldrig profilens id (hård regel 5). Ett fält i stället för flera feature-flaggor, eftersom allt hör till samma utseende.
+- **enkel:** samma tokens och samma markup som förut i de delade komponenterna (ZoomShell, ItemFacts, LoadState, DagensCard, ModeScreen). Test `look.test.ts` låser att enkel får de gamla färgerna. Skärmbild av enkel på utvecklingsservern visade oförändrad kartvy. enkel byggs ändå bara från `enkel-1.x`.
+- **Byggt:** helskärmskarta med källrad, kartan kant till kant med runda ikonknappar, kompakt sidhuvud, Dagens tidsresa som omslag, bildkort för lägen och grenar (kartbilder ur katalogen, `cardImages.ts`), flikar med ikoner, typskala och tre knappnivåer, faktaruta, desktop med sidospalt och två kolumner, Kartboken som galleri, skelett och mjuk intoning, rörelse (av vid reducerad rörelse), Kartan under fötterna med kartan först och flytande knapp, Tona med reglaget på kartan, Promenader med stoppkort, Kartdetektiven med färgåterkoppling, lugnare felrutor, kortare introtexter.
+- **Inte gjort ur 1–21:** illustrationer och länkar i tomma tillstånd (punkt 20, bara lugnare felrutor), tryck på en siffra på promenadkartan som rullar till stoppet (punkt 17, bara kort till karta). 22–25 väntar.
+
 ## 2026-12-24 morgon – Fable-granskning av Promenader, Kartdetektiven och 31552 (provisoriskt, väntar på Lelle)
 - **Fable: GODKÄND MED ÄNDRINGAR.** Genomfört utan fråga enligt nattbeskedet: Måste 1 (Kartdetektiven säger "daterad", inte "från", eftersom `tid` kan vara avbildat år på en senare kopia), Bör 1 (promenadens bilder visar titel och år, t.ex. "Riddarholmskyrkan, interiör i maj 2011, 2011"), Bör 2 (Kartdetektiven förladdar bilden och visar fel med Försök igen, svarsknapparna först när bilden finns), Bör 3 (knapparna visar bara årtal), Bör 4 (På väg förbi glömmer positionen även när man lämnar via en karta), Kan vänta 1, 3 och 4. Övriga kan-vänta ligger kvar.
 - **Fables nya frågor till Lelle:** punkter utan kartetikett (`mapLabel` krav eller valfritt för symbolpunkter), promenadens bilder från 1681–2011 under "1909 års karta", och om kopior ska uteslutas ur Kartdetektiven.

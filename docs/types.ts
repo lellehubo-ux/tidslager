@@ -205,6 +205,7 @@ export interface Profile {
   navigation: 'bottom-tabs' | 'big-buttons';
   allowedLicences: string[] | 'all';
   defaultAreas: string[];      // area ids only, never streets or addresses
+  look?: 'plain' | 'premium';  // visual style and richer layouts (UX review 2026-12-24); missing = plain (enkel)
 }
 
 // ---- Private, imported on device into IndexedDB (private/*.json, gitignored) ----

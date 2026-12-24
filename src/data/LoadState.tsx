@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { t } from '../i18n/t';
+import { premium } from '../profile/look';
 import type { JsonState } from './useJson';
 
 // Shared loading and error view with a text retry button (enkel: no silent failures).
@@ -12,7 +13,17 @@ export function LoadState<T>({
   retry: () => void;
   children: (data: T) => ReactNode;
 }) {
-  if (state.status === 'loading') return <p role="status">{t('data.loading')}</p>;
+  if (state.status === 'loading') {
+    // Premium look: a quiet placeholder surface instead of a line of text; the text stays for screen readers.
+    if (premium) {
+      return (
+        <div className="skeleton" role="status">
+          <span className="visually-hidden">{t('data.loading')}</span>
+        </div>
+      );
+    }
+    return <p role="status">{t('data.loading')}</p>;
+  }
   if (state.status === 'error') {
     return (
       <div className="image-error" role="alert">

@@ -1,7 +1,7 @@
 import { useRef, type ReactNode, type PointerEvent } from 'react';
 import { TransformComponent, TransformWrapper, type ReactZoomPanPinchContentRef } from 'react-zoom-pan-pinch';
 import { zoomUrl } from '../config';
-import { t } from '../i18n/t';
+import { ZoomShell } from './ZoomShell';
 
 interface Props {
   zoom: string;
@@ -13,6 +13,10 @@ interface Props {
   /** A tap (not a drag) on the image, in image pixels. */
   onImageTap?: (px: number, py: number) => void;
   wrapperRef?: React.Ref<ReactZoomPanPinchContentRef>;
+  /** Source line for the full-screen map (premium look). */
+  caption?: ReactNode;
+  /** Floating control on the map (premium look), e.g. "Visa var jag är". */
+  actions?: ReactNode;
 }
 
 // A pointer that moves further than this between down and up was panning, not tapping.
@@ -20,7 +24,7 @@ const TAP_SLOP_PX = 6;
 
 // Zoom image with marks on top (georeferencing). The box keeps the image's aspect ratio, so a mark
 // at a percentage of the box sits on the same image pixel at every zoom level.
-export function PinnedMap({ zoom, width, height, alt, children, onImageTap, wrapperRef }: Props) {
+export function PinnedMap({ zoom, width, height, alt, children, onImageTap, wrapperRef, caption, actions }: Props) {
   const down = useRef<{ x: number; y: number } | null>(null);
   const box = useRef<HTMLDivElement | null>(null);
 
@@ -46,17 +50,13 @@ export function PinnedMap({ zoom, width, height, alt, children, onImageTap, wrap
       onTransform={(_, state) => box.current?.style.setProperty('--map-scale', String(state.scale))}
     >
       {({ zoomIn, zoomOut, resetTransform }) => (
-        <div className="zoom-view">
-          <div className="zoom-controls">
-            <button type="button" className="action-button" onClick={() => zoomIn()}>{t('zoom.in')}</button>
-            <button type="button" className="action-button" onClick={() => zoomOut()}>{t('zoom.out')}</button>
-            <button type="button" className="action-button" onClick={() => resetTransform()}>{t('zoom.reset')}</button>
-          </div>
+        <ZoomShell zoomIn={zoomIn} zoomOut={zoomOut} reset={resetTransform} caption={caption} actions={actions}>
           <TransformComponent wrapperClass="zoom-frame" contentClass="zoom-content">
             <div
               ref={box}
               className="pinned-map"
-              style={{ aspectRatio: `${width} / ${height}`, maxWidth: `calc(70dvh * ${width / height})` }}
+              // --map-ratio lets the full-screen layer widen the box to the whole screen height (premium.css).
+              style={{ aspectRatio: `${width} / ${height}`, maxWidth: `calc(70dvh * ${width / height})`, ['--map-ratio' as string]: width / height }}
               onPointerDown={onPointerDown}
               onPointerUp={onPointerUp}
             >
@@ -64,8 +64,7 @@ export function PinnedMap({ zoom, width, height, alt, children, onImageTap, wrap
               {children}
             </div>
           </TransformComponent>
-          <p className="meta">{t('zoom.hint')}</p>
-        </div>
+        </ZoomShell>
       )}
     </TransformWrapper>
   );

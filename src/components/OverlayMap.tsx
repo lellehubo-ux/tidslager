@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { TransformComponent, TransformWrapper } from 'react-zoom-pan-pinch';
 import { zoomUrl } from '../config';
 import type { CssMatrix } from '../georef/overlay';
-import { t } from '../i18n/t';
+import { ZoomShell } from './ZoomShell';
 
 interface Layer {
   zoom: string;
@@ -18,11 +18,15 @@ interface Props {
   matrix: CssMatrix;
   /** 0 = only the base map, 1 = only the overlay where it covers the base. */
   opacity: number;
+  /** Source line for the full-screen map (premium look). */
+  caption?: ReactNode;
+  /** Floating control on the map (premium look), e.g. the fade slider. */
+  actions?: ReactNode;
 }
 
 // Two zoom images in the base image's pixel frame. The stage is laid out at the base image's full size and
 // scaled down to the box, so the overlay matrix can stay in plain image pixels.
-export function OverlayMap({ base, overlay, matrix, opacity }: Props) {
+export function OverlayMap({ base, overlay, matrix, opacity, caption, actions }: Props) {
   const box = useRef<HTMLDivElement | null>(null);
   const [boxWidth, setBoxWidth] = useState(0);
 
@@ -32,8 +36,10 @@ export function OverlayMap({ base, overlay, matrix, opacity }: Props) {
     const frame = box.current?.closest('.zoom-view');
     if (!(frame instanceof HTMLElement)) return;
     const measure = () => {
-      const cap = window.innerHeight * 0.7 * (base.width / base.height);
-      setBoxWidth(Math.min(frame.clientWidth, cap));
+      // In full screen (premium) the map may use the whole stage height instead of 70 % of the window.
+      const stage = frame.querySelector('.map-stage');
+      const tall = frame.classList.contains('is-fullscreen') && stage ? stage.clientHeight : window.innerHeight * 0.7;
+      setBoxWidth(Math.min(frame.clientWidth, tall * (base.width / base.height)));
     };
     measure();
     const observer = new ResizeObserver(measure);
@@ -45,12 +51,7 @@ export function OverlayMap({ base, overlay, matrix, opacity }: Props) {
   return (
     <TransformWrapper minScale={1} maxScale={8} doubleClick={{ disabled: true }} wheel={{ activationKeys: ['Control'] }}>
       {({ zoomIn, zoomOut, resetTransform }) => (
-        <div className="zoom-view">
-          <div className="zoom-controls">
-            <button type="button" className="action-button" onClick={() => zoomIn()}>{t('zoom.in')}</button>
-            <button type="button" className="action-button" onClick={() => zoomOut()}>{t('zoom.out')}</button>
-            <button type="button" className="action-button" onClick={() => resetTransform()}>{t('zoom.reset')}</button>
-          </div>
+        <ZoomShell zoomIn={zoomIn} zoomOut={zoomOut} reset={resetTransform} caption={caption} actions={actions}>
           <TransformComponent wrapperClass="zoom-frame" contentClass="zoom-content">
             <div
               ref={box}
@@ -73,8 +74,7 @@ export function OverlayMap({ base, overlay, matrix, opacity }: Props) {
               </div>
             </div>
           </TransformComponent>
-          <p className="meta">{t('zoom.hint')}</p>
-        </div>
+        </ZoomShell>
       )}
     </TransformWrapper>
   );

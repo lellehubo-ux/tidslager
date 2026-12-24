@@ -1,6 +1,7 @@
 import { CatalogImage } from '../../components/CatalogImage';
 import { ItemFacts } from '../../components/ItemFacts';
 import { altText } from '../../components/altText';
+import { MapCaption } from '../../components/MapCaption';
 import { LoadState } from '../../data/LoadState';
 import { useJson } from '../../data/useJson';
 import type { MapDetail } from '../../types';
@@ -17,12 +18,17 @@ export function KartDetail({ id }: { id: string }) {
 
 function DetailBody({ item }: { item: MapDetail }) {
   return (
-    <article>
-      <CatalogImage thumb={item.thumb} zoom={item.zoom} alt={altText(item)} zoomable />
-      <h2>{item.title}</h2>
-      <p className="meta">{item.year.label !== '-' ? item.year.label : item.madeAt}</p>
-      {item.description && <p className="description">{item.description}</p>}
-      <ItemFacts item={item} />
+    // The two wrappers carry the desktop columns of the premium look; the plain look shows them as plain blocks.
+    <article className="map-detail">
+      <div className="map-detail-map">
+        <CatalogImage thumb={item.thumb} zoom={item.zoom} alt={altText(item)} zoomable caption={<MapCaption items={[item]} />} />
+      </div>
+      <div className="map-detail-text">
+        <h2>{item.title}</h2>
+        <p className="meta detail-year">{item.year.label !== '-' ? item.year.label : item.madeAt}</p>
+        {item.description && <p className="description">{item.description}</p>}
+        <ItemFacts item={item} />
+      </div>
     </article>
   );
 }

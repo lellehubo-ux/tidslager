@@ -2,6 +2,7 @@
 import type { Profile } from '../types';
 
 const NAVIGATION = ['bottom-tabs', 'big-buttons'];
+const LOOKS = ['plain', 'premium'];
 
 export function assertProfile(value: unknown): Profile {
   const p = value as Partial<Profile> | null;
@@ -19,5 +20,6 @@ export function assertProfile(value: unknown): Profile {
   if (p.maxOriginalBytes !== undefined && !(typeof p.maxOriginalBytes === 'number' && p.maxOriginalBytes > 0)) {
     throw new Error(`Profile ${p.id}: maxOriginalBytes must be a positive number`);
   }
+  if (p.look !== undefined && !LOOKS.includes(p.look)) throw new Error(`Profile ${p.id}: unknown look "${p.look}"`);
   return p as Profile;
 }

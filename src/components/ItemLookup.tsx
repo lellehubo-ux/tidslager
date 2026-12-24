@@ -39,14 +39,18 @@ export function ItemLookup({
 
 export function ItemView({ item }: { item: ListItem }) {
   return (
-    <article>
-      <CatalogImage thumb={item.thumb} alt={altText(item)} />
-      <h2>{item.title}</h2>
-      <p className="meta">
-        {item.type}
-        {item.year.label !== '-' && `, ${item.year.label}`}
-      </p>
-      <ItemFacts item={item} />
+    <article className="map-detail">
+      <div className="map-detail-map">
+        <CatalogImage thumb={item.thumb} alt={altText(item)} />
+      </div>
+      <div className="map-detail-text">
+        <h2>{item.title}</h2>
+        <p className="meta">
+          {item.type}
+          {item.year.label !== '-' && `, ${item.year.label}`}
+        </p>
+        <ItemFacts item={item} />
+      </div>
     </article>
   );
 }

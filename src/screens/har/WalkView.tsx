@@ -1,8 +1,10 @@
-import { useMemo } from 'react';
+import { useMemo, useRef } from 'react';
+import type { ReactZoomPanPinchContentRef } from 'react-zoom-pan-pinch';
 import { DetailCard } from '../../components/DetailCard';
 import { ItemFacts } from '../../components/ItemFacts';
 import { PinnedMap, pinStyle } from '../../components/PinnedMap';
 import { altText } from '../../components/altText';
+import { MapCaption } from '../../components/MapCaption';
 import { LoadState } from '../../data/LoadState';
 import { useJson } from '../../data/useJson';
 import { placePin } from '../../georef/pin';
@@ -11,6 +13,7 @@ import { distanceM } from '../../har/nearby';
 import { useFollowPosition } from '../../har/useFollowPosition';
 import { t } from '../../i18n/t';
 import { profile } from '../../profile';
+import { premium } from '../../profile/look';
 import type { GeorefFile, MapDetail, Walk } from '../../types';
 
 // One walk: its map with numbered stops (and your own position if you ask), then each stop with picture and text.
@@ -55,6 +58,13 @@ function Walking({ walk, file, item }: { walk: Walk; file: GeorefFile; item: Map
   const km = lengthKm(walk, transform);
   const { width, height } = file.image;
   const active = following.step === 'locating' || following.step === 'found';
+  const zoomRef = useRef<ReactZoomPanPinchContentRef | null>(null);
+  const stopRefs = useRef<Array<HTMLSpanElement | null>>([]);
+  // Premium look: a stop card brings its number on the map into view.
+  const showStop = (i: number) => {
+    const el = stopRefs.current[i];
+    if (el) void zoomRef.current?.zoomToElement(el, 3, 400);
+  };
 
   if (!item.zoom) return <p>{t('walk.noMapImage')}</p>;
   return (
@@ -66,7 +76,7 @@ function Walking({ walk, file, item }: { walk: Walk; file: GeorefFile; item: Map
       </p>
       {canLocate && (
         <div className="har-position">
-          <button type="button" className="action-button" onClick={active ? stop : start}>
+          <button type="button" className="action-button is-primary" onClick={active ? stop : start}>
             {active ? t('fotter.stop') : t('fotter.follow')}
           </button>
           <p role="status" className="har-status">
@@ -76,9 +86,11 @@ function Walking({ walk, file, item }: { walk: Walk; file: GeorefFile; item: Map
           </p>
         </div>
       )}
-      <PinnedMap zoom={item.zoom} width={width} height={height} alt={altText(item)}>
+      <PinnedMap zoom={item.zoom} width={width} height={height} alt={altText(item)} wrapperRef={zoomRef}
+        caption={<MapCaption items={[item]} />}>
         {walk.stops.map((s, i) => (
-          <span key={s.name} className="walk-stop" style={pinStyle(s.px, s.py, width, height)} aria-hidden="true">
+          <span key={s.name} ref={(el) => { stopRefs.current[i] = el; }} className="walk-stop"
+            style={pinStyle(s.px, s.py, width, height)} aria-hidden="true">
             {i + 1}
           </span>
         ))}
@@ -89,6 +101,18 @@ function Walking({ walk, file, item }: { walk: Walk; file: GeorefFile; item: Map
           </>
         )}
       </PinnedMap>
+      {premium && (
+        <ol className="stop-strip" aria-label={t('walk.stripLabel')}>
+          {walk.stops.map((s, i) => (
+            <li key={s.name}>
+              <button type="button" className="stop-card" onClick={() => showStop(i)}>
+                <span className="stop-number">{i + 1}</span>
+                <span>{s.name}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      )}
       <ol className="walk-list">
         {walk.stops.map((s) => (
           <li key={s.name}>

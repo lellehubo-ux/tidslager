@@ -5,6 +5,7 @@ import { trackHistory } from './nav/historyStack';
 import { profile } from './profile';
 import { applyTheme } from './theme/applyTheme';
 import './index.css';
+import './theme/premium.css';
 
 applyTheme(document.documentElement, profile);
 trackHistory();
