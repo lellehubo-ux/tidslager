@@ -35,7 +35,8 @@
     "print": true,
     "import": true,
     "darkTheme": true,
-    "externalLinksInNewTab": true
+    "externalLinksInNewTab": true,
+    "mapPins": true
   },
   "startScreen": "dagens",
   "textScale": 1,

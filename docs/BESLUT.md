@@ -2,6 +2,14 @@
 
 Svar vid varje GRIND, nyast överst.
 
+## 2026-12-25 – Kartprickar i Mitt Stockholm (tolkning, provisoriskt, väntar på Lelle)
+- **Fables öppna fråga** (strykas eller eget delsteg): byggt som eget delsteg, sista punkten i steg 9.
+- **Tolkning:** under en egen plats i Mina gator visas "Kartor som är markerade här": katalogens kartor vars markering i Stockholmskällan (`pins`) ligger inom 250 m från platsen, annars inom 1 000 m, högst 12, närmast först. Samma avståndslogik och radier som På väg förbi (`src/har/nearby.ts`). Varje karta har texten "Stockholmskällans markering, ungefär här", upphov, institution, licens och länk till posten, och öppnas i appen under platsen (`mina-gator/<plats>/<karta>`).
+- **Position bara ur egna uppgifter:** `MyPlace` har nya valfria fält `lat` och `lon` (WGS84, skrivs för hand i `private/mina-platser.json`, decimalkomma går bra, båda eller inget). Platsens position gissas aldrig ur gatunamnet. Saknas den visas en förklaring i stället för kartor. Positionen jämförs bara på enheten, visas inte, och inga avstånd i meter visas per karta (prickarna är ungefärliga).
+- **Profilen styr:** ny förmåga `features.mapPins`, `true` i standard och `false` i enkel. Enkel ser inte avsnittet alls och är oförändrad.
+- **Filer:** `src/personal/placePins.ts` (logik), `src/screens/mitt/PlacePins.tsx`, `src/theme/placePins.css`, test i `src/personal/placePins.test.ts`. Mallen `scripts/mallar/mina-platser-mall.json` har fälten `lat` och `lon`.
+- **Frågor till Lelle:** räcker 250/1 000 m och 12 kartor för en egen plats, och ska positionen kunna sättas i appen (standard har `editOwnPlaces`) i stället för i filen?
+
 ## 2026-12-24 – Premiumutseende för standard (UX-översynen)
 - **Lelle valde:** bygg förslag 1–21 ur `docs/UX-OVERSYN.md` (Måste och Bör), med rapportens visuella riktning (varmt papper, oxblodsröd accent, guld för detaljer, mjuka skuggor).
 - **Brytaren:** nytt profilfält `look` (`"premium"` i standard, saknas i enkel = `"plain"`). `applyTheme` skriver `data-look` på `<html>` och väljer tokengruppen `premium` i `tokens.json`. All ny stil ligger i `src/theme/premium.css` under `[data-look='premium']`. Komponenter läser `premium` ur `src/profile/look.ts`, aldrig profilens id (hård regel 5). Ett fält i stället för flera feature-flaggor, eftersom allt hör till samma utseende.

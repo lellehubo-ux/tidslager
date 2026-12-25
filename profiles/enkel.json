@@ -28,7 +28,8 @@
     "print": false,
     "import": true,
     "darkTheme": false,
-    "externalLinksInNewTab": false
+    "externalLinksInNewTab": false,
+    "mapPins": false
   },
   "maxOriginalBytes": 20971520,
   "startScreen": "dagens",

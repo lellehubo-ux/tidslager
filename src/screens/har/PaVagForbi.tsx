@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { LoadState } from '../../data/LoadState';
 import { useJson } from '../../data/useJson';
-import { nearbyMaps } from '../../har/nearby';
+import { FAR_M, NEAR_M, nearbyMaps } from '../../har/nearby';
 import { useFollowPosition } from '../../har/useFollowPosition';
 import { t } from '../../i18n/t';
 import { useRestoreScroll } from '../../nav/screenMemory';
@@ -11,8 +11,6 @@ import { KartDetail } from '../arkivet/KartDetail';
 import { MapRow } from '../arkivet/MapRow';
 
 export const FORBI_PATH = '/har/pa-vag-forbi';
-const NEAR_M = 250;
-const FAR_M = 1000;
 
 // The last position found, kept in memory only so Back from a map shows the same list (SPEC §6: never stored).
 let lastPosition: { lat: number; lon: number } | null = null;

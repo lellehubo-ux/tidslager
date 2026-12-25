@@ -189,7 +189,8 @@ export type BranchId =
   | 'kartboken' | 'kartmakarna' | 'kartdetektiven' | 'utskrift'
   | 'mina-gator' | 'slakten' | 'minnen' | 'sparat';
 
-export type FeatureId = 'geolocation' | 'editOwnPlaces' | 'print' | 'import' | 'darkTheme' | 'externalLinksInNewTab';
+export type FeatureId = 'geolocation' | 'editOwnPlaces' | 'print' | 'import' | 'darkTheme' | 'externalLinksInNewTab' | 'mapPins';
+// mapPins: Mitt Stockholm lists catalogue maps whose Stockholmskällan pin lies near an own place (standard true, enkel false).
 
 export interface Profile {
   id: 'standard' | 'enkel' | string;
@@ -224,6 +225,8 @@ export interface MyPlace {
   parish?: string;             // församling
   years?: string;              // e.g. "1952–1960"
   note?: string;
+  lat?: number;                // WGS84, typed by hand, approximate; both or neither. Only compared on the device
+  lon?: number;                //   against catalogue pins, never sent, stored outside IndexedDB or logged
 }
 
 export interface FamilyFile {
