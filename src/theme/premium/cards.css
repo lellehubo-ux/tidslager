@@ -1,0 +1,72 @@
+/* Cards. */
+
+/* ---- Cards ---- */
+
+[data-look='premium'] .feature-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+[data-look='premium'] .feature-card {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 5.5rem;
+  padding: var(--space-2);
+  padding-right: var(--space-4);
+  border-radius: var(--radius);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-1);
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: transform var(--duration-fast) var(--ease), box-shadow var(--duration-base) var(--ease);
+}
+
+[data-look='premium'] .feature-card-image {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: calc(var(--radius) - 6px);
+  overflow: hidden;
+  background: var(--color-paper);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06);
+}
+
+[data-look='premium'] .feature-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: tl-fade-in 320ms var(--ease) both;
+}
+
+[data-look='premium'] .feature-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+[data-look='premium'] .feature-card-title { font-size: 1.0625rem; font-weight: 500; line-height: 1.3; }
+[data-look='premium'] .feature-card-lead { font-size: 0.9375rem; color: var(--color-ink-muted); line-height: 1.4; }
+
+/* Home: the four modes as tall picture cards, two by two. */
+[data-look='premium'] .feature-cards.is-large { grid-template-columns: 1fr 1fr; }
+
+[data-look='premium'] .feature-cards.is-large .feature-card {
+  grid-template-columns: 1fr;
+  align-items: stretch;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-2) var(--space-4);
+}
+
+[data-look='premium'] .feature-cards.is-large .feature-card-image { aspect-ratio: 4 / 3; }
+[data-look='premium'] .feature-cards.is-large .feature-card-text { padding: 0 var(--space-2); }
+
+@media (hover: hover) {
+  [data-look='premium'] .feature-card:hover,
+  [data-look='premium'] .map-row:hover { box-shadow: var(--shadow-2); }
+}

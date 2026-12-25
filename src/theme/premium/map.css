@@ -1,0 +1,159 @@
+/* Map views: stage, controls, full screen, caption. */
+
+/* ---- Map views ---- */
+
+[data-look='premium'] .zoom-view { position: relative; }
+
+[data-look='premium'] .map-stage {
+  position: relative;
+  margin: 0 calc(-1 * var(--gutter)) var(--space-3);
+}
+
+[data-look='premium'] .zoom-view .zoom-frame {
+  width: 100%;
+  border-radius: 0;
+  background: var(--color-surface);
+}
+
+@media (min-width: 40rem) {
+  [data-look='premium'] .map-stage { margin-inline: 0; }
+  [data-look='premium'] .zoom-view .zoom-frame { border-radius: var(--radius); box-shadow: var(--shadow-1); }
+}
+
+[data-look='premium'] .zoom-view .catalog-image { margin: 0; border-radius: 0; }
+
+[data-look='premium'] .map-controls {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--color-line);
+  box-shadow: var(--shadow-1);
+}
+
+[data-look='premium'] .icon-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease);
+}
+
+[data-look='premium'] .icon-button .icon { width: 22px; height: 22px; }
+
+[data-look='premium'] .map-actions {
+  position: absolute;
+  inset: auto var(--space-3) var(--space-3);
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+[data-look='premium'] .map-actions > * { pointer-events: auto; }
+
+[data-look='premium'] .action-button.is-floating {
+  min-height: 52px;
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-2);
+}
+
+[data-look='premium'] .map-hint {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  right: calc(44px + 2 * var(--space-3));
+  z-index: 2;
+  margin: 0;
+  width: fit-content;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-small);
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  font-size: 0.8125rem;
+  pointer-events: none;
+  animation: tl-hint 5s var(--ease) both;
+}
+
+@keyframes tl-hint {
+  0% { opacity: 0; }
+  8%, 85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Full screen: the map on a dark table, controls on glass, the source line at the bottom. */
+html[data-look='premium'].map-fullscreen-open { overflow: hidden; }
+
+[data-look='premium'] .zoom-view.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  background: var(--map-dark);
+  color: #efe7da;
+  animation: tl-fade-in var(--duration-base) var(--ease) both;
+}
+
+[data-look='premium'] .is-fullscreen .map-stage {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+}
+
+[data-look='premium'] .is-fullscreen .zoom-frame,
+[data-look='premium'] .is-fullscreen .zoom-content {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--map-dark);
+}
+
+[data-look='premium'] .is-fullscreen .zoom-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-look='premium'] .is-fullscreen .catalog-image {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+  background: transparent;
+}
+
+[data-look='premium'] .is-fullscreen .pinned-map {
+  max-width: min(100%, calc((100dvh - 7rem) * var(--map-ratio))) !important;
+}
+
+[data-look='premium'] .is-fullscreen .map-controls { top: max(var(--space-3), env(safe-area-inset-top)); }
+
+[data-look='premium'] .map-caption {
+  padding: var(--space-3) var(--gutter) max(var(--space-3), env(safe-area-inset-bottom));
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: #d9cfbf;
+  background: var(--map-dark);
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+}
+
+[data-look='premium'] .map-caption p { margin: 0; max-width: none; }
+[data-look='premium'] .map-caption p + p { margin-top: var(--space-1); }
+[data-look='premium'] .map-caption strong { color: #fffaf3; font-weight: 500; }
+[data-look='premium'] .map-caption a { color: #f0b48e; }

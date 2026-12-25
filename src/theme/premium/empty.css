@@ -1,0 +1,14 @@
+/* Error and draft notes. */
+
+/* Calm error and draft notes instead of red frames. */
+[data-look='premium'] .image-error,
+[data-look='premium'] .draft-note {
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-1);
+  color: var(--color-ink);
+}
+
+[data-look='premium'] .image-error p::before { content: '⚠ '; color: var(--color-error); }
+[data-look='premium'] .draft-note { border-left: 3px solid var(--color-gold); border-radius: var(--radius-small); }

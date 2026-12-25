@@ -1,0 +1,30 @@
+/* Non-colour tokens of the premium look. Colours come from tokens.json via applyTheme. */
+
+[data-look='premium'] {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --gutter: 20px;
+  --radius-small: 8px;
+  --radius-pill: 999px;
+  --header-height: 56px;
+  --shadow-1: 0 1px 2px rgb(31 26 22 / 0.06), 0 8px 24px rgb(31 26 22 / 0.06);
+  --shadow-2: 0 2px 4px rgb(31 26 22 / 0.08), 0 16px 40px rgb(31 26 22 / 0.12);
+  --glass: color-mix(in srgb, var(--color-surface) 72%, transparent);
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --map-dark: #14110e;
+}
+
+@media (prefers-color-scheme: dark) {
+  /* Dark surfaces carry depth with a raised tone and a hairline, not a shadow. */
+  [data-look='premium'] {
+    --shadow-1: 0 0 0 1px var(--color-line);
+    --shadow-2: 0 0 0 1px var(--color-line), 0 16px 40px rgb(0 0 0 / 0.4);
+  }
+}

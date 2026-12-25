@@ -1,0 +1,35 @@
+/* Tab bar. */
+
+[data-look='premium'] .bottom-tabs {
+  background: color-mix(in srgb, var(--color-surface) 86%, transparent);
+  backdrop-filter: saturate(1.4) blur(14px);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  border-top: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent);
+  z-index: 20;
+}
+
+[data-look='premium'] .bottom-tabs a {
+  flex-direction: column;
+  gap: 2px;
+  min-height: 56px;
+  padding: 6px 2px;
+  color: var(--color-ink-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease);
+}
+
+[data-look='premium'] .bottom-tabs a[aria-current='page'] {
+  color: var(--color-accent);
+  font-weight: 600;
+  box-shadow: none;
+}
+
+[data-look='premium'] .bottom-tabs a[aria-current='page'] .icon { stroke-width: 2; }
+
+[data-look='premium'] .icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}

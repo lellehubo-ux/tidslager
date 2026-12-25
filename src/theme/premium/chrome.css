@@ -1,0 +1,46 @@
+/* Shell chrome: header, Back, main paddings. */
+
+/* ---- Shell, compact header, tabs ---- */
+
+[data-look='premium'] main {
+  padding: var(--space-3) var(--gutter) var(--space-7);
+}
+
+[data-look='premium'] .app-header {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--header-height);
+  padding: 0 var(--gutter);
+  box-sizing: border-box;
+  background: color-mix(in srgb, var(--color-paper) 82%, transparent);
+  backdrop-filter: saturate(1.4) blur(12px);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent);
+  z-index: 20;
+}
+
+[data-look='premium'] .app-header h1 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Back: a chevron with a small label, no frame; the hit area stays 44 px. */
+[data-look='premium'] .back-button {
+  min-height: 44px;
+  margin-left: calc(-1 * var(--space-3));
+  padding: 0 var(--space-3);
+  gap: var(--space-1);
+  border: 0;
+  background: transparent;
+  font-size: 0.9375rem;
+  color: var(--color-accent);
+  border-radius: var(--radius-pill);
+}
+
+[data-look='premium'] .back-button span:first-child { font-size: 1.25rem; line-height: 1; }
+
+@media (max-width: 30rem) {
+  [data-look='premium'] .back-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}

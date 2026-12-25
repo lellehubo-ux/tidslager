@@ -1,0 +1,71 @@
+/* Lists. */
+
+/* ---- Lists: Kartboken as a gallery where the rows have pictures ---- */
+
+[data-look='premium'] .map-list { gap: var(--space-3); }
+
+[data-look='premium'] .map-row {
+  gap: var(--space-4);
+  padding: var(--space-2);
+  border: 0;
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-1);
+  transition: transform var(--duration-fast) var(--ease), box-shadow var(--duration-base) var(--ease);
+}
+
+[data-look='premium'] .map-row img {
+  border-radius: calc(var(--radius) - 6px);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06);
+  animation: tl-fade-in 320ms var(--ease) both;
+}
+
+[data-look='premium'] .map-row-year {
+  font-size: 1.75rem;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+[data-look='premium'] .map-list:has(> li > .map-row > img) {
+  grid-template-columns: repeat(auto-fill, minmax(min(9rem, 100%), 1fr));
+}
+
+[data-look='premium'] .map-list:has(> li > .map-row > img) .map-row {
+  flex-direction: column;
+  align-items: stretch;
+  height: 100%;
+  box-sizing: border-box;
+  padding-bottom: var(--space-3);
+}
+
+[data-look='premium'] .map-list:has(> li > .map-row > img) .map-row img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
+[data-look='premium'] .map-list:has(> li > .map-row > img) .map-row-text { padding: 0 var(--space-2); gap: 2px; }
+[data-look='premium'] .map-list:has(> li > .map-row > img) .map-row-year { font-size: 1.375rem; }
+
+/* ---- Other surfaces ---- */
+
+[data-look='premium'] .place-card,
+[data-look='premium'] .attachment,
+[data-look='premium'] .mode-cards a {
+  border: 0;
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-1);
+}
+
+[data-look='premium'] .search-field input {
+  border: 0;
+  border-radius: var(--radius-small);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  background: var(--color-surface-raised);
+}
+
+[data-look='premium'] .search-field input:focus-visible { box-shadow: inset 0 0 0 2px var(--color-accent); }
+
+[data-look='premium'] .link-list li { border-bottom-color: color-mix(in srgb, var(--color-line) 70%, transparent); }
+
+[data-look='premium'] .vanished-item { border-top-color: color-mix(in srgb, var(--color-line) 70%, transparent); }

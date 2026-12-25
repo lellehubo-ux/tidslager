@@ -1,0 +1,53 @@
+/* Body, type roles, helpers. */
+
+/* ---- Type scale ---- */
+
+[data-look='premium'] body {
+  line-height: 1.55;
+  font-variant-numeric: lining-nums tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+[data-look='premium'] h1 { font-size: 1.25rem; font-weight: 600; letter-spacing: 0.01em; }
+[data-look='premium'] h2 { font-size: 1.5rem; font-weight: 500; letter-spacing: -0.005em; }
+[data-look='premium'] h3 { font-size: 1.125rem; font-weight: 500; }
+[data-look='premium'] main p { max-width: 62ch; }
+
+[data-look='premium'] .meta {
+  font-size: 0.9375rem;
+}
+
+[data-look='premium'] .overline,
+[data-look='premium'] #modes-heading,
+[data-look='premium'] .facts dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+[data-look='premium'] .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- Images: placeholder surface, soft fade-in ---- */
+
+[data-look='premium'] .catalog-image {
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  animation: tl-fade-in 320ms var(--ease) both;
+}
+
+[data-look='premium'] .skeleton {
+  height: 12rem;
+  border-radius: var(--radius);
+  background: linear-gradient(100deg, var(--color-surface) 30%, var(--color-surface-raised) 50%, var(--color-surface) 70%) 0 0 / 300% 100%;
+  animation: tl-shimmer 1.4s linear infinite;
+}

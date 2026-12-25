@@ -1,0 +1,55 @@
+/* Home. */
+
+/* ---- Home: Dagens tidsresa as the cover ---- */
+
+[data-look='premium'] .home section + section { margin-top: var(--space-6); }
+
+[data-look='premium'] #modes-heading { margin-bottom: var(--space-3); }
+
+[data-look='premium'] .dagens.dagens-cover {
+  margin: calc(-1 * var(--space-3)) calc(-1 * var(--gutter)) var(--space-6);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+[data-look='premium'] .cover-image {
+  position: relative;
+  height: 62dvh;
+  min-height: 20rem;
+  overflow: hidden;
+  background: var(--map-dark);
+}
+
+[data-look='premium'] .cover-image .catalog-image {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  object-fit: cover;
+  border-radius: 0;
+  background: var(--map-dark);
+}
+
+[data-look='premium'] .cover-image::after {
+  content: '';
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(to bottom, transparent, rgb(20 17 14 / 0.82));
+  pointer-events: none;
+}
+
+[data-look='premium'] .cover-title {
+  position: absolute;
+  inset: auto var(--gutter) var(--space-5);
+  z-index: 1;
+  color: #fffaf3;
+}
+
+[data-look='premium'] .cover-title .overline { color: rgb(255 250 243 / 0.85); margin-bottom: var(--space-2); }
+[data-look='premium'] .cover-title h3 { font-size: 1.75rem; font-weight: 400; line-height: 1.2; margin: 0; text-wrap: balance; }
+[data-look='premium'] .cover-year { margin: var(--space-1) 0 0; font-size: 1rem; color: rgb(255 250 243 / 0.85); }
+
+[data-look='premium'] .cover-body { padding: var(--space-5) var(--gutter) 0; }
+[data-look='premium'] .cover-text { font-size: 1.0625rem; }

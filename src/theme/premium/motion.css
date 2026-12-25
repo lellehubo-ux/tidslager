@@ -1,0 +1,31 @@
+/* Keyframes, screen rise, reduced motion. Imported last. */
+
+@keyframes tl-fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes tl-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
+@keyframes tl-rise {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+/* A screen slides up slightly when it opens. Fill mode backwards, not both: a transform kept after the animation
+   would make the screen the containing block of the full-screen map (position: fixed). */
+[data-look='premium'] main > * { animation: tl-rise var(--duration-base) var(--ease) backwards; }
+
+/* ---- Reduced motion: everything still, nothing slides or pulses ---- */
+
+@media (prefers-reduced-motion: reduce) {
+  [data-look='premium'] *,
+  [data-look='premium'] *::before,
+  [data-look='premium'] *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  [data-look='premium'] .map-hint { display: none; }
+}
