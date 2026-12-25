@@ -11,7 +11,7 @@ const newTab = profile.features.externalLinksInNewTab ? '_blank' : undefined;
 
 // Today's story on a sheet of paper that slides over the hero (DESIGN-V2 §3.2). The text is Lelle's approved
 // story, shown unchanged; only the typography (drop cap) is the app's.
-export function StoryPaper({ story, item, year }: { story: DailyStory; item: MapDetail; year?: string }) {
+export function StoryPaper({ story, item }: { story: DailyStory; item: MapDetail }) {
   const maps = useCatalogMaps();
   const kartboken = pathFor(profile, 'kartboken');
   const inKartboken = kartboken && maps.some((m) => m.id === item.id);
@@ -31,7 +31,7 @@ export function StoryPaper({ story, item, year }: { story: DailyStory; item: Map
           {t('source.link')} ↗
         </a>
         <SaveButton item={item} />
-        <ShareAction title={item.title} text={year} url={item.sourceUrl} />
+        <ShareAction item={item} />
       </div>
     </article>
   );

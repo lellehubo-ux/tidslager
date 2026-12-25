@@ -4,6 +4,7 @@ import { profile } from '../profile';
 import { premium } from '../profile/look';
 import { SaveButton } from '../saved/SaveButton';
 import { FactsBox, type FactsItem } from './FactsSheet';
+import { ShareAction } from './ShareAction';
 
 // Every source field the citation rule asks for, the link to the post and "open original" (hard rule 1).
 // Shared by the map view and the item view in the timeline. Premium look: see FactsSheet.tsx.
@@ -42,6 +43,7 @@ export function ItemFacts({ item }: { item: FactsItem }) {
           reopen the image already shown, so it is left out. Maps keep it (they carry fullBytes and show a zoom image). */}
       <SaveButton item={item} />
       <Original item={item} />
+      <ShareAction item={item} />
     </>
   );
 }

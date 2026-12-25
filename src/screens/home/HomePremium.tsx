@@ -54,7 +54,7 @@ function StoryCover({ story }: { story: DailyStory }) {
   return (
     <div className="home-story">
       <HomeHero content={{ kind: 'item', item, title: item.title, year, readable: true }} />
-      <StoryPaper story={story} item={item} year={year} />
+      <StoryPaper story={story} item={item} />
     </div>
   );
 }

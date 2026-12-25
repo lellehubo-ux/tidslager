@@ -1,21 +1,37 @@
+import { useState } from 'react';
 import { t } from '../i18n/t';
+import { profile } from '../profile';
+import { shareDataFor, shareItem, type ShareResult } from '../share/share';
+import type { ListItem } from '../types';
 import { IconShare } from './icons';
+import '../theme/walk-share.css';
 
-// "Dela" through the system share sheet (Web Share API, DESIGN-V2 §5.2). Rendered only where the browser has it;
-// shares the title, the year and the link to the post, never anything private.
-export function ShareAction({ title, text, url }: { title: string; text?: string; url: string }) {
-  if (typeof navigator === 'undefined' || typeof navigator.share !== 'function') return null;
-  const share = async () => {
-    try {
-      await navigator.share({ title, text, url });
-    } catch (error) {
-      // AbortError: the user closed the sheet. Anything else: nothing to do, the link is still on the page.
-      if ((error as Error).name !== 'AbortError') console.error('Share failed', (error as Error).name);
-    }
+type Shareable = Pick<ListItem, 'title' | 'year' | 'sourceUrl'>;
+
+// "Dela" (DESIGN-V2 §5.2, UX review 24): title, year and the link to the Stockholmskällan post, never anything
+// private. Shown only when the profile has features.share (hard rule 5: capability, not id). The check sits
+// outside the hooks, so a profile without it (enkel) renders nothing and keeps no state.
+export function ShareAction({ item }: { item: Shareable }) {
+  if (!profile.features.share) return null;
+  return <Share item={item} />;
+}
+
+function Share({ item }: { item: Shareable }) {
+  const [result, setResult] = useState<ShareResult | null>(null);
+  const onClick = async () => {
+    setResult(null);
+    setResult(await shareItem(shareDataFor(item), navigator));
   };
   return (
-    <button type="button" className="action-button is-tertiary share-action" onClick={() => void share()}>
-      <IconShare /> {t('share.action')}
-    </button>
+    <>
+      <button type="button" className="action-button is-tertiary share-action" onClick={() => void onClick()}>
+        <IconShare /> {t('share.action')}
+      </button>
+      {/* No popup: the outcome is a line of text. On failure the link itself is shown, so it can be copied by hand. */}
+      <p role="status" className="meta share-status">
+        {result === 'copied' && t('share.copied')}
+        {result === 'failed' && t('share.failed', { url: item.sourceUrl })}
+      </p>
+    </>
   );
 }

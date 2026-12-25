@@ -9,6 +9,8 @@
   box-shadow: 0 0 0 2px var(--color-accent), var(--shadow-1);
 }
 
+[data-look='premium'] .share-status:empty { display: none; }
+
 [data-look='premium'] .share-status {
   flex-basis: 100%;
   overflow-wrap: anywhere;

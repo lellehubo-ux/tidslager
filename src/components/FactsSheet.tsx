@@ -1,5 +1,4 @@
 import { useCallback, useState, type ReactNode } from 'react';
-import { yearText } from '../arkivet/maps';
 import { t } from '../i18n/t';
 import { profile } from '../profile';
 import { SaveButton } from '../saved/SaveButton';
@@ -26,7 +25,7 @@ export function FactsBox({ item, original }: { item: FactsItem; original: ReactN
         <a className="action-button is-secondary" href={item.sourceUrl} target={newTab} rel="noreferrer">
           {t('source.link')} <IconExternal />
         </a>
-        <ShareAction title={item.title} text={yearText(item) || undefined} url={item.sourceUrl} />
+        <ShareAction item={item} />
         <button type="button" className="action-button is-tertiary" onClick={() => setOpen(true)}>
           {t('facts.about')}
         </button>

@@ -8,7 +8,6 @@ import type { ListItem, PagedList } from '../types';
 import { CatalogImage } from './CatalogImage';
 import { ItemFacts } from './ItemFacts';
 import { altText } from './altText';
-import { ShareButton } from '../share/ShareButton';
 
 // An item opened from a list (timeline, street album). Maps get the full map view; other types are found in the
 // list files, which are already cached from the list, and shown with their source fields. Files are searched one at
@@ -51,7 +50,6 @@ export function ItemView({ item }: { item: ListItem }) {
           {item.year.label !== '-' && `, ${item.year.label}`}
         </p>
         <ItemFacts item={item} />
-        <ShareButton item={item} />
       </div>
     </article>
   );
