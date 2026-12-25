@@ -8,7 +8,7 @@ import { profile } from '../../profile';
 import { Colophon } from './Colophon';
 import { HeroSlides } from './HeroSlides';
 import { HomeHero } from './HomeHero';
-import { DetectiveShelf, HereShelf, MineShelf, TonaShelf } from './ShelfCards';
+import { DetectiveShelf, HereShelf, MineShelf, ThenNowShelf } from './ShelfCards';
 import { MapCarousel } from './MapCarousel';
 
 // Start screen of the premium look (DESIGN-V2 §3): today's story as the hero, a slideshow on to every story,
@@ -17,7 +17,10 @@ export function HomePremium() {
   const stories = useDagensSequence();
   const path = (id: string) => pathFor(profile, id);
   const fotter = profile.features.geolocation ? path('kartan-under-fotterna') : undefined;
-  const tona = path('tona');
+  const thenNow = (['tidslinje', 'forsvunnet'] as const).flatMap((branch) => {
+    const href = path(branch);
+    return href ? [{ branch, href }] : [];
+  });
   const kartboken = path('kartboken');
   const detective = path('kartdetektiven');
   const mine = path('mitt-stockholm');
@@ -29,7 +32,7 @@ export function HomePremium() {
       </div>
       {kartboken && <MapCarousel base={kartboken} />}
       <div className="home-pair">
-        {tona && <TonaShelf tona={tona} />}
+        {thenNow.length > 0 && <ThenNowShelf cards={thenNow} />}
         {detective && <DetectiveShelf detective={detective} />}
       </div>
       {mine && <MineShelf mine={mine} />}

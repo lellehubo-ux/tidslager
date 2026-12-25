@@ -1,12 +1,10 @@
-import { yearText } from '../../arkivet/maps';
 import { CardCredit } from '../../components/CardCredit';
 import { IconChevron, ModeIcon } from '../../components/icons';
 import { CARD_IMAGES } from '../../content/cardImages';
 import { useCatalogMap } from '../../content/useCatalogMap';
-import { useJson } from '../../data/useJson';
 import { t, tOr } from '../../i18n/t';
 import { branchLabel } from '../../nav/labels';
-import type { GeorefIndexEntry } from '../../types';
+import type { BranchId } from '../../types';
 import { Shelf } from './Shelf';
 
 // The smaller shelves of the premium Home (DESIGN-V2 §3.3). Pictures are public catalogue maps, each with its
@@ -32,26 +30,31 @@ export function HereShelf({ fotter, pictures }: { fotter: string; pictures?: str
   );
 }
 
-export function TonaShelf({ tona }: { tona: string }) {
-  const { state } = useJson<GeorefIndexEntry[]>('georef/index.json');
-  const entries = state.status === 'ready' ? state.data : [];
-  const a = useCatalogMap(entries[0]?.mapId);
-  const b = useCatalogMap(entries[1]?.mapId);
-  const [older, newer] = a && b && (a.year.from ?? 0) > (b.year.from ?? 0) ? [b, a] : [a, b];
+// Då och nu leads with the timeline and Försvunnet Stockholm (Lelle 2026-12-25); Tona stays on the mode screen.
+export function ThenNowShelf({ cards }: { cards: { branch: BranchId; href: string }[] }) {
   return (
-    <Shelf id="tona" mode="da-och-nu" title={t('home.tona.title')}>
-      <a className="tona-card" href={`#${tona}`}>
-        <span className="tona-split" aria-hidden="true">
-          {newer && <img className="tona-right" src={newer.thumb} alt="" loading="lazy" />}
-          {older && <img className="tona-left" src={older.thumb} alt="" loading="lazy" />}
-          {older && <span className="tona-year is-left">{yearText(older)}</span>}
-          {newer && <span className="tona-year is-right">{yearText(newer)}</span>}
-        </span>
-        <span className="tona-lead">{tOr('branchLead.tona', '')} <IconChevron /></span>
-      </a>
-      {older && <CardCredit item={older} label={yearText(older)} />}
-      {newer && <CardCredit item={newer} label={yearText(newer)} />}
+    <Shelf id="then-now" mode="da-och-nu" title={t('home.thenNow.title')}>
+      <div className="then-now-cards">
+        {cards.map((card) => <ThenNowCard key={card.branch} {...card} />)}
+      </div>
     </Shelf>
+  );
+}
+
+function ThenNowCard({ branch, href }: { branch: BranchId; href: string }) {
+  const map = useCatalogMap(CARD_IMAGES[branch]);
+  return (
+    <div>
+      <a className="h-card" href={`#${href}`}>
+        <span className="h-card-thumb">{map && <img src={map.thumb} alt="" loading="lazy" />}</span>
+        <span className="h-card-title">
+          {branchLabel(branch)}
+          <span className="h-card-lead">{tOr(`branchLead.${branch}`, '')}</span>
+        </span>
+        <IconChevron />
+      </a>
+      {map && <CardCredit item={map} />}
+    </div>
   );
 }
 

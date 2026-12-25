@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { DailyStory } from '../types';
-import { pickStory, storySequence } from './pickStory';
+import { pickStory, recentLimit, rememberFirst, shuffledSequence, storySequence } from './pickStory';
 
 const story = (id: string, approved: boolean): DailyStory => ({
   id,
@@ -64,5 +64,40 @@ describe('storySequence', () => {
     expect(storySequence(stories, day, false).map((s) => s.id)).not.toContain('c');
     expect(storySequence(stories, day, true)).toHaveLength(3);
     expect(storySequence([], day, false)).toEqual([]);
+  });
+});
+
+describe('shuffledSequence', () => {
+  const many = 'abcdefghij'.split('').map((id) => story(id, true));
+  // A fixed sequence of "random" numbers, so the test is repeatable.
+  const seeded = (seed: number) => () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+
+  it('keeps every approved story exactly once', () => {
+    const ids = shuffledSequence([...many, story('z', false)], false, seeded(7)).map((s) => s.id);
+    expect([...ids].sort()).toEqual(many.map((s) => s.id));
+  });
+
+  it('gives different orders for different random draws', () => {
+    const one = shuffledSequence(many, false, seeded(1)).map((s) => s.id).join('');
+    const two = shuffledSequence(many, false, seeded(2)).map((s) => s.id).join('');
+    expect(one).not.toBe(two);
+  });
+
+  it('puts recently opening stories last', () => {
+    for (const seed of [1, 2, 3, 4, 5]) {
+      const ids = shuffledSequence(many, false, seeded(seed), ['a', 'b', 'c']).map((s) => s.id);
+      expect(ids.slice(-3).sort()).toEqual(['a', 'b', 'c']);
+    }
+  });
+
+  it('remembers the newest first stories up to the limit', () => {
+    expect(recentLimit(30)).toBe(10);
+    expect(rememberFirst(['b', 'a'], 'c', 2)).toEqual(['c', 'b']);
+    expect(rememberFirst(['b', 'a'], 'a', 3)).toEqual(['a', 'b']);
+    expect(rememberFirst(['b'], undefined, 3)).toEqual([]);
+    expect(rememberFirst(['b'], 'c', 0)).toEqual([]);
   });
 });

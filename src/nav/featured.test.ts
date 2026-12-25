@@ -8,8 +8,8 @@ const branchesOf = (mode: ModeId): BranchId[] => standard.modes[mode] ?? [];
 
 describe('featured branches', () => {
   it('features a branch of its own mode in the standard profile', () => {
-    for (const [mode, branch] of Object.entries(FEATURED) as [ModeId, BranchId][]) {
-      expect(branchesOf(mode)).toContain(branch);
+    for (const [mode, branches] of Object.entries(FEATURED) as [ModeId, BranchId[]][]) {
+      for (const branch of branches) expect(branchesOf(mode)).toContain(branch);
     }
   });
 
@@ -19,7 +19,13 @@ describe('featured branches', () => {
   });
 
   it('falls back to the first branch when the featured one is missing', () => {
-    expect(featuredOf('arkivet', ['kartmakarna', 'utskrift'])).toBe('kartmakarna');
-    expect(featuredOf('arkivet', branchesOf('arkivet'))).toBe('kartboken');
+    expect(featuredOf('arkivet', ['kartmakarna', 'utskrift'])).toEqual(['kartmakarna']);
+    expect(featuredOf('arkivet', branchesOf('arkivet'))).toEqual(['kartboken']);
+    expect(featuredOf('arkivet', [])).toEqual([]);
+  });
+
+  it('leads Då och nu with the timeline and Försvunnet Stockholm, keeping Tona in the list', () => {
+    expect(featuredOf('da-och-nu', branchesOf('da-och-nu'))).toEqual(['tidslinje', 'forsvunnet']);
+    expect(featuredOf('da-och-nu', ['tona', 'forsvunnet'])).toEqual(['forsvunnet']);
   });
 });

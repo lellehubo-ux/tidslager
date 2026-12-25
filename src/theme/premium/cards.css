@@ -4,6 +4,13 @@
 
 /* ---- Featured card ("Börja här") ---- */
 
+[data-look='premium'] .mode-featured { display: grid; gap: var(--space-4); }
+[data-look='premium'] .mode-featured > .overline { margin-bottom: 0; }
+@media (min-width: 720px) {
+  [data-look='premium'] .mode-featured { grid-template-columns: 1fr 1fr; }
+  [data-look='premium'] .mode-featured > .overline { grid-column: 1 / -1; }
+}
+
 [data-look='premium'] .featured-card {
   display: block;
   overflow: hidden;
@@ -136,6 +143,8 @@
 
 [data-look='premium'] .h-card-thumb img { width: 100%; height: 100%; object-fit: cover; }
 [data-look='premium'] .h-card-title { flex: 1; font-size: 1.0625rem; font-weight: 500; line-height: 1.3; }
+[data-look='premium'] .h-card-lead { display: block; margin-top: 2px; color: var(--color-ink-muted); font-size: 0.875rem; font-weight: 400; }
+[data-look='premium'] .h-card > .icon { flex: none; width: 18px; height: 18px; color: var(--color-ink-muted); }
 
 /* ---- Credit line under a card picture (hard rules 1 and 2) ---- */
 

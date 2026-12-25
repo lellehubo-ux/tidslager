@@ -72,51 +72,9 @@
 
 [data-look='premium'] .carousel-creator { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-/* ---- Tona: two maps split on the diagonal ---- */
+/* ---- Då och nu: the timeline and Försvunnet Stockholm as two cards ---- */
 
-[data-look='premium'] .tona-card { display: grid; gap: var(--space-3); color: var(--color-ink); text-decoration: none; }
-
-[data-look='premium'] .tona-split {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  aspect-ratio: 16 / 10;
-  border-radius: var(--radius-card);
-  background: var(--color-map-table);
-  box-shadow: var(--shadow-1);
-}
-
-[data-look='premium'] .tona-split img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-[data-look='premium'] .tona-split .tona-left { clip-path: polygon(0 0, 58% 0, 42% 100%, 0 100%); }
-
-[data-look='premium'] .tona-split::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgb(14 15 16 / 0.75), transparent 55%);
-}
-
-[data-look='premium'] .tona-year {
-  position: absolute;
-  bottom: var(--space-3);
-  z-index: 1;
-  color: #fff;
-  font-size: var(--type-display);
-  font-weight: 300;
-  line-height: 1;
-}
-
-[data-look='premium'] .tona-year.is-left { left: var(--space-4); }
-[data-look='premium'] .tona-year.is-right { right: var(--space-4); }
-
-[data-look='premium'] .tona-lead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  color: var(--color-ink-muted);
-}
-
-[data-look='premium'] .tona-lead .icon { width: 18px; height: 18px; }
+[data-look='premium'] .then-now-cards { display: grid; gap: var(--space-3); }
 
 /* ---- Colophon ---- */
 

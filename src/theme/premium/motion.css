@@ -65,16 +65,14 @@ html[data-look='premium'][data-nav='tab']::view-transition-old(root) { animation
 [data-look='premium'] .icon-button:active,
 [data-look='premium'] .stop-card:active,
 [data-look='premium'] .carousel-card:active,
-[data-look='premium'] .h-card:active,
-[data-look='premium'] .tona-card:active {
+[data-look='premium'] .h-card:active {
   transform: scale(0.97);
 }
 
 [data-look='premium'] .featured-card { transition: transform var(--duration-press) ease-out; }
 [data-look='premium'] .featured-card:active { transform: scale(0.98); }
 [data-look='premium'] .carousel-card,
-[data-look='premium'] .h-card,
-[data-look='premium'] .tona-card { transition: transform var(--duration-press) ease-out; }
+[data-look='premium'] .h-card { transition: transform var(--duration-press) ease-out; }
 
 @media (hover: hover) {
   [data-look='premium'] .featured-card:hover,
@@ -104,7 +102,6 @@ html[data-look='premium'][data-nav='tab']::view-transition-old(root) { animation
   [data-look='premium'] .stop-card:active,
   [data-look='premium'] .carousel-card:active,
   [data-look='premium'] .h-card:active,
-  [data-look='premium'] .tona-card:active,
   [data-look='premium'] .featured-card:active,
   [data-look='premium'] .tab-bar a:active .tab-icon .icon {
     transform: none;

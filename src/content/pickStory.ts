@@ -22,3 +22,32 @@ export function storySequence(stories: DailyStory[], date: Date, includeDrafts: 
 export function pickStory(stories: DailyStory[], date: Date, includeDrafts: boolean): DailyStory | undefined {
   return storySequence(stories, date, includeDrafts)[0];
 }
+
+/**
+ * Every story in a fresh random order for each visit (the premium Home slideshow, Lelle 2026-12-25). Stories that
+ * opened the slideshow on recent visits go last, so the first picture differs from one visit to the next.
+ * `random` returns [0, 1) like Math.random; tests pass a fixed one.
+ */
+export function shuffledSequence(
+  stories: DailyStory[],
+  includeDrafts: boolean,
+  random: () => number,
+  recent: readonly string[] = [],
+): DailyStory[] {
+  const eligible = stories.filter((story) => includeDrafts || story.approved);
+  for (let at = eligible.length - 1; at > 0; at -= 1) {
+    const other = Math.floor(random() * (at + 1));
+    [eligible[at], eligible[other]] = [eligible[other]!, eligible[at]!];
+  }
+  const seen = new Set(recent);
+  return [...eligible.filter((story) => !seen.has(story.id)), ...eligible.filter((story) => seen.has(story.id))];
+}
+
+/** How many recent first stories to remember: a third of the list, so the rest still varies freely. */
+export const recentLimit = (count: number): number => Math.floor(count / 3);
+
+/** The remembered first stories after a visit that opened with `first`, newest first. */
+export function rememberFirst(recent: readonly string[], first: string | undefined, limit: number): string[] {
+  if (!first || limit <= 0) return [];
+  return [first, ...recent.filter((id) => id !== first)].slice(0, limit);
+}

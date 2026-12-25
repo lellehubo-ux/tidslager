@@ -10,32 +10,19 @@ import { profile } from '../../profile';
 import type { BranchId, ModeId } from '../../types';
 
 // A mode screen in the premium look (DESIGN-V2 §4): the page header comes from the shell; here follow
-// "Börja här" with one large card and "Mer i <mode>" as a grouped list. The one picture is a public catalogue map
+// "Börja här" with one or two large cards and "Mer i <mode>" as a grouped list. The one picture is a public catalogue map
 // with its credit line; the list rows show the mode's icon, so no map appears without its credit.
 export function ModeOverview({ mode }: { mode: ModeId }) {
   const branches: BranchId[] = profile.modes[mode] ?? [];
   const featured = featuredOf(mode, branches.filter((b) => !UNBUILT.includes(b)));
-  const rest = branches.filter((b) => b !== featured);
-  const needs = featured ? BRANCH_NEEDS[featured] : undefined;
-  const featuredMap = useCatalogMap(featured ? CARD_IMAGES[featured] : undefined);
+  const rest = branches.filter((b) => !featured.includes(b));
 
   return (
     <div className="mode-overview">
-      {featured && (
+      {featured.length > 0 && (
         <section className="mode-featured" aria-labelledby="mode-start">
           <h2 id="mode-start" className="overline">{t('mode.start')}</h2>
-          <a className="featured-card" href={`#/${mode}/${featured}`}>
-            <span className="featured-card-image">{featuredMap && <img src={featuredMap.thumb} alt="" />}</span>
-            <span className="featured-card-body">
-              <span className="featured-card-title">{branchLabel(featured)}</span>
-              <span className="featured-card-lead">{tOr(`branchLead.${featured}`, '')}</span>
-              <span className="featured-card-foot">
-                {needs ? <NeedsTag needs={needs} /> : <span />}
-                <span className="pill-button is-primary">{t('mode.open')}</span>
-              </span>
-            </span>
-          </a>
-          {featuredMap && <CardCredit item={featuredMap} />}
+          {featured.map((branch) => <FeaturedCard key={branch} mode={mode} branch={branch} />)}
         </section>
       )}
       {rest.length > 0 && (
@@ -49,6 +36,27 @@ export function ModeOverview({ mode }: { mode: ModeId }) {
           </ul>
         </section>
       )}
+    </div>
+  );
+}
+
+function FeaturedCard({ mode, branch }: { mode: ModeId; branch: BranchId }) {
+  const needs = BRANCH_NEEDS[branch];
+  const map = useCatalogMap(CARD_IMAGES[branch]);
+  return (
+    <div className="featured-item">
+      <a className="featured-card" href={`#/${mode}/${branch}`}>
+        <span className="featured-card-image">{map && <img src={map.thumb} alt="" />}</span>
+        <span className="featured-card-body">
+          <span className="featured-card-title">{branchLabel(branch)}</span>
+          <span className="featured-card-lead">{tOr(`branchLead.${branch}`, '')}</span>
+          <span className="featured-card-foot">
+            {needs ? <NeedsTag needs={needs} /> : <span />}
+            <span className="pill-button is-primary">{t('mode.open')}</span>
+          </span>
+        </span>
+      </a>
+      {map && <CardCredit item={map} />}
     </div>
   );
 }
