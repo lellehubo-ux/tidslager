@@ -1,6 +1,7 @@
 import { BranchEmpty } from '../../components/BranchEmpty';
 import { useMemo, useState } from 'react';
 import { ItemLookup } from '../../components/ItemLookup';
+import { ListItemSeries } from '../../components/ListItemSeries';
 import { t, tCount } from '../../i18n/t';
 import { recalled, remember, useRestoreScroll } from '../../nav/screenMemory';
 import { filterPersons, lifespan, SEARCH_FROM, sortPersons } from '../../personal/persons';
@@ -35,7 +36,14 @@ function SlaktenBody({ persons, rest }: { persons: Person[]; rest: string[] }) {
         {(streets) => {
           const street = findStreet(streets, place.street ?? place.address);
           if (!street) return <p>{t('slakten.notFound')}</p>;
-          if (itemId) return <ItemLookup dir="gator" files={[`${street.slug}.json`]} id={Number(itemId)} />;
+          if (itemId) {
+            const files = [`${street.slug}.json`];
+            return (
+              <ListItemSeries dir="gator" files={files} id={Number(itemId)} base={base}>
+                <ItemLookup dir="gator" files={files} id={Number(itemId)} />
+              </ListItemSeries>
+            );
+          }
           return <StreetScreen slug={street.slug} base={base} memoryKey={`${SLAKTEN_PATH.slice(1)}/${person.id}/${target}`} />;
         }}
       </CatalogueLoad>

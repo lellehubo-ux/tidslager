@@ -374,6 +374,45 @@ main {
   text-decoration: none;
 }
 
+/* Föregående / Nästa through the list an item was opened from (ItemStepper) */
+.item-stepper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin: 0.75rem 0;
+}
+
+/* The buttons share a line when they fit and take a line each when the text is large (enkel on a phone). */
+.item-stepper .action-button {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.item-stepper .action-button[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* A phone: the position on its own line above the buttons. A wider screen: between them. */
+.item-stepper-position {
+  order: -1;
+  flex: 1 0 100%;
+  margin: 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 40rem) {
+  .item-stepper { flex-wrap: nowrap; }
+  .item-stepper .action-button { flex: 0 0 auto; }
+  .item-stepper-position { order: 0; flex: 1 1 auto; }
+}
+
 .map-list + .map-list,
 .map-list + .action-button {
   margin-top: 0.5rem;

@@ -1,5 +1,6 @@
 import { BranchEmpty } from '../../components/BranchEmpty';
 import { ItemLookup } from '../../components/ItemLookup';
+import { ListItemSeries } from '../../components/ListItemSeries';
 import { t } from '../../i18n/t';
 import { useRestoreScroll } from '../../nav/screenMemory';
 import { cityMapsFor, findStreet, parishMapsFor, streetOfPlace, yearRange } from '../../personal/places';
@@ -101,5 +102,11 @@ function PlaceItem({ place, streets, id }: { place: MyPlace; streets: StreetInde
   const street = findStreet(streets, streetOfPlace(place));
   const map = <KartDetail id={id} />;
   if (!street) return map;
-  return <ItemLookup dir="gator" files={[`${street.slug}.json`]} id={Number(id)} notFound={map} />;
+  const files = [`${street.slug}.json`];
+  // Steps only through the street album; a map from the time or a pin is not in it and shows no steps.
+  return (
+    <ListItemSeries dir="gator" files={files} id={Number(id)} base={`${MINA_GATOR_PATH}/${encodeURIComponent(place.id)}`}>
+      <ItemLookup dir="gator" files={files} id={Number(id)} notFound={map} />
+    </ListItemSeries>
+  );
 }
