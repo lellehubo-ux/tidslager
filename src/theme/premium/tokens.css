@@ -38,10 +38,10 @@
   --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
   --glass-bar: color-mix(in srgb, var(--color-paper) 78%, transparent);
   --glass: color-mix(in srgb, var(--color-surface) 72%, transparent);
-  --scrim-top: linear-gradient(to bottom, rgb(9 13 17 / 0.55), transparent 28%);
-  --scrim-bottom: linear-gradient(to top, rgb(9 13 17 / 0.9), rgb(9 13 17 / 0.4) 42%, transparent 70%);
-  --shadow-1: 0 1px 2px rgb(18 26 34 / 0.06), 0 8px 24px rgb(18 26 34 / 0.06);
-  --shadow-2: 0 2px 4px rgb(18 26 34 / 0.08), 0 16px 40px rgb(18 26 34 / 0.12);
+  --scrim-top: linear-gradient(to bottom, rgb(14 15 16 / 0.55), transparent 28%);
+  --scrim-bottom: linear-gradient(to top, rgb(14 15 16 / 0.9), rgb(14 15 16 / 0.4) 42%, transparent 70%);
+  --shadow-1: 0 1px 2px rgb(28 29 31 / 0.06), 0 8px 24px rgb(28 29 31 / 0.06);
+  --shadow-2: 0 2px 4px rgb(28 29 31 / 0.08), 0 16px 40px rgb(28 29 31 / 0.12);
 }
 
 @media (min-width: 64rem) {

@@ -22,7 +22,7 @@
 }
 
 [data-look='premium'] .hero.is-loading {
-  background: linear-gradient(110deg, #151b21 30%, #222b33 50%, #151b21 70%) 0 0 / 300% 100%;
+  background: linear-gradient(110deg, #1a1c1d 30%, #272a2b 50%, #1a1c1d 70%) 0 0 / 300% 100%;
   animation: tlp-shimmer 1.4s linear infinite;
 }
 

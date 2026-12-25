@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Tidslager (standard): three map layers stacked in time, in the premium palette (tokens looks.premium.light, prussian blue since 2026-12-25).
+  <!-- Tidslager (standard): three map layers stacked in time, in the premium palette (tokens looks.premium.light, petrol and granite since 2026-12-25).
        Full-bleed paper, motif inside the maskable safe zone (circle r=205 around the centre). -->
-  <rect width="512" height="512" fill="#eef1f3"/>
-  <path d="M256 241 L406 316 L256 391 L106 316 Z" fill="#121a22"/>
-  <path d="M256 181 L406 256 L256 331 L106 256 Z" fill="#2f6f62" stroke="#eef1f3" stroke-width="10" stroke-linejoin="round"/>
-  <path d="M256 121 L406 196 L256 271 L106 196 Z" fill="#1f4d6e" stroke="#eef1f3" stroke-width="10" stroke-linejoin="round"/>
+  <rect width="512" height="512" fill="#efedea"/>
+  <path d="M256 241 L406 316 L256 391 L106 316 Z" fill="#1c1d1f"/>
+  <path d="M256 181 L406 256 L256 331 L106 256 Z" fill="#6e3b5c" stroke="#efedea" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M256 121 L406 196 L256 271 L106 196 Z" fill="#1f5a5c" stroke="#efedea" stroke-width="10" stroke-linejoin="round"/>
   <!-- Streets on the top layer -->
-  <g stroke="#f6f8f9" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.85">
+  <g stroke="#f7f6f3" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.85">
     <path d="M196 166 L316 226"/>
     <path d="M256 151 L196 181"/>
     <path d="M316 166 L226 211"/>
