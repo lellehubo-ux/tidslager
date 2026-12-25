@@ -24,7 +24,7 @@
     {
       "name": "Storkyrkan",
       "itemId": 19053,
-      "text": "En solig dag år 1916 filmade en filmare från en stege på Storkyrkans tak. Uppgiften var att ur ett fågelperspektiv fånga vaktparaden på Kungliga slottets borggård. Kyrkans exteriör fick sina nuvarande barockformer 1736-42.",
+      "text": "En solig dag år 1916 gungade en filmare på en stege på Storkyrkans tak. Uppgiften var att ur ett fågelperspektiv fånga vaktparaden på Kungliga slottets borggård. Kyrkans exteriör fick sina nuvarande barockformer 1736–42.",
       "sourceUrl": "https://stockholmskallan.stockholm.se/post/19053",
       "px": 1072,
       "py": 1337,
@@ -67,5 +67,5 @@
       "mapLabel": "Riddarholms-kyrkan"
     }
   ],
-  "approved": false
+  "approved": true
 }

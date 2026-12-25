@@ -2,6 +2,26 @@
 
 Svar vid varje GRIND, nyast överst.
 
+## 2026-12-25 – Utkast, provisoriska tolkningar och Fables frågor (Claude bedömde på Lelles uppdrag)
+- **Uppdraget:** Lelle 2026-12-25: "Bedöm själv och gå vidare" med punkterna 1–4 i HANDOVER (utkasten, tolkningarna, Fables frågor, UX). Allt nedan är Claudes bedömning på det uppdraget och kan ändras av Lelle.
+- **Utkasten:** en oberoende granskare jämförde varje mening mot postens `beskrivning` och `titel`. Alla tio höll. Godkända och flyttade till `content/forsvunnet/` (9) och `content/promenader/` (1) med `approved: true`. Ändringar, alla med källans ord:
+  - *Allmänna barnhuset* (var "Barnhuset vid Drottninggatan"): bilden från 1896 visar det nya barnhuset på Norrtullsgatan, så rubriken är bredare och en mening säger vad bilden visar.
+  - *Gamla Katarinahissen:* 10552 säger både "november 1935" (titeln) och "15 oktober 1935" (texten). Texten säger nu bara "samma år".
+  - *Tullhuset vid Hornstull:* "flottbron från Liljeholmsstranden" (källans ord) i stället för "till Liljeholmen".
+  - *Norrmalmsregleringen* (var "Klarakvarteren", id och fil bytta): se Fables fråga nedan.
+  - *Promenaden,* stopp 3: "gungade en filmare på en stege" (källans ord) och 1736–42 med kort streck.
+  - Licenser: Norrmalmsregleringens bild är CC-BY-NC-ND och Riddarholmskyrkans CC-BY-NC. Det går bra i v1, men en kommersiell profil måste filtrera bort dem.
+- **Provisoriska tolkningar** (På väg förbi, Sparat, Utskrift, Försvunnet, Promenader, Kartdetektiven): står kvar som de är byggda. Undantaget är Sparat, där kartor nu öppnas på sin egen sida (se nedan). Markeringen "provisoriskt" gäller inte längre.
+- **Fables frågor, natten 2026-12-24:**
+  1. *Oxenstiernastatyn (31557):* kartans etikett intill symbolen är "HERCULES", så kartan namnger inte Oxenstierna där. Punkten är struken. 1909-bladet har nu 11 punkter, medelavvikelse 5,2 m (förut 5,0) och största 9,8 m. Appen visar fortfarande "5 m".
+  2. *Klarakvarteren:* bytt till "Norrmalmsregleringen". Källan knyter huset vid Sergelgatan 12 till regleringen, inte till Klara.
+  3. *Vart Spara leder:* en karta öppnas alltid på sin egen sida i Kartboken (`/arkivet/kartboken/<id>`), även när den sparades från Tona eller Försvunnet. Ett bokmärke ska leda till det man sparade. Foton har ingen egen sida utanför vyn de hittades i och behåller vägen dit (`src/saved/savedPath.ts`). Redan sparade poster behåller sin gamla väg.
+  4. *Kartprickar i Mitt Stockholm:* ligger kvar i BYGGSEKVENS som ett eget, senare delsteg. På väg förbi täcker behovet ute. Prickarna i Mitt Stockholm hör ihop med Minnen och Mina gator, som väntar på Lelle.
+- **Fables frågor, morgonen 2026-12-24:**
+  1. *`mapLabel` för symbolpunkter:* valfritt när symbolen står där kartans egen text placerar den (Obelisken, statyerna, Tyska kyrkan i 31552). Punkten används inte om närmaste etikett namnger något annat. Regeln står vid `GeorefPoint` i `docs/types.ts`.
+  2. *Promenadens bilder 1681–2011:* behålls. Rubriken gäller kartan, och varje bild visar redan sin titel och sitt år. Alternativen nära 1909 saknar egen beskrivning, så stoppen skulle förlora sin text (hård regel 1). Undantaget kunde ha varit 28772 "Riddarholmskyrkan 1908", men den ger bara en mening.
+  3. *Kopior i Kartdetektiven:* ja, uteslutna. Nytt valfritt fält `made` på kartor (första året i `skapad`, bara när det skiljer sig från `year.from`). Kartor gjorda mer än tio år **efter** sitt år spelas inte (6 kartor, t.ex. 9869 "1674 års karta … (från år 1916)"). Kartor med `skapad` **före** sitt år behålls: 1899- och 1909-bladen har `skapad` 1862, när serien började, och är inga kopior.
+
 ## 2026-12-24 – Premiumutseende för standard (UX-översynen)
 - **Lelle valde:** bygg förslag 1–21 ur `docs/UX-OVERSYN.md` (Måste och Bör), med rapportens visuella riktning (varmt papper, oxblodsröd accent, guld för detaljer, mjuka skuggor).
 - **Brytaren:** nytt profilfält `look` (`"premium"` i standard, saknas i enkel = `"plain"`). `applyTheme` skriver `data-look` på `<html>` och väljer tokengruppen `premium` i `tokens.json`. All ny stil ligger i `src/theme/premium.css` under `[data-look='premium']`. Komponenter läser `premium` ur `src/profile/look.ts`, aldrig profilens id (hård regel 5). Ett fält i stället för flera feature-flaggor, eftersom allt hör till samma utseende.

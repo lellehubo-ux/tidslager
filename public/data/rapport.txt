@@ -107,4 +107,4 @@ Kartmakare: 96 (68 personer, 28 institutioner)
 Huvudfiler probade: 476. Döda eller felande: 1
   id 27670: status 404  https://stockholmskallan.stockholm.se/contentfiles/SSA/Kartor/1729nr_ordning.jpg
 
-Filer i public/data (exkl. rapport.txt): 1257, totalt 22.9 MB. Största fil: kartor.json (417 KB, gräns 500 KB).
+Filer i public/data (exkl. rapport.txt): 1258, totalt 22.9 MB. Största fil: kartor.json (418 KB, gräns 500 KB).

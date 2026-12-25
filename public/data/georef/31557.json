@@ -13,8 +13,7 @@
     { "name": "Gustav Vasas staty", "px": 1090, "py": 1907, "lat": 59.325728, "lon": 18.066041, "source": "OSM node/5086742621" },
     { "name": "Birger Jarls staty", "px": 1229, "py": 2207, "lat": 59.325107, "lon": 18.063855, "source": "OSM node/410645926", "mapLabel": "Birger Jarls torg" },
     { "name": "Gustav III:s staty", "px": 812, "py": 737, "lat": 59.326734, "lon": 18.074966, "source": "OSM node/60191130", "mapLabel": "Gustaf III:s staty" },
-    { "name": "Gustav II Adolfs staty", "px": 148, "py": 1558, "lat": 59.329321, "lon": 18.068734, "source": "OSM way/1275232253", "mapLabel": "Gustaf Adolfs torg" },
-    { "name": "Axel Oxenstiernas staty", "px": 952, "py": 2019, "lat": 59.326191, "lon": 18.065301, "source": "OSM node/6570360013" }
+    { "name": "Gustav II Adolfs staty", "px": 148, "py": 1558, "lat": 59.329321, "lon": 18.068734, "source": "OSM way/1275232253", "mapLabel": "Gustaf Adolfs torg" }
   ],
-  "updated": "2026-12-23"
+  "updated": "2026-12-25"
 }

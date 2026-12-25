@@ -38,11 +38,16 @@ export function toItem(post, { probe = {}, zoomIds = new Set(), mapPins = {} } =
     : null;
   // A probed file that does not answer 200 is dead: never offer "open original", skip it in step 1b.
   const dead = probed !== undefined && probed.status !== 200;
+  const year = parseYear(post.tid, post.skapad);
+  const made = post.typ === 'Karta' ? parseYear(post.skapad).from : null;
   return {
     id: post.id,
     type: post.typ,
     title: post.titel,
-    year: parseYear(post.tid, post.skapad),
+    year,
+    // Maps only, and only when `skapad` gives another year than `tid`: a later copy or reconstruction.
+    // Kartdetektiven leaves out maps made long after the year they show (BESLUT 2026-12-25).
+    ...(made !== null && made !== year.from ? { made } : {}),
     creator: post.upphov,
     institution: post.institution,
     objectId: post.objekt_id,

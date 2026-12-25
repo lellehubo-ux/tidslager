@@ -25,10 +25,16 @@ export function random(seed: number): () => number {
 // A map dated "1500 till 1980" cannot be guessed fairly; only maps dated within this span are played.
 const MAX_DATING_SPAN = 10;
 
-/** Maps that can be played: a zoom image and a year known to within ten years. */
+/** Maps that can be played: a zoom image, a year known to within ten years, and not a copy made more than ten years later. */
 export function playable(items: readonly ListItem[]): ListItem[] {
   return items.filter(
-    (m) => m.zoom && m.year.from !== null && (m.year.to ?? m.year.from) - m.year.from <= MAX_DATING_SPAN && !m.fullDead,
+    (m) =>
+      m.zoom &&
+      m.year.from !== null &&
+      (m.year.to ?? m.year.from) - m.year.from <= MAX_DATING_SPAN &&
+      // Only later copies: the 1899 and 1909 sheets have skapad 1862, the year their series began.
+      (m.made ?? m.year.from) - m.year.from <= MAX_DATING_SPAN &&
+      !m.fullDead,
   );
 }
 

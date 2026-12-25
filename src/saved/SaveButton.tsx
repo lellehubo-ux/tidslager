@@ -5,6 +5,7 @@ import { pathFor } from '../nav/routes';
 import { useRoute } from '../nav/useRoute';
 import { profile } from '../profile';
 import type { ListItem } from '../types';
+import { savedPath } from './savedPath';
 import { isSaved, save, unsave, useSaved } from './savedStore';
 
 // "Spara" on an item's own view. Shown only when the profile has the Sparat branch (hard rule 5: capability, not id).
@@ -22,7 +23,7 @@ function Toggle({ item }: { item: ListItem }) {
   const toggle = () => {
     const ok = on
       ? unsave(item.id)
-      : save({ id: item.id, title: item.title, year: yearText(item), thumb: item.thumb, path: `/${route.join('/')}` });
+      : save({ id: item.id, title: item.title, year: yearText(item), thumb: item.thumb, path: savedPath(profile, item, route) });
     setFailed(!ok);
   };
   return (

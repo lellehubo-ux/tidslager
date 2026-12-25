@@ -13,6 +13,13 @@ describe('Kartdetektiven', () => {
     expect(playable([...items, wide]).map((m) => m.id)).toEqual([1, 2, 3, 4, 5]);
   });
 
+  it('leaves out copies made more than ten years later, but keeps sheets of an older series', () => {
+    const copy = { ...map(9, 1674), made: 1916 } as ListItem;
+    const nearCopy = { ...map(10, 1855), made: 1860 } as ListItem;
+    const seriesSheet = { ...map(11, 1909), made: 1862 } as ListItem;
+    expect(playable([copy, nearCopy, seriesSheet]).map((m) => m.id)).toEqual([10, 11]);
+  });
+
   it('gives three options sorted by year, one of them the answer, all 15+ years apart', () => {
     for (let seed = 1; seed < 50; seed++) {
       const round = makeRound(items, seed)!;

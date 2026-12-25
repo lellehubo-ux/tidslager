@@ -42,6 +42,7 @@ export interface Item {
   type: RawPost['typ'];
   title: string;
   year: Year;
+  made?: number;               // maps only: first year in skapad, set only when it differs from year.from (a later copy)
   creator: string;
   institution: string;
   objectId: string;            // objekt_id, required by the source's citation rule
@@ -131,6 +132,9 @@ export interface GeorefPoint {
   lat: number; lon: number;
   source: string;              // where lat/lon come from, e.g. "OSM way/37079169"; never the city's map layers
   mapLabel?: string;           // text on the historical map that identifies the spot, e.g. "St Catharina Kyrka"
+  // mapLabel is optional for a point set on a map symbol (statue, obelisk, church cross) that stands where the map's
+  // own text places it, e.g. Gustav Vasa's statue on Riddarhustorget. A point is not used when the nearest label
+  // names something else (the Oxenstierna point on 31557 sat by "HERCULES" and was removed). BESLUT 2026-12-25.
 }
 
 // ---- Curated content (content/) ----

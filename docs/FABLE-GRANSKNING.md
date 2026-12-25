@@ -42,6 +42,8 @@ Underlag: `git show` av 7fd8ee4, 34063c7 och 4c4bc8b (alla ändrade filer i src/
 3. **Kartdetektiven och kopior/rekonstruktioner:** räcker ordet "daterad" (Måste 1), eller ska de sju kartorna där `skapad` avviker mer än tio år från `tid` uteslutas? Det senare kräver ett nytt fält i `ListItem` (t.ex. `made: number | null` ur `skapad`) i `build-data` och `docs/types.ts`.
 4. Nattens fyra frågor (Oxenstiernastatyn, rubriken Klarakvarteren, vart Spara leder, kartprickar i Mitt Stockholm) är fortfarande obesvarade i BESLUT.md.
 
+**Besvarat 2026-12-25** (Claude på Lelles uppdrag): alla frågor i den här och i nattens granskning, se BESLUT.md 2026-12-25.
+
 ---
 
 ## Fable-granskning – nattarbete 2026-12-24 (Tona, På väg förbi, Sparat, Utskrift, Försvunnet) – 2026-12-24
