@@ -24,6 +24,8 @@ describe('CATALOGUE_PATTERN', () => {
   it('matches catalogue json files', () => {
     expect(CATALOGUE_PATTERN.test('https://app.example/data/kartor/123.json')).toBe(true);
     expect(CATALOGUE_PATTERN.test('https://app.example/data/omraden/city/1900.json')).toBe(true);
+    // The text store is fetched on first use and cached like the other per-item files.
+    expect(CATALOGUE_PATTERN.test('https://app.example/data/texter/65.json')).toBe(true);
   });
 
   it('does not match app assets', () => {

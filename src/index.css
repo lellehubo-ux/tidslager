@@ -334,6 +334,15 @@ main {
   white-space: pre-line;
 }
 
+/* "Ur Stockholmskällan" sits right above the source's own text (ItemView, SourceText.tsx). */
+.source-text-label {
+  margin-bottom: 0;
+}
+
+.source-text-label + .description {
+  margin-top: 0.25rem;
+}
+
 .more-makers ul {
   margin: 0;
   padding-left: 1.25rem;

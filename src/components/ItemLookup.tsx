@@ -3,10 +3,12 @@ import { LoadState } from '../data/LoadState';
 import { useJson } from '../data/useJson';
 import { t } from '../i18n/t';
 import { KartDetail } from '../screens/arkivet/KartDetail';
+import { useItemText } from '../texter/useItemText';
 import { findItem, isMap } from '../tidslinje/timeline';
 import type { ListItem, PagedList } from '../types';
 import { CatalogImage } from './CatalogImage';
 import { ItemFacts } from './ItemFacts';
+import { SourceText } from './SourceText';
 import { altText } from './altText';
 
 // An item opened from a list (timeline, street album). Maps get the full map view; other types are found in the
@@ -38,6 +40,8 @@ export function ItemLookup({
 }
 
 export function ItemView({ item }: { item: ListItem }) {
+  // List files carry no description; the source's own text comes from the texter/ store when it is there.
+  const text = useItemText(item.id);
   return (
     <article className="map-detail">
       <div className="map-detail-map">
@@ -49,6 +53,7 @@ export function ItemView({ item }: { item: ListItem }) {
           {item.type}
           {item.year.label !== '-' && `, ${item.year.label}`}
         </p>
+        <SourceText text={text} />
         <ItemFacts item={item} />
       </div>
     </article>
