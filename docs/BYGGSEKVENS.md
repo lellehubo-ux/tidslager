@@ -96,7 +96,7 @@ Läs: SPEC.md §3 Mina gator, Släkten, §6; types.ts privata typer.
 ## Steg 9 – Georeferering (januari 2027)
 - Börjar med nätverkstestet (HAR) av Jämför kartor, inklusive om koordinater för `pa_karta`-poster går att hämta. Väg A: befintliga lager. Väg B: egen georeferering av 1855, 1909 och 1733 med kontrollpunkter i QGIS eller GDAL, egna tiles.
 **GRIND 7:** välj väg A eller B.
-- Därefter: Kartan under fötterna, Tona mellan åren, Försvunnet Stockholm, Promenader, kartprickar i Mitt Stockholm.
+- Därefter: Kartan under fötterna, Tona mellan åren, Försvunnet Stockholm, Promenader, Kartdetektiven, kartprickar i Mitt Stockholm.
 
 ## Spårbarhetsrad (slutet av varje session)
 `Byggt: <vad> · Var: <repo>/<gren>/<commit> · Version: <datum> · Nästa: steg <n>`

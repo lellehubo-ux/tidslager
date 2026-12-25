@@ -1,3 +1,4 @@
+import { useCallback, useMemo } from 'react';
 import { yearText } from '../../arkivet/maps';
 import { LoadState } from '../../data/LoadState';
 import { useJson, useJsonMany } from '../../data/useJson';
@@ -28,21 +29,25 @@ function Pairs({ entries, all, segment }: { entries: GeorefIndexEntry[]; all: Li
   const files = useJsonMany<GeorefFile>(entries.map((e) => `georef/${e.mapId}.json`));
   return (
     <LoadState state={files.state} retry={files.retry}>
-      {(loaded) => {
-        const item = (id: number) => all.find((m) => m.id === id);
-        // Two maps from the same year show no change over time, so they are not offered as a pair.
-        const pairs = mapPairs(fitAll(loaded)).filter(
-          (p) => item(p.base.file.mapId)?.year.from !== item(p.overlay.file.mapId)?.year.from,
-        );
-        if (!segment) return <PairList pairs={pairs} item={item} />;
-        const pair = pairs.find((p) => pairSegment(p) === segment);
-        const baseItem = pair && item(pair.base.file.mapId);
-        const overlayItem = pair && item(pair.overlay.file.mapId);
-        if (!pair || !baseItem || !overlayItem) return <p>{t('tona.notFound')}</p>;
-        return <TonaView pair={pair} baseItem={baseItem} overlayItem={overlayItem} />;
-      }}
+      {(loaded) => <PairsBody loaded={loaded} all={all} segment={segment} />}
     </LoadState>
   );
+}
+
+function PairsBody({ loaded, all, segment }: { loaded: GeorefFile[]; all: ListItem[]; segment?: string }) {
+  const item = useCallback((id: number) => all.find((m) => m.id === id), [all]);
+  // Fitting every map is the heavy part; it runs again only when the loaded files change.
+  // Two maps from the same year show no change over time, so they are not offered as a pair.
+  const pairs = useMemo(
+    () => mapPairs(fitAll(loaded)).filter((p) => item(p.base.file.mapId)?.year.from !== item(p.overlay.file.mapId)?.year.from),
+    [loaded, item],
+  );
+  if (!segment) return <PairList pairs={pairs} item={item} />;
+  const pair = pairs.find((p) => pairSegment(p) === segment);
+  const baseItem = pair && item(pair.base.file.mapId);
+  const overlayItem = pair && item(pair.overlay.file.mapId);
+  if (!pair || !baseItem || !overlayItem) return <p>{t('tona.notFound')}</p>;
+  return <TonaView pair={pair} baseItem={baseItem} overlayItem={overlayItem} />;
 }
 
 function PairList({ pairs, item }: { pairs: MapPair[]; item: (id: number) => ListItem | undefined }) {

@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { LoadState } from '../../data/LoadState';
 import { useJson } from '../../data/useJson';
-import { nearbyMaps } from '../../har/nearby';
+import { nearbyMaps, staysInBranch } from '../../har/nearby';
 import { useFollowPosition } from '../../har/useFollowPosition';
 import { t } from '../../i18n/t';
 import { useRestoreScroll } from '../../nav/screenMemory';
@@ -29,7 +29,7 @@ export function PaVagForbi({ rest }: { rest: string[] }) {
 function useForgetOnLeave() {
   useEffect(
     () => () => {
-      if (!window.location.hash.startsWith(`#${FORBI_PATH}`)) lastPosition = null;
+      if (!staysInBranch(window.location.hash, FORBI_PATH)) lastPosition = null;
     },
     [],
   );

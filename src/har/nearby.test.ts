@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ListItem } from '../types';
-import { distanceM, nearbyMaps } from './nearby';
+import { distanceM, nearbyMaps, staysInBranch } from './nearby';
 
 const map = (id: number, pins?: { lat: number; lon: number }[]) => ({ id, pins }) as unknown as ListItem;
 const SLUSSEN = { lat: 59.3196, lon: 18.0716 };
@@ -32,5 +32,20 @@ describe('nearbyMaps', () => {
 
   it('ignores maps without pins', () => {
     expect(nearbyMaps([map(4)], SLUSSEN, 1e9)).toEqual([]);
+  });
+});
+
+describe('staysInBranch', () => {
+  const FORBI = '/har/pa-vag-forbi';
+  it('keeps the position on the list and on a map opened from it', () => {
+    expect(staysInBranch('#/har/pa-vag-forbi', FORBI)).toBe(true);
+    expect(staysInBranch('#/har/pa-vag-forbi/8955', FORBI)).toBe(true);
+  });
+
+  it('forgets it on another tab, the start screen or a look-alike path', () => {
+    expect(staysInBranch('#/arkivet', FORBI)).toBe(false);
+    expect(staysInBranch('#/', FORBI)).toBe(false);
+    expect(staysInBranch('', FORBI)).toBe(false);
+    expect(staysInBranch('#/har/pa-vag-forbiX', FORBI)).toBe(false);
   });
 });
