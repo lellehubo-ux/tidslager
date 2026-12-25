@@ -3,6 +3,7 @@ import type { Profile } from '../types';
 
 const NAVIGATION = ['bottom-tabs', 'big-buttons'];
 const LOOKS = ['plain', 'premium'];
+const OPTIONAL_FEATURES = ['share'];
 
 export function assertProfile(value: unknown): Profile {
   const p = value as Partial<Profile> | null;
@@ -14,6 +15,10 @@ export function assertProfile(value: unknown): Profile {
   if (!p.modes || typeof p.modes !== 'object') throw new Error(`Profile ${p.id}: modes is missing`);
   if (!Array.isArray(p.homeButtons)) throw new Error(`Profile ${p.id}: homeButtons must be an array`);
   if (!p.features || typeof p.features !== 'object') throw new Error(`Profile ${p.id}: features is missing`);
+  for (const name of OPTIONAL_FEATURES) {
+    const value = (p.features as Record<string, unknown>)[name];
+    if (value !== undefined && typeof value !== 'boolean') throw new Error(`Profile ${p.id}: features.${name} must be true or false`);
+  }
   if (typeof p.textScale !== 'number' || p.textScale < 1) throw new Error(`Profile ${p.id}: textScale must be a number >= 1`);
   if (!p.navigation || !NAVIGATION.includes(p.navigation)) throw new Error(`Profile ${p.id}: unknown navigation "${p.navigation}"`);
   if (p.navigation === 'big-buttons' && p.homeButtons.length === 0) throw new Error(`Profile ${p.id}: big-buttons needs homeButtons`);

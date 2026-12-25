@@ -5,6 +5,7 @@ import { MapCaption } from '../../components/MapCaption';
 import { LoadState } from '../../data/LoadState';
 import { useJson } from '../../data/useJson';
 import type { MapDetail } from '../../types';
+import { ShareButton } from '../../share/ShareButton';
 
 // Map view: zoom image with pinch zoom, then every source field the citation rule asks for (SPEC §3).
 export function KartDetail({ id }: { id: string }) {
@@ -28,6 +29,7 @@ function DetailBody({ item }: { item: MapDetail }) {
         <p className="meta detail-year">{item.year.label !== '-' ? item.year.label : item.madeAt}</p>
         {item.description && <p className="description">{item.description}</p>}
         <ItemFacts item={item} />
+        <ShareButton item={item} />
       </div>
     </article>
   );

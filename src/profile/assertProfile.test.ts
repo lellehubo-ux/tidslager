@@ -29,4 +29,9 @@ describe('assertProfile', () => {
     expect(() => assertProfile({ ...enkel, maxOriginalBytes: 0 })).toThrow(/maxOriginalBytes/);
     expect(() => assertProfile({ ...enkel, maxOriginalBytes: '20 MB' })).toThrow(/maxOriginalBytes/);
   });
+
+  it('accepts a missing optional feature and rejects a non-boolean one', () => {
+    expect(assertProfile({ ...enkel, features: { ...enkel.features } }).features.share).toBeUndefined();
+    expect(() => assertProfile({ ...standard, features: { ...standard.features, share: 'yes' } })).toThrow(/features.share/);
+  });
 });
