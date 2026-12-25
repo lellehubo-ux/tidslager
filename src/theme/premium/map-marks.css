@@ -63,6 +63,7 @@
   scrollbar-width: none;
 }
 
+[data-look='premium'] .stop-strip { scroll-padding-inline: var(--gutter); }
 [data-look='premium'] .stop-strip li { flex: none; scroll-snap-align: start; }
 
 [data-look='premium'] .stop-card {

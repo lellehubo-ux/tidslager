@@ -27,6 +27,11 @@ describe('backLabel', () => {
     expect(backLabel(['import'])).toBe('Start');
   });
 
+  it('uses the short form of a long name, so the label fits the bar', () => {
+    expect(backLabel(['da-och-nu', 'tona', '31552'])).toBe('Tona');
+    expect(backLabel(['mitt-stockholm', 'mina-gator'])).toBe('Mitt');
+  });
+
   it('says Tillbaka deeper down', () => {
     expect(backLabel(['da-och-nu', 'tidslinje', 'gamla-stan', '1900'])).toBe('Tillbaka');
   });

@@ -1,4 +1,4 @@
-import { useEffect, useRef, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useId, useRef, type MouseEvent, type ReactNode } from 'react';
 import { t } from '../i18n/t';
 
 interface Props {
@@ -12,6 +12,8 @@ interface Props {
 // Esc closes it and the page behind is inert. "Klar" closes it too; there is no drag gesture to learn.
 export function Sheet({ open, onClose, title, children }: Props) {
   const ref = useRef<HTMLDialogElement | null>(null);
+  // Unique per sheet, since a sheet can hold another (a walk stop holds "Om källan").
+  const titleId = useId();
 
   useEffect(() => {
     const dialog = ref.current;
@@ -37,11 +39,11 @@ export function Sheet({ open, onClose, title, children }: Props) {
   };
 
   return (
-    <dialog ref={ref} className="sheet" aria-labelledby="sheet-title" onClick={onClick}>
+    <dialog ref={ref} className="sheet" aria-labelledby={titleId} onClick={onClick}>
       <div className="sheet-inner">
         <div className="sheet-head">
           <span className="sheet-grabber" aria-hidden="true" />
-          <h2 id="sheet-title" className="sheet-title">{title}</h2>
+          <h2 id={titleId} className="sheet-title">{title}</h2>
           <button type="button" className="text-button sheet-close" onClick={() => ref.current?.close()}>
             {t('sheet.close')}
           </button>

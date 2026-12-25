@@ -22,15 +22,18 @@ export function StoryPaper({ story, item }: { story: DailyStory; item: MapDetail
         <p>{story.text}</p>
       </div>
       {!story.approved && <p className="draft-note">{t('home.dagens.draft')}</p>}
+      {/* The hero clamps a long title to three lines, so the whole title and year stand here once. */}
+      <p className="meta story-title">{item.title}{item.year.label !== '-' ? `, ${item.year.label}` : ''}</p>
       <SourceStrip item={item} />
       <div className="action-row">
         {inKartboken && (
           <a className="action-button is-primary" href={`#${kartboken}/${item.id}`}>{t('home.dagens.openMap')}</a>
         )}
+        {/* Same order as under every map: Spara, the post, Dela. */}
+        <SaveButton item={item} />
         <a className="action-button is-secondary" href={item.sourceUrl} target={newTab} rel="noreferrer">
           {t('source.link')} ↗
         </a>
-        <SaveButton item={item} />
         <ShareAction item={item} />
       </div>
     </article>

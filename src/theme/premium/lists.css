@@ -62,7 +62,7 @@
   border-radius: 10px;
   background: var(--color-surface);
   box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.05);
-  animation: tlp-fade-in 320ms var(--ease) both;
+  animation: tlp-fade-in 320ms var(--ease) backwards; /* no fill after the end, so a long list keeps no finished animations alive */
 }
 
 [data-look='premium'] .map-row-text { gap: 1px; }

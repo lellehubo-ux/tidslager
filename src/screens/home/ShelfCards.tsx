@@ -1,14 +1,16 @@
 import { yearText } from '../../arkivet/maps';
+import { CardCredit } from '../../components/CardCredit';
 import { IconChevron, ModeIcon } from '../../components/icons';
 import { CARD_IMAGES } from '../../content/cardImages';
 import { useCatalogMap } from '../../content/useCatalogMap';
 import { useJson } from '../../data/useJson';
 import { t, tOr } from '../../i18n/t';
+import { branchLabel } from '../../nav/labels';
 import type { GeorefIndexEntry } from '../../types';
 import { Shelf } from './Shelf';
 
-// The smaller shelves of the premium Home (DESIGN-V2 §3.3). Pictures are public catalogue maps, decorative here;
-// nothing on Home reads private data or asks for the location.
+// The smaller shelves of the premium Home (DESIGN-V2 §3.3). Pictures are public catalogue maps, each with its
+// credit line right under the card (hard rules 1 and 2); nothing on Home reads private data or asks for the location.
 
 export function HereShelf({ fotter, pictures }: { fotter: string; pictures?: string }) {
   const map = useCatalogMap(CARD_IMAGES['kartan-under-fotterna']);
@@ -25,6 +27,7 @@ export function HereShelf({ fotter, pictures }: { fotter: string; pictures?: str
           <p className="meta">{t('home.here.privacy')}</p>
         </div>
       </div>
+      {map && <CardCredit item={map} />}
     </Shelf>
   );
 }
@@ -46,6 +49,8 @@ export function TonaShelf({ tona }: { tona: string }) {
         </span>
         <span className="tona-lead">{tOr('branchLead.tona', '')} <IconChevron /></span>
       </a>
+      {older && <CardCredit item={older} label={yearText(older)} />}
+      {newer && <CardCredit item={newer} label={yearText(newer)} />}
     </Shelf>
   );
 }
@@ -53,12 +58,13 @@ export function TonaShelf({ tona }: { tona: string }) {
 export function DetectiveShelf({ detective }: { detective: string }) {
   const map = useCatalogMap(CARD_IMAGES.kartdetektiven);
   return (
-    <Shelf id="detective" mode="arkivet" title={tOr('branch.kartdetektiven', 'Kartdetektiven')}>
+    <Shelf id="detective" mode="arkivet" title={branchLabel('kartdetektiven')}>
       <a className="h-card" href={`#${detective}`}>
         <span className="h-card-thumb">{map && <img src={map.thumb} alt="" loading="lazy" />}</span>
         <span className="h-card-title">{t('home.detective.title')}</span>
         <span className="pill-button">{t('home.detective.action')}</span>
       </a>
+      {map && <CardCredit item={map} />}
     </Shelf>
   );
 }

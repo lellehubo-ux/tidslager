@@ -11,6 +11,8 @@ Byggena läggs ut på GitHub Pages i två publika repon: `tidslager-app` (standa
 
 Skriptet stoppar om arbetsträdet har osparade ändringar, kör testerna, bygger, klonar deploy-repot och pushar en vanlig commit (aldrig force) med källcommitten i meddelandet. Sajten är uppe cirka en minut efter pushen.
 
+**enkel är fryst på taggen `enkel-v1.0`.** Lägg ut bara standard från main (`.\scripts\deploy.ps1 -Only standard`). enkel läggs inte ut på nytt från main utan Lelles ok, eftersom main har ändringar som når enkels bygge (ikonposter i manifestet, fältet `made` i datafilerna). Se BESLUT.md 2026-12-25.
+
 ## A3-tryck
 ```powershell
 npm run a3 -- <kart-id>          # print/a3-<id>.pdf ur huvudfilen

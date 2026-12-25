@@ -8,6 +8,30 @@ export type JsonState<T> =
 // Files already fetched in this visit. Back to a list then shows it at once instead of "Hämtar" and a jump.
 const cache = new Map<string, unknown>();
 
+// Fetches still on their way. Several components asking for the same file (Home asks for kartor.json from five
+// places) share one request instead of starting one each.
+const inflight = new Map<string, Promise<unknown>>();
+
+function loadJson<T>(path: string): Promise<T> {
+  if (cache.has(path)) return Promise.resolve(cache.get(path) as T);
+  let pending = inflight.get(path) as Promise<T> | undefined;
+  if (!pending) {
+    pending = (async () => {
+      try {
+        const response = await fetch(`${import.meta.env.BASE_URL}data/${path}`);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = (await response.json()) as T;
+        cache.set(path, data);
+        return data;
+      } finally {
+        inflight.delete(path);
+      }
+    })();
+    inflight.set(path, pending);
+  }
+  return pending;
+}
+
 function initialState<T>(path: string): JsonState<T> {
   return cache.has(path) ? { status: 'ready', data: cache.get(path) as T } : { status: 'loading' };
 }
@@ -23,22 +47,22 @@ export function useJson<T>(path: string): { state: JsonState<T>; retry: () => vo
       return;
     }
     setState({ status: 'loading' });
-    const controller = new AbortController();
+    // The request is shared, so leaving the screen only stops listening; it never cancels it for the others.
+    let gone = false;
     const load = async () => {
       try {
-        const response = await fetch(`${import.meta.env.BASE_URL}data/${path}`, { signal: controller.signal });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const data = (await response.json()) as T;
-        cache.set(path, data);
-        setState({ status: 'ready', data });
+        const data = await loadJson<T>(path);
+        if (!gone) setState({ status: 'ready', data });
       } catch (error) {
-        if (controller.signal.aborted) return;
+        if (gone) return;
         console.error(`Could not load data/${path}`, error);
         setState({ status: 'error' });
       }
     };
     void load();
-    return () => controller.abort();
+    return () => {
+      gone = true;
+    };
   }, [path, attempt]);
 
   return { state, retry: () => setAttempt((n) => n + 1) };
@@ -55,16 +79,7 @@ export function useJsonMany<T>(paths: readonly string[]): { state: JsonState<T[]
     const controller = new AbortController();
     const load = async () => {
       try {
-        const data = await Promise.all(
-          list.map(async (path) => {
-            if (cache.has(path)) return cache.get(path) as T;
-            const response = await fetch(`${import.meta.env.BASE_URL}data/${path}`, { signal: controller.signal });
-            if (!response.ok) throw new Error(`HTTP ${response.status}`);
-            const json = (await response.json()) as T;
-            cache.set(path, json);
-            return json;
-          }),
-        );
+        const data = await Promise.all(list.map((path) => loadJson<T>(path)));
         if (!controller.signal.aborted) setState({ status: 'ready', data });
       } catch (error) {
         if (controller.signal.aborted) return;

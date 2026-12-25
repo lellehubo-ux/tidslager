@@ -26,6 +26,8 @@ export function FirstRun({ onDone }: { onDone: () => void }) {
     const el = dialog.current;
     document.documentElement.classList.add('intro-open');
     if (el && !el.open && typeof el.showModal === 'function') el.showModal();
+    // Start on the first heading, not on "Hoppa över": no focus ring on load, and a screen reader begins with the title.
+    headings.current[0]?.focus({ preventScroll: true });
     return () => {
       document.documentElement.classList.remove('intro-open');
       if (el?.open) el.close();
@@ -62,7 +64,7 @@ export function FirstRun({ onDone }: { onDone: () => void }) {
   return (
     <dialog ref={dialog} className="intro" aria-label={t('intro.label')} onKeyDown={onKey}
       onCancel={(event) => { event.preventDefault(); finish(); }}>
-      <button type="button" className="intro-skip text-button" onClick={finish}>{t('intro.skip')}</button>
+      {!last && <button type="button" className="intro-skip text-button" onClick={finish}>{t('intro.skip')}</button>}
       <div className="intro-track" ref={track} onScroll={onScroll}>
         <PictureSlide index={0} ref={(el) => { headings.current[0] = el; }} imageId={CARD_IMAGES.arkivet ?? 0}
           title={t('intro.1.title')} text={t('intro.1.text')} />

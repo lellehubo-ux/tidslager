@@ -83,7 +83,7 @@
 [data-look='premium'] .catalog-image {
   border-radius: var(--radius);
   background: var(--color-surface);
-  animation: tlp-fade-in 320ms var(--ease) both;
+  animation: tlp-fade-in 320ms var(--ease) backwards; /* no fill after the end, so a long list keeps no finished animations alive */
 }
 
 [data-look='premium'] .skeleton {

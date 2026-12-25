@@ -2,6 +2,13 @@
 
 Svar vid varje GRIND, nyast överst.
 
+## 2026-12-25 – Fable-granskning av ny design, åtgärder (provisoriskt, väntar på Lelle)
+- **Fable-grindvakten** granskade designen för standard före Lelles granskning. Utlåtandet och vad som gjordes står överst i `docs/FABLE-GRANSKNING.md`.
+- **Måste 1–5 gjorda:** stoppen i en promenad öppnas i ett ark med text, bild och alla källfält (föregående/nästa stopp i arket); varje kortbild (startsidans hyllor, "Börja här"-kortet, promenadkortet) har en källrad med upphov, institution, licens och länk; listraderna i lägena visar lägets ikon i stället för en karta utan källa; tomma lägen och introduktionen visar alla fyra delarna; Mina gator och Släkten har en knapp till importen och en rad om hur man lägger in filen.
+- **enkel och frysen:** enkel läggs inte ut på nytt från main utan Lelles ok. Bara `deploy.ps1 -Only standard` tills vidare (står i README). Byggs enkel om ska det ske ur taggen `enkel-v1.0`, om Lelle inte säger annat.
+- **Frågor till Lelle:** se Frågor i Fable-loggen (avvikelsen mot `enkel-v1.0`, upphov utan slutparentes i källan, foton där `bild` är samma fil som `huvudfil`).
+- Spårbarhet: byggt 2026-12-25 i `src/components/CardCredit.tsx`, `src/screens/har/WalkStopSheet.tsx`, `src/components/{BranchEmpty,BranchRow,EmptyState,PageHeader,Sheet,DetailCard}.tsx`, `src/screens/{home,mode,intro,har}/`, `src/data/useJson.ts`, `src/nav/backLabel.ts`, `src/theme/premium/`.
+
 ## 2026-12-25 – Kartprickar i Mitt Stockholm (tolkning, provisoriskt, väntar på Lelle)
 - **Fables öppna fråga** (strykas eller eget delsteg): byggt som eget delsteg, sista punkten i steg 9.
 - **Tolkning:** under en egen plats i Mina gator visas "Kartor som är markerade här": katalogens kartor vars markering i Stockholmskällan (`pins`) ligger inom 250 m från platsen, annars inom 1 000 m, högst 12, närmast först. Samma avståndslogik och radier som På väg förbi (`src/har/nearby.ts`). Varje karta har texten "Stockholmskällans markering, ungefär här", upphov, institution, licens och länk till posten, och öppnas i appen under platsen (`mina-gator/<plats>/<karta>`).
@@ -27,7 +34,7 @@ Svar vid varje GRIND, nyast överst.
   - *Inbyggd känsla:* sidövergångar, tryckåterkoppling, kort vibration vid svar och Spara (bara installerad app), statusradens färg över heron. Allt av vid reducerad rörelse.
   - *PWA:* `viewport-fit=cover`, Apple-metataggar, genvägar (Var är jag?, Kartboken, Tona mellan åren) bara i standard.
   - *CSS:* `premium.css` (932 rader) är delad i `src/theme/premium/` (20 filer, alla under 200 rader). Ett test kräver att varje regel ligger under `[data-look='premium']`.
-- **enkel:** oförändrad. Inga ändringar i `index.css`, profilerna eller `tokens.looks.plain`. Byggd `index.html` och manifest är byte-identiska med före (bortsett från filhashar). Delade skärmar ändras med en rad var.
+- **enkel:** oförändrad i utseende och beteende. Inga ändringar i `index.css`, profilerna eller `tokens.looks.plain`. Byggd `index.html` och manifest är identiska med design-v2-grenens bas (e4db19d), bortsett från filhashar; mot `enkel-v1.0` skiljer apple-touch-icon (`icon-kartor-180.png`), maskable-posten för 512-ikonen och fältet `made` i datafilerna. *Rättat 2026-12-25 efter Fable-granskningen; meningen sa först "byte-identiska med före".* Det är en medveten avvikelse från frysen som Lelle får bekräfta. Delade skärmar ändras med en rad var.
 - **Provisoriskt, väntar på Lelle:**
   1. Fliknamnet **"Start"** (alternativ "I dag").
   2. Kort fliknamn **"Mitt"** på smala telefoner under 424 px (alternativ: hela "Mitt Stockholm" i 10 px).

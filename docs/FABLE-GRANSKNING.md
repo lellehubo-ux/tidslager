@@ -4,6 +4,55 @@ Utlåtanden från `fable-grindvakt` vid varje GRIND, nyast överst.
 
 ---
 
+## Fable-granskning – ny design för standard (design-v2, features-a, kartprickar) – 2026-12-25
+
+Utlåtande: **GODKÄND MED ÄNDRINGAR**
+
+Granskningen gjordes före Lelles granskning av designen, som BESLUT 2026-12-25 kräver. Underlag: main efter sammanslagningen av `wf/design-v2`, `wf/features-a` och `wf/kartprickar` (db81128), webbläsarprov på telefonbredd och dator, BESLUT.md, DESIGN-V2.md, UX-OVERSYN.md.
+
+### Måste åtgärdas (alla gjorda 2026-12-25)
+1. **Promenader: tryck på ett stopp visade ingen berättelse.** Kartan zoomade och stoppet markerades, men texten låg ~2300 px längre ned. *Gjort:* tryck på en siffra på kartan eller på ett stoppkort öppnar stoppet i ett ark (`src/screens/har/WalkStopSheet.tsx`) med text, bild, titel och år, upphov, institution, licens, Spara och Stockholmskällan, samt Föregående/Nästa stopp. Provat i webbläsaren på 390 px. Den vanliga listan under kartan står kvar.
+2. **Kortbilder utan källrad** (Tona-kortet, Kartdetektiven, Där du står, "Börja här"-kortet, 52 px-miniatyrerna i lägenas listor). *Gjort:* ny `src/components/CardCredit.tsx` ("upphov · institution · licens · Stockholmskällan ↗") direkt under varje kort, utanför kortets länk; Tona får en rad per karta med årtal. Listraderna i lägena visar lägets ikon i stället för en karta.
+3. **Tomt läge och introduktion med ofullständig källa.** *Gjort:* `EmptyState` visar upphov, institution, licens och länk; introduktionens bilder har fått licensen. ↗ bryts inte längre på egen rad.
+4. **Mina gator ledde ingenstans.** *Gjort:* Mina gator och Släkten har en knapp "Lägg in på enheten" till importen (bara när profilen har `features.import`) och en rad om vilken fil som läggs in och att inget skickas över nätet. Sparat hade redan en knapp till Kartboken.
+5. **Katalogkartor som kortbilder utan källa** (samma som 2, med filer och rader). Gjort enligt förslaget.
+
+### Bör åtgärdas – gjorda
+- Brödsmulan ovanför rubriken i grenar är borta (Tillbaka och fliken säger redan var man är).
+- Tillbaka-etiketter får korta former (`back.short.*`: "‹ Tona", "‹ Mitt", "‹ Kartan" …) i stället för att klippas.
+- Samma knappordning överallt: Spara, Stockholmskällan, Dela (Dagens ändrad).
+- Promenader-listan: promenaden som stort kort med kartan, antal stopp och kartans källrad.
+- Stoppraden har 16 px marginal till vänster (`scroll-padding-inline`).
+- Introduktionen: "Hoppa över" syns inte på sista bilden, fokus börjar på första rubriken (ingen fokusring på knappen vid start).
+- Bildtexten i promenaden: punkt i slutet av titeln tas bort bara i sammanfogningen med året (`src/components/caption.ts`, med test).
+- `kartor.json` hämtas en gång per sidladdning (delad pågående hämtning i `useJson`); miniatyrernas intoning håller inga avslutade animationer kvar (`backwards` i stället för `both`).
+- Startsidan utan berättelse visar inte "Dagens tidsresa" över reservkartan (`overline: false`).
+- Hela titeln och året står i texten under heron (heron klipper till tre rader).
+- Dator: mörkare toning bakom herons text.
+- `tOr('branch.kartdetektiven', 'Kartdetektiven')` ersatt med `branchLabel`.
+- BESLUT-meningen om byte-identiska filer rättad, och en rad i BESLUT och README om att enkel inte läggs ut från main utan Lelles ok.
+
+### Bör åtgärdas – inte gjorda, och varför
+- *Undertitel eller intro, inte båda:* introtexterna på skärmarna delas med enkel och får inte ändras; att ta bort undertiteln kräver genomgång gren för gren. Väntar.
+- *Aktiv flik till roten:* fanns redan (`tabHref` ger flikens rot för aktiv flik, tryck går till roten eller rullar upp, med test). Inget ändrat.
+- *Knappen "Läs dagens tidsresa":* behålls. Heron fyller skärmen på telefon och knappen är vägen ned till texten.
+- *Hyllornas överrader och Promenader på startsidan:* ordningen och innehållet på startsidan är ett designbeslut (DESIGN-V2 §3.3), lämnas till Lelle.
+- *Tona: reglaget nära helskärmsknappen och svart kant:* behöver prov på enhet, inte gjort.
+- *Introduktionen: glipan ovanför bild 2 och kanten av bild 2 på bild 3:* gick inte att återskapa utan enhetsprov, inte gjort.
+- *Kartboken: bara upphov under miniatyren:* provisoriskt beslut 3 i BESLUT väntar på Lelle.
+- *"Mentzer, Thure von (1807-1892" utan slutparentes:* felet finns i källan (`data/raw/poster.jsonl`, 6 poster), inte i byggskriptet. Källtext visas oförändrad. Se fråga 2.
+- *Foton där `thumb` är samma fil som `huvudfil`:* stämmer (t.ex. alla sju promenadstopp). Stockholmskällans `bild` pekar på samma fil som `huvudfil` för foton; det finns ingen mindre fil att visa. Se fråga 3.
+- *Riddarhusets bildtext upprepar alt-texten:* titeln i källan är lång; den visas oförändrad.
+
+### Frågor till Lelle
+1. **Avvikelse från frysen:** mot `enkel-v1.0` skiljer apple-touch-icon, maskable-posten och fältet `made` i datafilerna. Godkänner du det, eller ska enkel byggas ur taggen om den någon gång läggs ut igen?
+2. Upphov utan slutparentes i källan: visa som det står (nu), eller får appen sluta parentesen i visningen?
+3. Foton där `bild` = `huvudfil`: räcker det att regeln gäller kartor (som har en egen zoombild), eller ska foton få en egen nedskalad bild i byggsteget?
+
+Tester efter åtgärderna: `npx tsc -b` rent, `npm test` 369 av 369, `npm run build` och `npm run build:enkel` ok.
+
+---
+
 ## Fable-granskning – Promenader, Kartdetektiven, 31552 – 2026-12-24
 
 Utlåtande: **GODKÄND MED ÄNDRINGAR**

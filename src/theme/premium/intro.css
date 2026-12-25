@@ -80,7 +80,7 @@ html[data-look='premium'].intro-open { overflow: hidden; }
   line-height: 1.4;
 }
 
-[data-look='premium'] .intro-credit a { color: inherit; }
+[data-look='premium'] .intro-credit a { color: inherit; white-space: nowrap; }
 
 [data-look='premium'] .intro-body { padding: var(--space-5) var(--gutter) var(--space-3); }
 [data-look='premium'] .is-ways .intro-body { padding-top: calc(var(--safe-top) + 72px); }

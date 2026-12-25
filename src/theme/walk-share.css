@@ -15,3 +15,11 @@
   flex-basis: 100%;
   overflow-wrap: anywhere;
 }
+
+/* A walk stop in its sheet: text, picture with facts, then previous and next stop. */
+[data-look='premium'] .walk-stop-sheet .description { margin-top: 0; }
+[data-look='premium'] .walk-stop-nav { justify-content: space-between; margin-top: var(--space-4); }
+[data-look='premium'] .walk-stop-nav .is-primary:only-child { margin-left: auto; }
+
+/* Promenader list: one large card per walk. */
+[data-look='premium'] .walk-cards { display: grid; gap: var(--space-5); margin: var(--space-4) 0 0; padding: 0; list-style: none; }

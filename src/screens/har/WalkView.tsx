@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import type { ReactZoomPanPinchContentRef } from 'react-zoom-pan-pinch';
 import { DetailCard } from '../../components/DetailCard';
 import { ItemFacts } from '../../components/ItemFacts';
@@ -16,6 +16,7 @@ import { profile } from '../../profile';
 import { premium } from '../../profile/look';
 import type { GeorefFile, MapDetail, Walk } from '../../types';
 import '../../theme/walk-share.css';
+import { WalkStopSheet } from './WalkStopSheet';
 
 // One walk: its map with numbered stops (and your own position if you ask), then each stop with picture and text.
 export function WalkView({ walk }: { walk: Walk }) {
@@ -65,19 +66,27 @@ function Walking({ walk, file, item }: { walk: Walk; file: GeorefFile; item: Map
   const stopRefs = useRef<Array<HTMLSpanElement | null>>([]);
   const cardRefs = useRef<Array<HTMLElement | null>>([]);
   const [selected, setSelected] = useState<number | null>(null);
-  // A stop card brings its number on the map into view (premium look).
-  const showStop = (i: number) => {
+  // The stop whose story is open in the sheet (premium look).
+  const [open, setOpen] = useState<number | null>(null);
+  const closeSheet = useCallback(() => setOpen(null), []);
+  const markStop = (i: number) => {
     setSelected(i);
+    cardRefs.current[i]?.scrollIntoView({ behavior: scrollBehavior(), block: 'nearest', inline: 'center' });
+  };
+  // A stop card brings its number on the map into view and opens its story in a sheet (premium look).
+  const showStop = (i: number) => {
+    markStop(i);
+    setOpen(i);
     const el = stopRefs.current[i];
     if (el) void zoomRef.current?.zoomToElement(el, 3, 400);
   };
-  // A tap on a number on the map brings that stop's card into view and marks it: the card in the sideways row
-  // (premium look), otherwise the stop in the list below.
+  // A tap on a number on the map marks that stop. Premium look: its story opens in a sheet; plain look: the stop in
+  // the list below scrolls into view.
   const onMapTap = (px: number, py: number, imagePxPerScreenPx: number) => {
     const i = nearestStop(walk.stops, px, py, STOP_TAP_RADIUS * imagePxPerScreenPx);
     if (i === null) return;
-    setSelected(i);
-    cardRefs.current[i]?.scrollIntoView({ behavior: scrollBehavior(), block: 'nearest', inline: 'center' });
+    markStop(i);
+    if (premium) setOpen(i);
   };
   const count = walk.stops.length;
 
@@ -138,6 +147,7 @@ function Walking({ walk, file, item }: { walk: Walk; file: GeorefFile; item: Map
           ))}
         </ol>
       )}
+      {premium && <WalkStopSheet walk={walk} index={open} onClose={closeSheet} onGo={showStop} />}
       <ol className="walk-list">
         {walk.stops.map((s, i) => (
           <li key={s.name} ref={premium ? undefined : (el) => { cardRefs.current[i] = el; }}

@@ -131,3 +131,6 @@
 [data-look='premium'] .colophon-rule { width: 48px; height: 1px; background: var(--color-gold); }
 [data-look='premium'] .colophon-wordmark .wordmark-rule { display: none; }
 [data-look='premium'] .colophon .meta { max-width: 36ch; margin: 0; }
+
+/* Credit lines on Home sit inside the shelf gutter, right under their card. */
+[data-look='premium'] .shelf .card-credit { padding: 0 var(--space-1); }

@@ -17,8 +17,8 @@ export const PictureSlide = forwardRef<HTMLHeadingElement, { imageId: number; ti
           {map && <img src={map.thumb} alt="" />}
           {map && (
             <p className="intro-credit">
-              {map.creator} · {map.institution} ·{' '}
-              <a href={map.sourceUrl} target={newTab} rel="noreferrer">{t('source.link')} ↗</a>
+              {map.creator} · {map.institution} · {map.licence} ·{' '}
+              <a href={map.sourceUrl} target={newTab} rel="noreferrer">{t('source.link')}&nbsp;↗</a>
             </p>
           )}
         </div>

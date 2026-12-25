@@ -12,8 +12,8 @@ interface Props {
   branch?: BranchId;
 }
 
-// Large title of a mode or branch root (premium look, DESIGN-V2 §2.3). A branch shows its mode above the title,
-// with the mode's icon, so the user always sees which part of the app they are in.
+// Large title of a mode or branch root (premium look, DESIGN-V2 §2.3). A mode shows its icon above the title. A
+// branch does not repeat its mode: Back ("‹ Arkivet") and the active tab already say where the user is.
 export function PageHeader({ kind, mode, branch }: Props) {
   const sentinel = useSentinel();
   const isBranch = kind === 'branch' && branch;
@@ -22,13 +22,7 @@ export function PageHeader({ kind, mode, branch }: Props) {
   const needs = isBranch ? BRANCH_NEEDS[branch] : undefined;
   return (
     <header className="page-header" data-kind={kind}>
-      {isBranch ? (
-        <a className="page-overline" href={`#/${mode}`}>
-          <ModeIcon mode={mode} /> {modeLabel(mode)}
-        </a>
-      ) : (
-        <span className="page-mode-icon"><ModeIcon mode={mode} /></span>
-      )}
+      {!isBranch && <span className="page-mode-icon"><ModeIcon mode={mode} /></span>}
       <h1 className="large-title">{title}</h1>
       {lead && <p className="page-lead">{lead}</p>}
       {needs && <NeedsTag needs={needs} />}

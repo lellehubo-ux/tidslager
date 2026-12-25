@@ -65,6 +65,6 @@ function FallbackCover() {
   if (!map) return <HomeHero content={{ kind: 'loading' }} />;
   return (
     <HomeHero content={{ kind: 'item', item: map, title: t('home.hero.fallbackTitle'), year: yearText(map),
-      text: t('home.dagens.empty'), readable: false }} />
+      text: t('home.dagens.empty'), readable: false, overline: false }} />
   );
 }

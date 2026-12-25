@@ -2,15 +2,16 @@ import { t, tOr } from '../i18n/t';
 import { BRANCH_NEEDS } from '../nav/featured';
 import { branchLabel } from '../nav/labels';
 import type { BranchId } from '../types';
-import { IconChevron, IconDevice, IconLocate } from './icons';
+import { IconChevron, IconDevice, IconLocate, ModeIcon } from './icons';
 
-// One row of a mode's grouped list (premium look, DESIGN-V2 §4): thumbnail, name, one line on what is there and
-// what it uses. An unbuilt branch is a quiet row without a link.
-export function BranchRow({ branch, href, thumb, unbuilt = false }: { branch: BranchId; href: string; thumb?: string; unbuilt?: boolean }) {
+// One row of a mode's grouped list (premium look, DESIGN-V2 §4): the mode's icon, name, one line on what is there
+// and what it uses. No map thumbnail here, since a row has no room for its credit. An unbuilt branch is a quiet row
+// without a link.
+export function BranchRow({ branch, href, mode, unbuilt = false }: { branch: BranchId; href: string; mode: string; unbuilt?: boolean }) {
   const needs = BRANCH_NEEDS[branch];
   const inner = (
     <>
-      <span className="branch-row-thumb">{thumb && <img src={thumb} alt="" loading="lazy" />}</span>
+      <span className="branch-row-icon"><ModeIcon mode={mode} /></span>
       <span className="branch-row-text">
         <span className="branch-row-title">{branchLabel(branch)}</span>
         <span className="branch-row-lead">
