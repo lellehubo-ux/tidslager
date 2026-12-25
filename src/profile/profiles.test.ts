@@ -11,7 +11,7 @@ const MODE_IDS: ModeId[] = ['har', 'da-och-nu', 'arkivet', 'mitt-stockholm'];
 const BRANCH_IDS: BranchId[] = [
   'bilder-harifran', 'kartan-under-fotterna', 'promenader', 'pa-vag-forbi',
   'tidslinje', 'tona', 'forsvunnet',
-  'kartboken', 'kartmakarna', 'kartdetektiven', 'utskrift',
+  'kartboken', 'bildarkivet', 'kartmakarna', 'kartdetektiven', 'utskrift',
   'mina-gator', 'slakten', 'minnen', 'sparat',
 ];
 const FEATURE_IDS: FeatureId[] = ['geolocation', 'editOwnPlaces', 'print', 'import', 'darkTheme', 'externalLinksInNewTab'];

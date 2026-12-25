@@ -5,14 +5,14 @@ export type JsonState<T> =
   | { status: 'error' }
   | { status: 'ready'; data: T };
 
-// Files already fetched in this visit. Back to a list then shows it at once instead of "Hämtar" and a jump.
+// Files already fetched in this visit (also read synchronously through cachedJson). Back to a list then shows it at once instead of "Hämtar" and a jump.
 const cache = new Map<string, unknown>();
 
 // Fetches still on their way. Several components asking for the same file (Home asks for kartor.json from five
 // places) share one request instead of starting one each.
 const inflight = new Map<string, Promise<unknown>>();
 
-function loadJson<T>(path: string): Promise<T> {
+export function loadJson<T>(path: string): Promise<T> {
   if (cache.has(path)) return Promise.resolve(cache.get(path) as T);
   let pending = inflight.get(path) as Promise<T> | undefined;
   if (!pending) {
@@ -93,4 +93,9 @@ export function useJsonMany<T>(paths: readonly string[]): { state: JsonState<T[]
   }, [key, attempt]);
 
   return { state, retry: () => setAttempt((n) => n + 1) };
+}
+
+/** The file is already in memory, so a screen can render it in its first pass (scroll restore). */
+export function cachedJson<T>(path: string): T | undefined {
+  return cache.get(path) as T | undefined;
 }

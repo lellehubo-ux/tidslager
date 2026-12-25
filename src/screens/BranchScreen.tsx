@@ -1,3 +1,4 @@
+import { Suspense, lazy } from 'react';
 import { t } from '../i18n/t';
 import type { BranchId } from '../types';
 import { BranchPlaceholder } from './BranchPlaceholder';
@@ -19,12 +20,21 @@ import { Slakten } from './mitt/Slakten';
 import { Sparat } from './mitt/Sparat';
 import { AreaPicker, DecadeList, isKnownArea } from './tidslinje/Tidslinje';
 
+// Bildarkivet (standard only) is its own chunk: a profile without the branch never downloads it.
+const Bildarkivet = lazy(async () => ({ default: (await import('./arkivet/Bildarkivet')).Bildarkivet }));
+
 // Picks the screen for a branch. `rest` is what follows the branch in the route, e.g. a map id or a maker slug.
 export function BranchScreen({ branch, rest }: { branch: BranchId; rest: string[] }) {
   const [detail] = rest;
   switch (branch) {
     case 'kartboken':
       return detail ? <KartDetail id={detail} /> : <Kartboken />;
+    case 'bildarkivet':
+      return (
+        <Suspense fallback={<p role="status">{t('data.loading')}</p>}>
+          <Bildarkivet rest={rest} />
+        </Suspense>
+      );
     case 'kartdetektiven':
       return <Kartdetektiven />;
     case 'utskrift':

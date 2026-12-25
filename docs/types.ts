@@ -106,6 +106,29 @@ export interface PagedList {
 export type DecadeList = PagedList & { decade: string };               // omraden/<id>/<decade>.json
 export type StreetList = PagedList & { slug: string; name: string; count: number }; // gator/<slug>.json
 
+// bilder/index.json (Bildarkivet, scripts/build-bilder.mjs): every Foto, Bildkonst and Ritning with an image and a
+// licence. Repeated strings live once here; rows point at them by position. Decades oldest first, 'okand' last.
+export interface PictureIndex {
+  total: number;
+  thumbBase: string;           // prefix removed from row thumbs that start with it
+  sourceBase: string;          // sourceUrl = sourceBase + id unless the row carries its own
+  areas: string[];             // area ids in bit order of PictureRow[11]
+  types: string[];
+  creators: string[];
+  institutions: string[];
+  licences: string[];
+  decades: { decade: string; count: number; areas: number[]; files: string[] }[]; // areas: count per area id
+}
+
+// One picture in bilder/<decade>.json (PagedList shape, `items` are rows):
+// [id, title, tid (verbatim), from, to, type, creator, institution, licence, thumb, objectId, areaMask,
+//  full?, alt?, sourceUrl?]. Index fields point into PictureIndex; optional slots are 0 or '' when empty.
+export type PictureRow = [
+  number, string, string, number | null, number | null, number, number, number, number, string, string, number,
+  (string | 0)?, string?, (string | 0)?,
+];
+export interface PictureFile { decade?: string; items: PictureRow[]; pages?: string[] }
+
 /** @deprecated Replaced by AreaIndex; the catalogue does not list item ids per area. */
 export interface Area { id: string; name: string; pattern: string; itemIds: number[] }
 
@@ -190,7 +213,7 @@ export type ModeId = 'har' | 'da-och-nu' | 'arkivet' | 'mitt-stockholm';
 export type BranchId =
   | 'bilder-harifran' | 'kartan-under-fotterna' | 'promenader' | 'pa-vag-forbi'
   | 'tidslinje' | 'tona' | 'forsvunnet'
-  | 'kartboken' | 'kartmakarna' | 'kartdetektiven' | 'utskrift'
+  | 'kartboken' | 'bildarkivet' | 'kartmakarna' | 'kartdetektiven' | 'utskrift'
   | 'mina-gator' | 'slakten' | 'minnen' | 'sparat';
 
 export type FeatureId = 'geolocation' | 'editOwnPlaces' | 'print' | 'import' | 'darkTheme' | 'externalLinksInNewTab';

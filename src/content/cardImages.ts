@@ -13,6 +13,8 @@ export const CARD_IMAGES: Record<string, number> = {
   tona: 31552,
   forsvunnet: 35390,
   kartboken: 24365,
+  // Bildarkivet shows pictures, but the card picture stays a map: the cards credit maps only (empty.credit).
+  bildarkivet: 28795,
   kartmakarna: 31587,
   kartdetektiven: 33635,
   utskrift: 9714,

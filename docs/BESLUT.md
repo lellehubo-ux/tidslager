@@ -2,6 +2,16 @@
 
 Svar vid varje GRIND, nyast överst.
 
+## 2026-12-25 – Bildarkivet: alla bilder i Arkivet (Lelles önskemål, standard; val provisoriskt, väntar på Lelle)
+- **Önskemål:** "Avdelningen arkivet måste berikas med bilder, kanske alla tillgängliga, sorterade på ett bra sätt för optimal upplevelse."
+- **Gjort:** ny gren `bildarkivet` ("Bildarkivet") i läget Arkivet, bara i `profiles/standard.json` (efter Kartboken). enkel är orörd. Alla 26 051 poster av typen Foto, Bildkonst och Ritning som har bild och licens finns med. Varje bild bär titel, `tid` ordagrant, år, upphov, institution, licens, objekt-id, länk till posten och bild-URL.
+- **Data:** `npm run build:bilder` (körs också av `npm run build:data`) strömmar `poster.jsonl` och skriver `public/data/bilder/`: `index.json` (38 kB, ordlistor och antal per årtionde och område) plus en fil per årtionde, delad under 400 kB. Totalt 62 filer, 5,1 MB. Raderna är kompakta listor (`PictureRow` i `docs/types.ts`).
+- **Sortering (provisoriskt):** äldst först som Kartboken, ett kapitel per årtionde. Alla årtionden före 1600 (14 st med 1–2 bilder var) är ett gemensamt kapitel, "Före 1600". Bilder utan tolkbart år sist under "Utan årtal". En klistrig remsa med årtionden hoppar mellan kapitlen.
+- **Filter (provisoriskt):** områdeschips (Gamla stan, Södermalm, Östermalm, City, samma mönster som Platsens tidslinje; bara ungefär hälften av bilderna hör till något av dem) och fritextsökning i titlarna. Sökningen hämtar alla årtiondesfiler en gång (cirka 5 MB okomprimerat).
+- **Kort och bildsida:** kortet visar bild, år, titel och upphov (som Kartbokens rader). Bildsidan är den vanliga objektvyn med upphov, institution, licens, Spara, Dela, Om källan och länk till Stockholmskällan.
+- **Bildfilen:** för 97 % av fotona är `bild` samma fil som `huvudfil`, ofta 1 000–2 600 px. Den används ändå, som för promenaderna, eftersom källan inte har mindre bilder. Korten laddas lat och bara för kapitel nära skärmen. Kortens bilder har markeringen `?galleri=1` så att servicearbetarens lilla bildcache (50 poster) inte trängs ut. De cachas bara i webbläsarens vanliga cache. Bildsidan och sparade bilder cachas som förut.
+- Spårbarhet: byggt 2026-12-25 i `scripts/build-bilder.mjs`, `scripts/lib/pictures.mjs` (+ tester), `src/bildarkiv/`, `src/screens/arkivet/{Bildarkivet,PictureChapter,PictureCard,PictureDetail,DecadeStrip}.tsx`, `src/theme/premium/bildarkiv.css`, `src/pwa/cacheRules.ts`, `docs/types.ts`, `profiles/standard.json`, `src/i18n/sv.json`.
+
 ## 2026-12-25 – Bildspel i Dagens tidsresa på startsidan (Lelles önskemål, premium)
 - **Önskemål:** "klicka/scrolla fram fler bilder, som ett bildspel" i Dagens tidsresa utan att gå till andra delar.
 - **Gjort:** hjälten på startsidan (standard, premiumutseendet) är nu ett bildspel. Bild 1 är dagens tidsresa, därefter kommer alla andra godkända berättelser i den ordning som de kommande dagarna visar dem (`storySequence` i `src/content/pickStory.ts`, med test). Svep i sidled, knapparna Föregående/Nästa, räknaren "3 / 30" och piltangenterna. Ingen automatisk bläddring. Varje bild visar titel, år och hela källraden (upphov · institution · licens · Stockholmskällan ↗). Pappret under följer aktuell bild: berättelsens godkända text, källremsa, Spara och Dela. Bara aktuell bild och grannarna hämtas; fel visas per bild med Försök igen.

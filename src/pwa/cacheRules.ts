@@ -2,8 +2,10 @@
 // so these must be regex literals: functions lose their closure in sw.js.
 
 // Hotlinked thumbnails from Stockholmskällan (302 → Azure blob). No CORS headers, so they are cached as opaque responses (status 0).
+// Bildarkivet's gallery cards carry ?galleri=1 (src/bildarkiv/pictures.ts) and are left to the browser's own cache:
+// scrolling thousands of cards would otherwise push the walk, saved and opened pictures out of the 50-entry cache.
 export const SOURCE_IMAGE_PATTERN =
-  /^https:\/\/(stockholmskallan\.stockholm\.se|sklivedata\.blob\.core\.windows\.net)\//;
+  /^https:\/\/(stockholmskallan\.stockholm\.se|sklivedata\.blob\.core\.windows\.net)\/(?!.*[?&]galleri=1(&|$))/;
 
 // Zoom images on GitHub Pages (see src/config.ts). CORS enabled, cached as real 200 responses.
 export const ZOOM_IMAGE_PATTERN = /^https:\/\/lellehubo-ux\.github\.io\/tidslager-zoom\//;
