@@ -129,6 +129,14 @@ export type PictureRow = [
 ];
 export interface PictureFile { decade?: string; items: PictureRow[]; pages?: string[] }
 
+// texter/<bucket>.json (scripts/build-texter.mjs, provisional, BESLUT 2026-12-25): the source's own text for
+// pictures, which list files leave out. Keyed by post id; bucket = Math.floor(id / 500). Only posts with text.
+export interface ItemText {
+  d?: string;                  // beskrivning, verbatim (trimmed)
+  p?: string[];                // plats_ovriga then plats_kvarter, deduplicated
+}
+export type TextBucket = Record<string, ItemText>;
+
 /** @deprecated Replaced by AreaIndex; the catalogue does not list item ids per area. */
 export interface Area { id: string; name: string; pattern: string; itemIds: number[] }
 

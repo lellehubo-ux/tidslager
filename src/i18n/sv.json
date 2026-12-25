@@ -35,6 +35,8 @@
   "item.credit": "{creator}, {institution}",
   "item.licence": "Licens: {licence}",
   "item.source": "Källa: Stockholmskällan, post {id}",
+  "item.fromSource": "Ur Stockholmskällan",
+  "item.places": "Plats: {places}",
   "data.loading": "Hämtar",
   "data.error": "Kunde inte hämta innehållet. Kontrollera att du är ansluten till internet och försök igen.",
   "area.gamla-stan": "Gamla stan",

@@ -2,6 +2,14 @@
 
 Svar vid varje GRIND, nyast överst.
 
+## 2026-12-25 – Källans egen text på bildsidan (tekniskt val, provisoriskt, väntar på Lelle)
+- **Problem:** listfilerna (`omraden/`, `gator/`, `bilder/`) saknar `beskrivning` för att hållas små, så en öppnad bild i Bildarkivet, tidslinjen eller gatualbumet visade bara titel, år och upphov.
+- **Gjort:** ett textlager `public/data/texter/<hink>.json`, nyckel = post-id, hink = `Math.floor(id / 500)`. Varje post: `d` = `beskrivning` ordagrant (bara trimmad), `p` = `plats_ovriga` följt av `plats_kvarter`, dubbletter borttagna. Bara Foto, Bildkonst och Ritning med bild och minst ett av fälten; kartor har redan `kartor/<id>.json`. Inga sökord.
+- **Storlek:** 22 452 bilder med text, varav 6 247 med beskrivning. 73 filer, 4,2 MB totalt, största 214 kB (`65.json`). En hink hämtas först när en bild öppnas och cachas sedan av service workern som övriga katalogfiler.
+- **Visning:** under titel och år visas "Ur Stockholmskällan" och beskrivningen i stycken, sedan "Plats: …". Samma i det enkla och det nya utseendet (`ItemView`, före faktarutan). Offline eller utan text visas vyn som förut.
+- **Provisoriskt:** hinkstorleken och att platser visas som en rad kan ändras efter Lelles prov.
+- Spårbarhet: byggt 2026-12-25 i `scripts/build-texter.mjs`, `scripts/lib/texts.mjs` (+ test), `src/texter/`, `src/components/SourceText.tsx` (+ test), `src/components/ItemLookup.tsx`, `src/index.css`, `src/i18n/sv.json`, `docs/types.ts`, `package.json` (`build:texter`, ingår i `build:data`), `public/data/texter/`.
+
 ## 2026-12-25 – Fråga: chatt med AI som söker och presenterar (Lelles beslut, standard)
 - **Önskemål:** "Det måste finnas en mycket väl utvecklad chattfunktion ... förslag på frågor ... komplettera och berika genom websök, men det behövs ett tak på max 50 kr per månad. Använd enkla modeller, dra inte slutsatser och resonera inte så djupt utan sök, presentera."
 - **Bryter den gamla regeln** "ingen server, inga AI-anrop i appen" (CLAUDE.md, Stack). Lelle beslutade 2026-12-25: en liten Node/Express-tjänst på Railway (`server/chat/`), upplåsning med en kod som anges en gång per enhet (ingen inloggning), modell Claude Haiku 4.5 (`claude-haiku-4-5-20251001`, styrs av `CHAT_MODEL`). Appen själv är fortfarande statisk; utan tjänst visar Fråga en lugn förklaring. Bara standard; enkel är orörd (ingen `chat`, ingen `chatEndpoint`).

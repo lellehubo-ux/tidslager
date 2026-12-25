@@ -10,7 +10,7 @@ export const SOURCE_IMAGE_PATTERN =
 // Zoom images on GitHub Pages (see src/config.ts). CORS enabled, cached as real 200 responses.
 export const ZOOM_IMAGE_PATTERN = /^https:\/\/lellehubo-ux\.github\.io\/tidslager-zoom\//;
 
-// Catalogue files fetched at runtime (everything under /data/ that is not precached).
+// Catalogue files fetched at runtime (everything under /data/ that is not precached), the texter/ buckets included.
 export const CATALOGUE_PATTERN = /\/data\/.+\.json$/;
 
 // Only the index files are precached; per-item, per-decade and per-street files are cached on first use.
