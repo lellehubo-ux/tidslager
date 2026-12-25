@@ -1,3 +1,4 @@
+import { BranchEmpty } from '../../components/BranchEmpty';
 import { yearText } from '../../arkivet/maps';
 import { LoadState } from '../../data/LoadState';
 import { useJson, useJsonMany } from '../../data/useJson';
@@ -51,7 +52,7 @@ function PairList({ pairs, item }: { pairs: MapPair[]; item: (id: number) => Lis
     <section>
       <p>{t('tona.intro')}</p>
       {pairs.length === 0 ? (
-        <p>{t('tona.empty')}</p>
+        <BranchEmpty branch="tona" />
       ) : (
         <>
           <h2>{t('tona.choose')}</h2>

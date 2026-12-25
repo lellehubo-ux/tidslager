@@ -20,4 +20,11 @@ describe('look (UX review 2026-12-24)', () => {
     expect(resolveColors(standard, false)).toBe(tokens.looks.premium.light);
     expect(resolveColors(standard, true)).toBe(tokens.looks.premium.dark);
   });
+
+  it('leaves the plain token group untouched by premium additions (DESIGN-V2 §7.1)', () => {
+    const colorKeys = ['paper', 'surface', 'ink', 'inkMuted', 'line', 'accent', 'onAccent', 'focus', 'error'];
+    expect(Object.keys(tokens.looks.plain)).toEqual(['light', 'dark', 'fontSizeBase', 'radius']);
+    expect(Object.keys(tokens.looks.plain.light)).toEqual(colorKeys);
+    expect(Object.keys(tokens.looks.plain.dark)).toEqual(colorKeys);
+  });
 });

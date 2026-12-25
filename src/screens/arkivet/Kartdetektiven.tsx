@@ -5,6 +5,7 @@ import { ItemFacts } from '../../components/ItemFacts';
 import { zoomUrl } from '../../config';
 import { LoadState } from '../../data/LoadState';
 import { useJson } from '../../data/useJson';
+import { haptic } from '../../nav/haptic';
 import { t } from '../../i18n/t';
 import type { ListItem } from '../../types';
 import { KARTBOKEN_PATH } from './Kartboken';
@@ -33,6 +34,7 @@ function Game({ items }: { items: ListItem[] }) {
   const choose = (id: number) => {
     if (guess !== null) return;
     setGuess(id);
+    haptic(id === round.answer.id ? 'success' : 'error');
     setScore((s) => ({ right: s.right + (id === round.answer.id ? 1 : 0), played: s.played + 1 }));
   };
   const next = () => {

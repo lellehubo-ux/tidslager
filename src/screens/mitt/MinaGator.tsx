@@ -1,3 +1,4 @@
+import { BranchEmpty } from '../../components/BranchEmpty';
 import { ItemLookup } from '../../components/ItemLookup';
 import { t } from '../../i18n/t';
 import { useRestoreScroll } from '../../nav/screenMemory';
@@ -16,7 +17,7 @@ export function MinaGator({ rest }: { rest: string[] }) {
 
 function MinaGatorBody({ places, rest }: { places: MyPlace[]; rest: string[] }) {
   const [placeId, itemId] = rest;
-  if (places.length === 0) return <p>{t('minagator.empty')}</p>;
+  if (places.length === 0) return <BranchEmpty branch="mina-gator" />;
   if (!placeId) return <PlaceList places={places} />;
   const place = places.find((p) => p.id === placeId);
   if (!place) return <p>{t('minagator.notFound')}</p>;

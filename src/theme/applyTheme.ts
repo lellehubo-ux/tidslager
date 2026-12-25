@@ -29,6 +29,13 @@ function writeColors(root: HTMLElement, colors: ColorTokens, dark: boolean): voi
   root.style.colorScheme = dark ? 'dark' : 'light';
 }
 
+// Colours the browser chrome (status bar, Android task switcher). The premium Home uses the map table colour
+// while the hero is on screen and hands back paper afterwards (DESIGN-V2 §6.3).
+export function setChromeColor(color: string): void {
+  const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  if (themeColor) themeColor.content = color;
+}
+
 // Applies the theme now and again whenever the system theme changes. Returns a cleanup function.
 export function applyTheme(root: HTMLElement, profile: Profile): () => void {
   const media = window.matchMedia(DARK_QUERY);

@@ -19,6 +19,28 @@ export default defineConfig(({ mode }) => {
     looks: Record<'plain' | 'premium', { light: { paper: string } }>;
   };
   const paper = tokens.looks[profile.look ?? 'plain'].light.paper;
+  const premium = profile.look === 'premium';
+  // Plain keeps the exact viewport and head of enkel-v1.0; premium draws under the status bar (DESIGN-V2 §6.3).
+  const viewport = premium ? 'width=device-width, initial-scale=1, viewport-fit=cover' : 'width=device-width, initial-scale=1.0';
+  const appleMeta = [
+    '<meta name="apple-mobile-web-app-capable" content="yes" />',
+    '<meta name="mobile-web-app-capable" content="yes" />',
+    '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />',
+    `<meta name="apple-mobile-web-app-title" content="${profile.appName}" />`,
+  ];
+  const withAppleMeta = (html: string) =>
+    premium
+      ? html.replace('%APPLE_META%', appleMeta.join('\n    '))
+      : html.replace(/^[ \t]*%APPLE_META%\r?\n/m, ''); // the whole line goes, so plain output stays byte-identical
+  // Home screen shortcuts (premium only). The names mirror sv.json: "Var är jag?", branch.kartboken, branch.tona.
+  const shortcuts = [
+    { name: 'Var är jag?', url: './#/har/kartan-under-fotterna' },
+    { name: 'Kartboken', url: './#/arkivet/kartboken' },
+    { name: 'Tona mellan åren', url: './#/da-och-nu/tona' },
+  ].map((s) => ({ ...s, icons: [{ src: `${profile.icon}-192.png`, sizes: '192x192', type: 'image/png' }] }));
+  const premiumManifest = premium
+    ? { display_override: ['standalone' as const], categories: ['travel', 'education'], shortcuts }
+    : {};
 
   return {
     // Relative base: the app is served from a repo sub-path on GitHub Pages and uses hash routes.
@@ -35,7 +57,7 @@ export default defineConfig(({ mode }) => {
       {
         name: 'profile-html-title',
         transformIndexHtml: (html: string) =>
-          html.replace('%APP_NAME%', profile.appName).replace('%APP_DESCRIPTION%', profile.description).replaceAll('%APP_ICON%', profile.icon).replace('%THEME_COLOR%', paper),
+          withAppleMeta(html).replace('%VIEWPORT%', viewport).replace('%APP_NAME%', profile.appName).replace('%APP_DESCRIPTION%', profile.description).replaceAll('%APP_ICON%', profile.icon).replace('%THEME_COLOR%', paper),
       },
       VitePWA({
         registerType: 'autoUpdate',
@@ -58,6 +80,7 @@ export default defineConfig(({ mode }) => {
             // Both icons are full-bleed with the motif inside the safe zone, so the 512 file also serves as maskable.
             { src: `${profile.icon}-512.png`, sizes: '512x512', type: 'image/png', purpose: 'maskable' },
           ],
+          ...premiumManifest,
         },
         workbox: {
           // App shell plus catalogue index files. Other catalogue files are cached on first use.

@@ -1,0 +1,30 @@
+/* Every source field, inside the "Om källan" sheet (DESIGN-V2 §5.2). Values are shown exactly as the source has them. */
+
+[data-look='premium'] .sheet .facts-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--color-surface);
+}
+
+[data-look='premium'] .sheet .facts-list > div {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-3) var(--space-4);
+}
+
+[data-look='premium'] .sheet .facts-list > div + div { border-top: 1px solid var(--color-line); }
+
+[data-look='premium'] .facts dt { margin: 0; }
+
+[data-look='premium'] .facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+[data-look='premium'] .sheet .action-row:empty { display: none; }
+[data-look='premium'] .sheet .original-link { width: 100%; }

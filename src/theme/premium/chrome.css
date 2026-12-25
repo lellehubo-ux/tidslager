@@ -1,0 +1,173 @@
+/* Shell chrome: app bar, Back, wordmark, page header, main paddings, standalone (DESIGN-V2 §2). */
+
+[data-look='premium'] .shell { max-width: none; }
+
+[data-look='premium'] main {
+  width: 100%;
+  max-width: 76rem;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 0 var(--gutter) calc(var(--tab-height) + var(--safe-bottom) + var(--space-6));
+}
+
+[data-look='premium'] .page-sentinel { height: 0; }
+
+/* ---- App bar ---- */
+
+[data-look='premium'] .app-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  box-sizing: border-box;
+  height: calc(var(--bar-height) + var(--safe-top));
+  padding-top: var(--safe-top);
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  transition: background-color var(--duration-fast) var(--ease), border-color var(--duration-fast) var(--ease);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+[data-look='premium'] .app-bar-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--bar-height);
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  box-sizing: border-box;
+}
+
+[data-look='premium'] .app-bar[data-scrolled='true'] {
+  background: var(--glass-bar);
+  backdrop-filter: saturate(1.6) blur(20px);
+  -webkit-backdrop-filter: saturate(1.6) blur(20px);
+  border-bottom-color: color-mix(in srgb, var(--color-line) 80%, transparent);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  [data-look='premium'] .app-bar[data-scrolled='true'],
+  [data-look='premium'] .tab-bar {
+    background: color-mix(in srgb, var(--color-paper) 96%, transparent);
+  }
+}
+
+/* Title in the bar: centred like a native navigation bar, never under the Back label. */
+[data-look='premium'] .app-bar-title {
+  position: absolute;
+  left: 50%;
+  max-width: 52%;
+  margin: 0;
+  transform: translateX(-50%);
+  overflow: hidden;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+[data-look='premium'] .app-bar[data-variant='large'] .app-bar-title {
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease);
+}
+
+[data-look='premium'] .app-bar[data-variant='large'][data-scrolled='true'] .app-bar-title { opacity: 1; }
+
+/* Home: the bar floats over the hero, so the hero runs under the status bar. */
+[data-look='premium'] .app-bar[data-variant='home'] { position: fixed; inset-inline: 0; }
+[data-look='premium'] .app-bar[data-variant='home'] .wordmark { color: var(--color-hero-ink); }
+[data-look='premium'] .app-bar[data-variant='home'][data-scrolled='true'] .wordmark { color: var(--color-ink); }
+
+/* ---- Back: a chevron and the parent's name, 44 px hit area ---- */
+
+[data-look='premium'] .back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  min-height: 44px;
+  max-width: 40%;
+  margin-left: -10px;
+  padding: 0 var(--space-2) 0 2px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-accent);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-look='premium'] .back-button .icon { width: 26px; height: 26px; stroke-width: 2; }
+[data-look='premium'] .back-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---- Wordmark ---- */
+
+[data-look='premium'] .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  transition: color var(--duration-fast) var(--ease);
+}
+
+[data-look='premium'] .wordmark-rule { width: 18px; height: 1px; background: var(--color-gold); }
+[data-look='premium'] .app-bar[data-variant='home'] .wordmark-rule { background: var(--color-hero-gold); }
+
+/* ---- Page header: mode and branch roots ---- */
+
+[data-look='premium'] .page-header { padding: var(--space-1) 0 var(--space-5); }
+
+[data-look='premium'] .page-mode-icon { display: inline-grid; color: var(--color-gold); }
+[data-look='premium'] .page-mode-icon .icon { width: 28px; height: 28px; }
+
+[data-look='premium'] .page-overline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin: -8px 0 -8px;
+  color: var(--color-accent);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+[data-look='premium'] .page-overline .icon { width: 18px; height: 18px; }
+
+[data-look='premium'] .large-title {
+  margin: 4px 0 6px;
+  font-size: var(--type-large-title);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+[data-look='premium'] .page-lead {
+  max-width: 40ch;
+  margin: 0 0 var(--space-3);
+  color: var(--color-ink-muted);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+/* The screen's own intro paragraph reads as the next line of the header. */
+[data-look='premium'] .page-header + * > p:first-child { color: var(--color-ink-muted); }
+
+/* ---- Installed app ---- */
+
+@media (display-mode: standalone) {
+  html[data-look='premium'] { overscroll-behavior-y: none; }
+}

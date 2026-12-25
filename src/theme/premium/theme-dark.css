@@ -1,0 +1,34 @@
+/* Dark mode, "kartbord i lampljus" (DESIGN-V2 §7.3). Colours switch in applyTheme; these rules only change
+   depth and glass. Maps, the map stage, full screen and the hero are never filtered. */
+
+@media (prefers-color-scheme: dark) {
+  /* Dark surfaces carry depth with a raised tone and a hairline, not a shadow. */
+  [data-look='premium'] {
+    --shadow-1: 0 0 0 1px var(--color-line);
+    --shadow-2: 0 0 0 1px var(--color-line), 0 16px 40px rgb(0 0 0 / 0.4);
+    --glass-bar: color-mix(in srgb, var(--color-paper) 72%, transparent);
+  }
+
+  [data-look='premium'] .tab-bar,
+  [data-look='premium'] .app-bar[data-scrolled='true'] {
+    border-color: var(--color-line);
+  }
+
+  [data-look='premium'] .featured-card,
+  [data-look='premium'] .inset-list,
+  [data-look='premium'] .h-card,
+  [data-look='premium'] .sheet,
+  [data-look='premium'] .here-card {
+    background: var(--color-surface-raised);
+    box-shadow: 0 0 0 1px var(--color-line);
+  }
+
+  /* Thumbnails only: a touch darker so they do not glare on the dark table. */
+  [data-look='premium'] .map-row img,
+  [data-look='premium'] .carousel-card img,
+  [data-look='premium'] .branch-row-thumb img,
+  [data-look='premium'] .featured-card-image img,
+  [data-look='premium'] .h-card-thumb img {
+    filter: brightness(0.92);
+  }
+}

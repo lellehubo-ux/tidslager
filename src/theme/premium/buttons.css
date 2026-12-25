@@ -1,0 +1,176 @@
+/* Buttons: primary, secondary, tertiary, glass on dark, pills, icon buttons, chips and segments. */
+
+[data-look='premium'] .action-button,
+[data-look='premium'] .chip,
+[data-look='premium'] .text-button,
+[data-look='premium'] .glass-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform var(--duration-press) ease-out, background-color var(--duration-fast) var(--ease);
+}
+
+[data-look='premium'] .action-button .icon { width: 18px; height: 18px; }
+
+[data-look='premium'] .action-button.is-primary,
+[data-look='premium'] .save-button[aria-pressed='true'] {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+[data-look='premium'] .action-button.is-primary { box-shadow: var(--shadow-1); }
+
+[data-look='premium'] .action-button.is-secondary { background: var(--color-accent-soft); color: var(--color-accent); }
+
+[data-look='premium'] .action-button.is-tertiary,
+[data-look='premium'] .text-button {
+  padding: 0 var(--space-3);
+  background: transparent;
+  color: var(--color-accent);
+}
+
+[data-look='premium'] .save-button { background: var(--color-accent); color: var(--color-on-accent); }
+[data-look='premium'] .save-button[aria-pressed='true'] {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+/* On dark pictures: frosted glass with light text. */
+[data-look='premium'] .glass-button {
+  min-height: 48px;
+  margin-top: var(--space-4);
+  border: 1px solid rgb(255 250 243 / 0.28);
+  background: rgb(255 250 243 / 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--color-hero-ink);
+}
+
+/* A label that looks like a small button inside a card link. */
+[data-look='premium'] .pill-button,
+[data-look='premium'] .soon-pill {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: 32px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+[data-look='premium'] .pill-button.is-primary { background: var(--color-accent); color: var(--color-on-accent); }
+[data-look='premium'] .soon-pill { min-height: 26px; padding: 0 10px; background: color-mix(in srgb, var(--color-ink) 7%, transparent); color: var(--color-ink-muted); font-size: 0.75rem; }
+
+[data-look='premium'] .action-row,
+[data-look='premium'] .button-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+[data-look='premium'] .action-row { margin: var(--space-4) 0 0; }
+[data-look='premium'] .action-row .meta,
+[data-look='premium'] .action-row .save-button { margin: 0; }
+
+[data-look='premium'] .text-link { font-weight: 500; }
+
+[data-look='premium'] .danger-button {
+  background: transparent;
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+
+[data-look='premium'] .action-button:disabled { opacity: 0.5; cursor: default; }
+
+/* ---- Filter chips: 2 to 4 options are a segmented control, more scroll sideways as pills ---- */
+
+[data-look='premium'] .filter-chips {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: var(--space-2);
+  margin: var(--space-3) calc(-1 * var(--gutter));
+  padding: 2px var(--gutter);
+  scrollbar-width: none;
+}
+
+[data-look='premium'] .filter-chips::-webkit-scrollbar { display: none; }
+
+[data-look='premium'] .chip {
+  flex: none;
+  min-height: 40px;
+  margin-block: 2px;
+  padding: 0 var(--space-4);
+  background: var(--color-surface-raised);
+  color: var(--color-ink);
+  font-weight: 500;
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+
+[data-look='premium'] .chip[aria-pressed='true'] {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-weight: 600;
+  box-shadow: none;
+}
+
+[data-look='premium'] .filter-chips[role='group']:not(:has(> :nth-child(5))) {
+  display: flex;
+  gap: 0;
+  margin: var(--space-3) 0;
+  padding: 3px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--color-ink) 7%, transparent);
+  overflow: visible;
+}
+
+[data-look='premium'] .filter-chips[role='group']:not(:has(> :nth-child(5))) > .chip {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 36px;
+  margin: 0;
+  padding: 0 var(--space-2);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--color-ink);
+  box-shadow: none;
+}
+
+/* The visual segment is 36 px; the hit area reaches 44 px. */
+[data-look='premium'] .filter-chips[role='group']:not(:has(> :nth-child(5))) > .chip::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+
+[data-look='premium'] .filter-chips[role='group']:not(:has(> :nth-child(5))) > .chip[aria-pressed='true'] {
+  background: var(--color-surface-raised);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-1);
+}
+
+@media (hover: hover) {
+  [data-look='premium'] .action-button:hover { background: color-mix(in srgb, var(--color-accent) 16%, var(--color-surface)); }
+  [data-look='premium'] .action-button.is-primary:hover { background: color-mix(in srgb, var(--color-accent) 88%, black); }
+  [data-look='premium'] .action-button.is-tertiary:hover,
+  [data-look='premium'] .text-button:hover { background: var(--color-accent-soft); }
+}

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { yearText } from '../arkivet/maps';
 import { t } from '../i18n/t';
+import { haptic } from '../nav/haptic';
 import { pathFor } from '../nav/routes';
 import { useRoute } from '../nav/useRoute';
 import { profile } from '../profile';
@@ -25,6 +26,7 @@ function Toggle({ item }: { item: ListItem }) {
       ? unsave(item.id)
       : save({ id: item.id, title: item.title, year: yearText(item), thumb: item.thumb, path: savedPath(profile, item, route) });
     setFailed(!ok);
+    if (ok && !on) haptic('light');
   };
   return (
     <>

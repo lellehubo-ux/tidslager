@@ -1,0 +1,49 @@
+/* Non-colour tokens of the premium look (DESIGN-V2 §7.2). Colours come from tokens.json via applyTheme
+   as --color-<name>; --radius (14px) also comes from tokens.json. */
+
+[data-look='premium'] {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --gutter: max(20px, var(--safe-left), var(--safe-right));
+  --bar-height: 52px;
+  --tab-height: 58px;
+  --topbar-height: 64px;
+  --radius-small: 8px;
+  --radius-card: 20px;
+  --radius-sheet: 22px;
+  --radius-pill: 999px;
+  --type-display: clamp(2.25rem, 9vw, 3.5rem);
+  --type-large-title: clamp(2rem, 8.5vw, 2.5rem);
+  --type-title: 1.5rem;
+  --type-heading: 1.125rem;
+  --type-body: 1rem;
+  --type-meta: 0.875rem;
+  --type-overline: 0.75rem;
+  --type-tab: 0.6875rem;
+  --duration-press: 90ms;
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+  --duration-page: 320ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --glass-bar: color-mix(in srgb, var(--color-paper) 78%, transparent);
+  --glass: color-mix(in srgb, var(--color-surface) 72%, transparent);
+  --scrim-top: linear-gradient(to bottom, rgb(20 17 14 / 0.55), transparent 28%);
+  --scrim-bottom: linear-gradient(to top, rgb(20 17 14 / 0.9), rgb(20 17 14 / 0.4) 42%, transparent 70%);
+  --shadow-1: 0 1px 2px rgb(31 26 22 / 0.06), 0 8px 24px rgb(31 26 22 / 0.06);
+  --shadow-2: 0 2px 4px rgb(31 26 22 / 0.08), 0 16px 40px rgb(31 26 22 / 0.12);
+}
+
+@media (min-width: 64rem) {
+  [data-look='premium'] { --gutter: 40px; }
+}

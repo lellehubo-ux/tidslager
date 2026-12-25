@@ -1,3 +1,4 @@
+import { BranchEmpty } from '../../components/BranchEmpty';
 import { DetailCard } from '../../components/DetailCard';
 import { ItemFacts } from '../../components/ItemFacts';
 import { PinnedMap, pinStyle } from '../../components/PinnedMap';
@@ -26,7 +27,7 @@ function PlaceList() {
     <section>
       <p>{t('forsvunnet.intro')}</p>
       {vanishedPlaces.length === 0 ? (
-        <p>{t('forsvunnet.empty')}</p>
+        <BranchEmpty branch="forsvunnet" />
       ) : (
         <ul className="link-list">
           {vanishedPlaces.map((place) => (

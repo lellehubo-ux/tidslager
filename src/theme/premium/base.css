@@ -1,0 +1,96 @@
+/* Body, type roles, links, helpers (DESIGN-V2 §7.2). */
+
+[data-look='premium'] body {
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums lining-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+}
+
+[data-look='premium'] h1 { font-size: var(--type-title); font-weight: 500; line-height: 1.2; letter-spacing: -0.005em; }
+[data-look='premium'] h2 { font-size: var(--type-title); font-weight: 500; line-height: 1.2; letter-spacing: -0.005em; }
+[data-look='premium'] h3 { font-size: var(--type-heading); font-weight: 500; line-height: 1.3; }
+[data-look='premium'] main p { max-width: 62ch; }
+
+[data-look='premium'] a { text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+
+[data-look='premium'] .meta {
+  font-size: var(--type-meta);
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+}
+
+[data-look='premium'] .overline,
+[data-look='premium'] .facts dt {
+  font-size: var(--type-overline);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+[data-look='premium'] h2.overline { margin: 0 0 var(--space-3); line-height: 1.4; }
+
+[data-look='premium'] :focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+[data-look='premium'] .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+[data-look='premium'] .icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+/* A small capsule: what a branch uses ("Använder plats"). */
+[data-look='premium'] .tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 8px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-ink) 6%, transparent);
+  color: var(--color-ink-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+[data-look='premium'] .tag .icon { width: 14px; height: 14px; }
+
+[data-look='premium'] .licence-pill {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--color-ink-muted);
+}
+
+/* Images: a placeholder surface and a soft fade-in. */
+[data-look='premium'] .catalog-image {
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  animation: tlp-fade-in 320ms var(--ease) both;
+}
+
+[data-look='premium'] .skeleton {
+  height: 12rem;
+  border-radius: var(--radius);
+  background: linear-gradient(100deg, var(--color-surface) 30%, var(--color-surface-raised) 50%, var(--color-surface) 70%) 0 0 / 300% 100%;
+  animation: tlp-shimmer 1.4s linear infinite;
+}
+
+[data-look='premium'] .description { font-size: 1.0625rem; line-height: 1.6; }

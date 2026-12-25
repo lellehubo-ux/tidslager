@@ -1,0 +1,173 @@
+/* Map views, "Kartbordet" (DESIGN-V2 §5.2): the map on a dark table edge to edge, never cropped or filtered,
+   glass controls at the bottom right, full screen with its own credit row. */
+
+[data-look='premium'] .zoom-view { position: relative; }
+
+[data-look='premium'] .map-stage {
+  position: relative;
+  margin: 0 calc(-1 * var(--gutter)) var(--space-3);
+  background: var(--color-map-table);
+}
+
+[data-look='premium'] .zoom-view .zoom-frame { width: 100%; border-radius: 0; background: var(--color-map-table); }
+[data-look='premium'] .zoom-view .catalog-image { margin: 0; border-radius: 0; background: transparent; }
+
+/* ---- Detail stage: a fixed-height table, the map centred and contained ---- */
+
+[data-look='premium'] .map-detail-map { margin: 0 calc(-1 * var(--gutter)); }
+[data-look='premium'] .map-detail-map .map-stage { margin: 0; }
+[data-look='premium'] .map-detail-map > :not(.zoom-view):not(.catalog-image):not(.image-error) { padding-inline: var(--gutter); }
+
+[data-look='premium'] .map-detail-map > .catalog-image {
+  width: 100%;
+  height: min(64svh, 125vw);
+  max-height: none;
+  margin: 0;
+  border-radius: 0;
+  object-fit: contain;
+  background: var(--color-map-table);
+}
+
+[data-look='premium'] .map-detail-map .zoom-view:not(.is-fullscreen) .zoom-frame {
+  width: 100% !important;
+  height: min(64svh, 125vw) !important;
+}
+
+[data-look='premium'] .map-detail-map .zoom-view:not(.is-fullscreen) .zoom-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+[data-look='premium'] .map-detail-map .zoom-view:not(.is-fullscreen) .zoom-content > .catalog-image {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+}
+
+[data-look='premium'] .map-detail-map .zoom-view:not(.is-fullscreen) .pinned-map {
+  max-width: min(100%, calc(min(64svh, 125vw) * var(--map-ratio))) !important;
+}
+
+/* ---- Controls: round glass buttons stacked at the bottom right ---- */
+
+[data-look='premium'] .map-controls {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+[data-look='premium'] .icon-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--glass);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 4px 14px rgb(0 0 0 / 0.18);
+  color: var(--color-ink);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform var(--duration-press) ease-out, background-color var(--duration-fast) var(--ease);
+}
+
+[data-look='premium'] .icon-button .icon { width: 22px; height: 22px; }
+[data-look='premium'] .icon-button.is-round { box-shadow: inset 0 0 0 1px var(--color-line); background: var(--color-surface-raised); }
+
+[data-look='premium'] .map-actions {
+  position: absolute;
+  inset: auto calc(44px + 2 * var(--space-3)) var(--space-3) var(--space-3);
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+[data-look='premium'] .map-actions > * { pointer-events: auto; }
+
+[data-look='premium'] .action-button.is-floating { min-height: 52px; padding: 0 var(--space-5); box-shadow: var(--shadow-2); }
+
+[data-look='premium'] .map-hint {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  right: var(--space-3);
+  z-index: 2;
+  width: fit-content;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  font-size: 0.8125rem;
+  pointer-events: none;
+  animation: tlp-hint 5s var(--ease) both;
+}
+
+/* ---- Full screen: the table fills the screen inside all four safe areas ---- */
+
+html[data-look='premium'].map-fullscreen-open { overflow: hidden; }
+
+[data-look='premium'] .zoom-view.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  padding: var(--safe-top) var(--safe-right) 0 var(--safe-left);
+  background: var(--color-map-table);
+  color: var(--color-hero-ink);
+  animation: tlp-fade-in var(--duration-base) var(--ease) both;
+}
+
+[data-look='premium'] .is-fullscreen .map-stage { flex: 1; min-height: 0; margin: 0; }
+
+[data-look='premium'] .is-fullscreen .zoom-frame,
+[data-look='premium'] .is-fullscreen .zoom-content {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--color-map-table);
+}
+
+[data-look='premium'] .is-fullscreen .zoom-content { display: flex; align-items: center; justify-content: center; }
+
+[data-look='premium'] .is-fullscreen .catalog-image {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+  background: transparent;
+}
+
+[data-look='premium'] .is-fullscreen .pinned-map {
+  max-width: min(100%, calc((100dvh - 7rem - var(--safe-top) - var(--safe-bottom)) * var(--map-ratio))) !important;
+}
+
+[data-look='premium'] .map-caption {
+  padding: var(--space-3) var(--gutter) max(var(--space-3), var(--safe-bottom));
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+  background: var(--color-map-table);
+  color: color-mix(in srgb, var(--color-hero-ink) 82%, transparent);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+[data-look='premium'] .map-caption p { max-width: none; margin: 0; }
+[data-look='premium'] .map-caption p + p { margin-top: var(--space-1); }
+[data-look='premium'] .map-caption strong { color: var(--color-hero-ink); font-weight: 500; }
+[data-look='premium'] .map-caption a { color: var(--color-hero-gold); }

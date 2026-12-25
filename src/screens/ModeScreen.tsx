@@ -1,24 +1,13 @@
-import { FeatureCards } from '../components/FeatureCards';
 import { branchLabel } from '../nav/labels';
 import { profile } from '../profile';
 import { premium } from '../profile/look';
 import type { ModeId } from '../types';
+import { ModeOverview } from './mode/ModeOverview';
 
-// Lists the branches a mode has in the active profile. Premium look: picture cards with one line each.
+// Lists the branches a mode has in the active profile. Premium look: "Börja här" and a grouped list.
 export function ModeScreen({ mode }: { mode: ModeId }) {
+  if (premium) return <ModeOverview mode={mode} />;
   const branches = profile.modes[mode] ?? [];
-  if (premium) {
-    return (
-      <FeatureCards
-        cards={branches.map((branch) => ({
-          id: branch,
-          href: `#/${mode}/${branch}`,
-          title: branchLabel(branch),
-          leadKey: `branchLead.${branch}`,
-        }))}
-      />
-    );
-  }
   return (
     <ul className="mode-cards">
       {branches.map((branch) => (

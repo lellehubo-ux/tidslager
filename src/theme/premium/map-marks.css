@@ -1,0 +1,97 @@
+/* Marks on maps: pin, walk stops, Tona panel. */
+
+/* The pin: an accent core with a white edge and a calm pulse. The ring is the uncertainty and does not pulse. */
+[data-look='premium'] .pin {
+  background: var(--color-accent);
+  border-color: #fff;
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 50%, transparent), 0 2px 6px rgb(0 0 0 / 0.35);
+  animation: tlp-pulse 2.4s var(--ease) infinite;
+}
+
+[data-look='premium'] .pin-ring {
+  background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--color-accent) 70%, transparent);
+}
+
+@keyframes tlp-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 50%, transparent), 0 2px 6px rgb(0 0 0 / 0.35); }
+  70%, 100% { box-shadow: 0 0 0 14px transparent, 0 2px 6px rgb(0 0 0 / 0.35); }
+}
+
+[data-look='premium'] .har-status { margin-top: var(--space-2); }
+
+[data-look='premium'] .walk-stop {
+  background: var(--color-accent);
+  box-shadow: 0 0 0 2px #fff, 0 2px 6px rgb(0 0 0 / 0.3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tona: the slider panel on the map's lower edge. */
+[data-look='premium'] .map-actions .fade-control {
+  width: min(100%, 30rem);
+  margin: 0;
+  padding: var(--space-2);
+  gap: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-2);
+}
+
+[data-look='premium'] .fade-control .fade-year {
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-ink);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+[data-look='premium'] .fade-control input[type='range'] { min-height: 44px; }
+
+/* Promenader: the stops as cards in a sideways row. */
+[data-look='premium'] .stop-strip {
+  list-style: none;
+  display: flex;
+  gap: var(--space-2);
+  margin: 0 calc(-1 * var(--gutter)) var(--space-5);
+  padding: 2px var(--gutter) var(--space-2);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+[data-look='premium'] .stop-strip li { flex: none; scroll-snap-align: start; }
+
+[data-look='premium'] .stop-card {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: var(--space-1) var(--space-4) var(--space-1) var(--space-1);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-1);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease);
+}
+
+[data-look='premium'] .stop-number {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+[data-look='premium'] .walk-list > li::marker { color: var(--color-gold); }
