@@ -1,0 +1,25 @@
+import { describe, expect, it } from 'vitest';
+import standardJson from '../../profiles/standard.json';
+import type { BranchId, ModeId, Profile } from '../types';
+import { BRANCH_NEEDS, FEATURED, UNBUILT, featuredOf } from './featured';
+
+const standard = standardJson as Profile;
+const branchesOf = (mode: ModeId): BranchId[] => standard.modes[mode] ?? [];
+
+describe('featured branches', () => {
+  it('features a branch of its own mode in the standard profile', () => {
+    for (const [mode, branch] of Object.entries(FEATURED) as [ModeId, BranchId][]) {
+      expect(branchesOf(mode)).toContain(branch);
+    }
+  });
+
+  it('tags only branches the profile has', () => {
+    const all = Object.values(standard.modes).flat();
+    for (const branch of [...Object.keys(BRANCH_NEEDS), ...UNBUILT]) expect(all).toContain(branch);
+  });
+
+  it('falls back to the first branch when the featured one is missing', () => {
+    expect(featuredOf('arkivet', ['kartmakarna', 'utskrift'])).toBe('kartmakarna');
+    expect(featuredOf('arkivet', branchesOf('arkivet'))).toBe('kartboken');
+  });
+});
