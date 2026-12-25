@@ -52,5 +52,5 @@
     "city"
   ],
   "look": "premium",
-  "chatEndpoint": ""
+  "chatEndpoint": "https://fraga-production.up.railway.app"
 }
