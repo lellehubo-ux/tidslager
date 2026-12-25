@@ -7,12 +7,18 @@ export function dayNumber(date: Date): number {
   return Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / DAY_MS);
 }
 
-// One story per day, rotating through the list. Unapproved stories are shown only when `includeDrafts` is set
+// Every story in the order the days show them: today's first, then tomorrow's, and so on round the list, so the
+// slideshow on Home reaches every story once. Unapproved stories are included only when `includeDrafts` is set
 // (dev builds), because Lelle approves every text before it can be shown (hard rule 1).
-export function pickStory(stories: DailyStory[], date: Date, includeDrafts: boolean): DailyStory | undefined {
+export function storySequence(stories: DailyStory[], date: Date, includeDrafts: boolean): DailyStory[] {
   const eligible = stories
     .filter((story) => includeDrafts || story.approved)
     .sort((a, b) => a.id.localeCompare(b.id));
-  if (eligible.length === 0) return undefined;
-  return eligible[dayNumber(date) % eligible.length];
+  const start = eligible.length === 0 ? 0 : dayNumber(date) % eligible.length;
+  return [...eligible.slice(start), ...eligible.slice(0, start)];
+}
+
+// One story per day, rotating through the list.
+export function pickStory(stories: DailyStory[], date: Date, includeDrafts: boolean): DailyStory | undefined {
+  return storySequence(stories, date, includeDrafts)[0];
 }

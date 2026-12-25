@@ -21,7 +21,8 @@
   color: var(--color-hero-ink);
 }
 
-[data-look='premium'] .hero.is-loading {
+[data-look='premium'] .hero.is-loading,
+[data-look='premium'] .hero-slide.is-loading {
   background: linear-gradient(110deg, #1a1c1d 30%, #272a2b 50%, #1a1c1d 70%) 0 0 / 300% 100%;
   animation: tlp-shimmer 1.4s linear infinite;
 }

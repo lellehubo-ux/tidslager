@@ -11,7 +11,7 @@ export type HeroContent =
   // `overline: false` drops "Dagens tidsresa · <date>", for a cover that is not today's story.
   | { kind: 'item'; item: ListItem; title: string; year?: string; text?: string; readable: boolean; overline?: false };
 
-const today = () => new Intl.DateTimeFormat('sv-SE', { day: 'numeric', month: 'long' }).format(new Date());
+export const todayLabel = () => new Intl.DateTimeFormat('sv-SE', { day: 'numeric', month: 'long' }).format(new Date());
 const newTab = profile.features.externalLinksInNewTab ? '_blank' : undefined;
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -29,7 +29,7 @@ export function HomeHero({ content }: { content: HeroContent }) {
       </div>
       <div className="hero-content">
         {!(content.kind === 'item' && content.overline === false) && (
-          <p className="hero-overline">{t('home.dagens.overline', { date: today() })}</p>
+          <p className="hero-overline">{t('home.dagens.overline', { date: todayLabel() })}</p>
         )}
         {content.kind === 'loading' && (
           <>

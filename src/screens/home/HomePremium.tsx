@@ -1,21 +1,20 @@
 import { yearText } from '../../arkivet/maps';
 import { CARD_IMAGES } from '../../content/cardImages';
 import { useCatalogMap } from '../../content/useCatalogMap';
-import { useDagensItem, useDagensStory } from '../../content/useDagens';
+import { useDagensSequence } from '../../content/useDagens';
 import { t } from '../../i18n/t';
 import { pathFor } from '../../nav/routes';
 import { profile } from '../../profile';
-import type { DailyStory } from '../../types';
 import { Colophon } from './Colophon';
+import { HeroSlides } from './HeroSlides';
 import { HomeHero } from './HomeHero';
 import { DetectiveShelf, HereShelf, MineShelf, TonaShelf } from './ShelfCards';
 import { MapCarousel } from './MapCarousel';
-import { StoryPaper } from './StoryPaper';
 
-// Start screen of the premium look (DESIGN-V2 §3): today's story as the hero, then shelves that show what each
-// tab holds. Every shelf appears only when the profile has its branch.
+// Start screen of the premium look (DESIGN-V2 §3): today's story as the hero, a slideshow on to every story,
+// then shelves that show what each tab holds. Every shelf appears only when the profile has its branch.
 export function HomePremium() {
-  const story = useDagensStory();
+  const stories = useDagensSequence();
   const path = (id: string) => pathFor(profile, id);
   const fotter = profile.features.geolocation ? path('kartan-under-fotterna') : undefined;
   const tona = path('tona');
@@ -25,7 +24,7 @@ export function HomePremium() {
   return (
     <div className="home-premium">
       <div className="home-lead">
-        {story ? <StoryCover story={story} /> : <FallbackCover />}
+        {stories.length > 0 ? <HeroSlides stories={stories} /> : <FallbackCover />}
         {fotter && <HereShelf fotter={fotter} pictures={path('bilder-harifran')} />}
       </div>
       {kartboken && <MapCarousel base={kartboken} />}
@@ -35,26 +34,6 @@ export function HomePremium() {
       </div>
       {mine && <MineShelf mine={mine} />}
       <Colophon />
-    </div>
-  );
-}
-
-function StoryCover({ story }: { story: DailyStory }) {
-  const { state, retry } = useDagensItem(story);
-  // One HomeHero in the same place in every state, so the app bar keeps observing the same hero.
-  if (state.status !== 'ready') {
-    return (
-      <div className="home-story">
-        <HomeHero content={state.status === 'loading' ? { kind: 'loading' } : { kind: 'error', retry }} />
-      </div>
-    );
-  }
-  const item = state.data;
-  const year = item.year.label !== '-' ? item.year.label : item.madeAt;
-  return (
-    <div className="home-story">
-      <HomeHero content={{ kind: 'item', item, title: item.title, year, readable: true }} />
-      <StoryPaper story={story} item={item} />
     </div>
   );
 }

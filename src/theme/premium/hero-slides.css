@@ -1,0 +1,64 @@
+/* Home hero as a slideshow of the Dagens tidsresa stories (HeroSlides.tsx). The .hero frame, scrims and text
+   styles are in home.css; this file adds the scroll-snap track, the slides and the Föregående/Nästa row. */
+
+[data-look='premium'] .hero-track {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+[data-look='premium'] .hero-track::-webkit-scrollbar { display: none; }
+[data-look='premium'] .hero-track:focus-visible { outline: 2px solid var(--color-hero-gold); outline-offset: -4px; }
+
+[data-look='premium'] .hero-slide {
+  position: relative;
+  display: flex;
+  flex: 0 0 100%;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* Room under the text for the button row, which stays put while the slides move. */
+[data-look='premium'] .hero-slide .hero-content { padding-bottom: calc(56px + 48px + var(--space-3)); }
+
+[data-look='premium'] .hero-slides-nav {
+  position: absolute;
+  bottom: 56px;
+  left: var(--gutter);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-hero-ink);
+}
+
+[data-look='premium'] .hero-slides-nav .glass-button {
+  width: 48px;
+  margin: 0;
+  padding: 0;
+}
+
+[data-look='premium'] .hero-slides-nav .glass-button .icon { width: 22px; height: 22px; }
+[data-look='premium'] .hero-slides-nav .glass-button:disabled { opacity: 0.4; cursor: default; }
+
+[data-look='premium'] .hero-slides-count {
+  min-width: 5.5ch;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  text-shadow: 0 1px 14px rgb(0 0 0 / 0.45);
+}
+
+@media (min-width: 64rem) {
+  [data-look='premium'] .hero-slide .hero-content { padding: 0 48px calc(48px + 48px + var(--space-3)); }
+  [data-look='premium'] .hero-slides-nav { bottom: 48px; left: 48px; }
+}

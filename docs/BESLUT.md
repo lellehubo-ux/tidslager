@@ -2,6 +2,12 @@
 
 Svar vid varje GRIND, nyast överst.
 
+## 2026-12-25 – Bildspel i Dagens tidsresa på startsidan (Lelles önskemål, premium)
+- **Önskemål:** "klicka/scrolla fram fler bilder, som ett bildspel" i Dagens tidsresa utan att gå till andra delar.
+- **Gjort:** hjälten på startsidan (standard, premiumutseendet) är nu ett bildspel. Bild 1 är dagens tidsresa, därefter kommer alla andra godkända berättelser i den ordning som de kommande dagarna visar dem (`storySequence` i `src/content/pickStory.ts`, med test). Svep i sidled, knapparna Föregående/Nästa, räknaren "3 / 30" och piltangenterna. Ingen automatisk bläddring. Varje bild visar titel, år och hela källraden (upphov · institution · licens · Stockholmskällan ↗). Pappret under följer aktuell bild: berättelsens godkända text, källremsa, Spara och Dela. Bara aktuell bild och grannarna hämtas; fel visas per bild med Försök igen.
+- **enkel orörd:** allt ligger i premiumkomponenter och CSS under `[data-look='premium']`.
+- Spårbarhet: byggt 2026-12-25 i `src/screens/home/HeroSlides.tsx`, `src/screens/home/HeroSlide.tsx`, `src/screens/home/HomePremium.tsx`, `src/content/{pickStory,useDagens}.ts`, `src/theme/premium/hero-slides.css`, `src/i18n/sv.json`.
+
 ## 2026-12-25 – Fable-granskning av ny design, åtgärder (provisoriskt, väntar på Lelle)
 - **Fable-grindvakten** granskade designen för standard före Lelles granskning. Utlåtandet och vad som gjordes står överst i `docs/FABLE-GRANSKNING.md`.
 - **Måste 1–5 gjorda:** stoppen i en promenad öppnas i ett ark med text, bild och alla källfält (föregående/nästa stopp i arket); varje kortbild (startsidans hyllor, "Börja här"-kortet, promenadkortet) har en källrad med upphov, institution, licens och länk; listraderna i lägena visar lägets ikon i stället för en karta utan källa; tomma lägen och introduktionen visar alla fyra delarna; Mina gator och Släkten har en knapp till importen och en rad om hur man lägger in filen.
