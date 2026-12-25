@@ -104,7 +104,7 @@ html[data-look='premium'].map-fullscreen-open { overflow: hidden; }
   z-index: 100;
   display: flex;
   flex-direction: column;
-  background: var(--map-dark);
+  background: var(--color-map-table);
   color: #efe7da;
   animation: tl-fade-in var(--duration-base) var(--ease) both;
 }
@@ -121,7 +121,7 @@ html[data-look='premium'].map-fullscreen-open { overflow: hidden; }
   height: 100% !important;
   border-radius: 0;
   box-shadow: none;
-  background: var(--map-dark);
+  background: var(--color-map-table);
 }
 
 [data-look='premium'] .is-fullscreen .zoom-content {
@@ -149,7 +149,7 @@ html[data-look='premium'].map-fullscreen-open { overflow: hidden; }
   font-size: 0.8125rem;
   line-height: 1.45;
   color: #d9cfbf;
-  background: var(--map-dark);
+  background: var(--color-map-table);
   border-top: 1px solid rgb(255 255 255 / 0.08);
 }
 

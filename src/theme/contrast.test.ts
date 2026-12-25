@@ -49,4 +49,13 @@ describe.each([
   it('accent text reaches AA on the soft accent surface (secondary buttons)', () => {
     expect(contrast(c.accent, c.accentSoft)).toBeGreaterThanOrEqual(4.5);
   });
+
+  it('hero text reaches AAA and hero gold reaches AA on the map table (DESIGN-V2 §7.1)', () => {
+    expect(contrast(c.heroInk, c.mapTable)).toBeGreaterThanOrEqual(7);
+    expect(contrast(c.heroGold, c.mapTable)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('muted text reaches AA on raised surfaces', () => {
+    expect(contrast(c.inkMuted, c.surfaceRaised)).toBeGreaterThanOrEqual(4.5);
+  });
 });
