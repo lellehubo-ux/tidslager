@@ -39,6 +39,14 @@ export function canStepBack(tracked: Tracked, to: string): boolean {
   return tracked.idx >= 1 && tracked.paths[tracked.idx - 1] === normalize(to);
 }
 
+/** Next state after the current entry is replaced by `path` (stepping through a series): same index, new path. */
+export function replaceCurrent(tracked: Tracked, path: string): Tracked {
+  if (tracked.paths.length === 0) return { paths: [normalize(path)], idx: 0 };
+  const paths = [...tracked.paths];
+  paths[tracked.idx] = normalize(path);
+  return { paths, idx: tracked.idx };
+}
+
 let tracked: Tracked = { paths: [], idx: 0 };
 
 function entryIndex(): number | undefined {
@@ -91,4 +99,16 @@ export function goBack(to: string): void {
   } else {
     window.location.hash = `#${to}`;
   }
+}
+
+/**
+ * Shows `to` in place of the current entry, so stepping through a series of pictures never piles up history:
+ * Back still returns to the list. history.replaceState keeps the entry's index but does not fire hashchange,
+ * so the event is sent by hand and every listener (the route, onLand) sees the new screen.
+ */
+export function replaceRoute(to: string): void {
+  tracked = replaceCurrent(tracked, to);
+  window.history.replaceState({ ...(window.history.state ?? {}), [STATE_KEY]: tracked.idx }, '', `#${to}`);
+  save();
+  window.dispatchEvent(new Event('hashchange'));
 }

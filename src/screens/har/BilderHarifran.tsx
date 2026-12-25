@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ItemLookup } from '../../components/ItemLookup';
+import { ListItemSeries } from '../../components/ListItemSeries';
 import { LoadState } from '../../data/LoadState';
 import { useJson } from '../../data/useJson';
 import { streetAt } from '../../har/reverseGeocode';
@@ -22,7 +23,14 @@ export function BilderHarifran({ rest }: { rest: string[] }) {
     <LoadState state={state} retry={retry}>
       {(streets) => {
         if (!slug) return <Start streets={streets} />;
-        if (itemId) return <ItemLookup dir="gator" files={[`${slug}.json`]} id={Number(itemId)} />;
+        if (itemId) {
+          const files = [`${slug}.json`];
+          return (
+            <ListItemSeries dir="gator" files={files} id={Number(itemId)} base={`${BILDER_HARIFRAN_PATH}/${encodeURIComponent(slug)}`}>
+              <ItemLookup dir="gator" files={files} id={Number(itemId)} />
+            </ListItemSeries>
+          );
+        }
         return <Album streets={streets} slug={slug} />;
       }}
     </LoadState>

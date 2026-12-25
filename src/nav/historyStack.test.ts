@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { canStepBack, land, normalize, trackHistory, type Tracked } from './historyStack';
+import { describe, expect, it, vi } from 'vitest';
+import { canStepBack, goBack, land, normalize, replaceCurrent, replaceRoute, trackHistory, type Tracked } from './historyStack';
 
 const start: Tracked = { paths: [], idx: 0 };
 
@@ -53,6 +53,92 @@ describe('historyStack', () => {
     t = land(t, 1, '#/a');
     t = land(t, undefined, '#/a/c');
     expect(t.paths).toEqual(['', 'a', 'a/c']);
+  });
+});
+
+describe('replaceCurrent', () => {
+  it('keeps the index and swaps the path, so Back after stepping still returns to the list', () => {
+    let t = land(start, undefined, '#/');
+    t = land(t, undefined, '#/da-och-nu/tidslinje/sodermalm/1890');
+    t = land(t, undefined, '#/da-och-nu/tidslinje/sodermalm/1890/11');
+    t = replaceCurrent(t, '/da-och-nu/tidslinje/sodermalm/1890/12');
+    t = replaceCurrent(t, '/da-och-nu/tidslinje/sodermalm/1890/13');
+    expect(t).toEqual({ paths: ['', 'da-och-nu/tidslinje/sodermalm/1890', 'da-och-nu/tidslinje/sodermalm/1890/13'], idx: 2 });
+    expect(canStepBack(t, '/da-och-nu/tidslinje/sodermalm/1890')).toBe(true);
+  });
+
+  it('starts a mirror when nothing is tracked yet', () => {
+    expect(replaceCurrent(start, '#/a/b/')).toEqual({ paths: ['a/b'], idx: 0 });
+  });
+
+  it('leaves the forward part alone', () => {
+    let t = land(start, undefined, '#/a');
+    t = land(t, undefined, '#/a/1');
+    t = land(t, 0, '#/a');
+    expect(replaceCurrent(t, '/a/2')).toEqual({ paths: ['a/2', 'a/1'], idx: 0 });
+  });
+});
+
+// A small stand-in for the browser: hash, history.state with replaceState, sessionStorage and event listeners.
+function fakeWindow(hash: string) {
+  const listeners: (() => void)[] = [];
+  const store = new Map<string, string>();
+  const win = {
+    location: { hash },
+    history: {
+      state: null as unknown,
+      scrollRestoration: 'auto',
+      back: vi.fn(),
+      replaceState(state: unknown, _title: string, url?: string) {
+        this.state = state;
+        if (url) win.location.hash = url;
+      },
+    },
+    sessionStorage: { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v) },
+    addEventListener: (_type: string, listener: () => void) => void listeners.push(listener),
+    dispatchEvent: () => {
+      for (const listener of listeners) listener();
+      return true;
+    },
+    /** A link click: a new entry without state, then hashchange. */
+    follow(to: string) {
+      win.history.state = null;
+      win.location.hash = to;
+      win.dispatchEvent();
+    },
+    store,
+  };
+  return win;
+}
+
+describe('replaceRoute', () => {
+  it('replaces the entry in place, keeps its index and tells the route listeners', () => {
+    const win = fakeWindow('#/da-och-nu/tidslinje/sodermalm/1890');
+    Object.assign(globalThis, { window: win });
+    try {
+      trackHistory();
+      win.follow('#/da-och-nu/tidslinje/sodermalm/1890/11');
+      expect(win.history.state).toEqual({ tidslagerIdx: 1 });
+
+      const heard = vi.fn();
+      win.addEventListener('hashchange', heard);
+      replaceRoute('/da-och-nu/tidslinje/sodermalm/1890/12');
+      replaceRoute('/da-och-nu/tidslinje/sodermalm/1890/13');
+
+      expect(win.location.hash).toBe('#/da-och-nu/tidslinje/sodermalm/1890/13');
+      expect(win.history.state).toEqual({ tidslagerIdx: 1 });
+      expect(heard).toHaveBeenCalledTimes(2);
+      expect(JSON.parse(win.store.get('tidslager-history')!)).toEqual({
+        paths: ['da-och-nu/tidslinje/sodermalm/1890', 'da-och-nu/tidslinje/sodermalm/1890/13'],
+        idx: 1,
+      });
+
+      // Back steps back one entry to the list instead of through every picture.
+      goBack('/da-och-nu/tidslinje/sodermalm/1890');
+      expect(win.history.back).toHaveBeenCalledTimes(1);
+    } finally {
+      delete (globalThis as { window?: unknown }).window;
+    }
   });
 });
 
