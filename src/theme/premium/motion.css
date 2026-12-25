@@ -1,23 +1,92 @@
-/* Keyframes, screen rise, reduced motion. Imported last. */
+/* Motion (DESIGN-V2 §6): keyframes, page transitions, press feedback, and reduced motion last. */
 
-@keyframes tl-fade-in {
+@keyframes tlp-fade-in {
   from { opacity: 0; }
 }
 
-@keyframes tl-shimmer {
+@keyframes tlp-shimmer {
   from { background-position: 100% 0; }
   to { background-position: 0 0; }
 }
 
-@keyframes tl-rise {
+@keyframes tlp-rise {
   from { opacity: 0; transform: translateY(6px); }
 }
 
-/* A screen slides up slightly when it opens. Fill mode backwards, not both: a transform kept after the animation
-   would make the screen the containing block of the full-screen map (position: fixed). */
-[data-look='premium'] main > * { animation: tl-rise var(--duration-base) var(--ease) backwards; }
+@keyframes tlp-ken-burns {
+  from { transform: scale(1.06); }
+  to { transform: scale(1); }
+}
 
-/* ---- Reduced motion: everything still, nothing slides or pulses ---- */
+@keyframes tlp-hint {
+  0% { opacity: 0; }
+  8%, 85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes tlp-slide-in { from { transform: translateX(28%); opacity: 0; } }
+@keyframes tlp-slide-out { to { transform: translateX(-12%); opacity: 0.6; } }
+@keyframes tlp-slide-back-in { from { transform: translateX(-12%); opacity: 0.6; } }
+@keyframes tlp-slide-back-out { to { transform: translateX(28%); opacity: 0; } }
+@keyframes tlp-fade-out { to { opacity: 0; } }
+
+/* Fallback without View Transitions: a screen rises slightly. Fill mode backwards, not both: a transform kept after
+   the animation would make the screen the containing block of the full-screen map (position: fixed). */
+[data-look='premium'] main > * { animation: tlp-rise var(--duration-base) var(--ease) backwards; }
+
+/* ---- Page transitions (View Transitions API) ---- */
+
+html[data-look='premium'] .tab-bar { view-transition-name: tab-bar; }
+html[data-look='premium'] .app-bar { view-transition-name: app-bar; }
+
+html[data-look='premium']::view-transition-group(tab-bar),
+html[data-look='premium']::view-transition-group(app-bar) {
+  animation: none;
+}
+
+html[data-look='premium'][data-nav='push']::view-transition-new(root) { animation: tlp-slide-in var(--duration-page) var(--ease) both; }
+html[data-look='premium'][data-nav='push']::view-transition-old(root) { animation: tlp-slide-out var(--duration-page) var(--ease) both; }
+html[data-look='premium'][data-nav='pop']::view-transition-new(root) { animation: tlp-slide-back-in var(--duration-page) var(--ease) both; }
+html[data-look='premium'][data-nav='pop']::view-transition-old(root) { animation: tlp-slide-back-out var(--duration-page) var(--ease) both; }
+html[data-look='premium'][data-nav='tab']::view-transition-new(root) { animation: tlp-fade-in 180ms var(--ease) both; }
+html[data-look='premium'][data-nav='tab']::view-transition-old(root) { animation: tlp-fade-out 180ms var(--ease) both; }
+
+/* ---- Press feedback ---- */
+
+[data-look='premium'] a,
+[data-look='premium'] button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+[data-look='premium'] .action-button:active,
+[data-look='premium'] .chip:active,
+[data-look='premium'] .glass-button:active,
+[data-look='premium'] .icon-button:active,
+[data-look='premium'] .stop-card:active,
+[data-look='premium'] .carousel-card:active,
+[data-look='premium'] .h-card:active,
+[data-look='premium'] .tona-card:active {
+  transform: scale(0.97);
+}
+
+[data-look='premium'] .featured-card { transition: transform var(--duration-press) ease-out; }
+[data-look='premium'] .featured-card:active { transform: scale(0.98); }
+[data-look='premium'] .carousel-card,
+[data-look='premium'] .h-card,
+[data-look='premium'] .tona-card { transition: transform var(--duration-press) ease-out; }
+
+@media (hover: hover) {
+  [data-look='premium'] .featured-card:hover,
+  [data-look='premium'] .h-card:hover { box-shadow: var(--shadow-2); }
+  [data-look='premium'] .map-row:hover,
+  [data-look='premium'] a.branch-row:hover { background: color-mix(in srgb, var(--color-ink) 4%, transparent); }
+  [data-look='premium'] .carousel-card:hover .carousel-image { box-shadow: var(--shadow-2); }
+  [data-look='premium'] .tab-bar a:hover { color: var(--color-ink); }
+  [data-look='premium'] .carousel-tools { display: inline-flex; gap: var(--space-2); }
+}
+
+/* ---- Reduced motion: everything still. Presses change colour only. ---- */
 
 @media (prefers-reduced-motion: reduce) {
   [data-look='premium'] *,
@@ -25,6 +94,20 @@
   [data-look='premium'] *::after {
     animation: none !important;
     transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-look='premium'] .action-button:active,
+  [data-look='premium'] .chip:active,
+  [data-look='premium'] .glass-button:active,
+  [data-look='premium'] .icon-button:active,
+  [data-look='premium'] .stop-card:active,
+  [data-look='premium'] .carousel-card:active,
+  [data-look='premium'] .h-card:active,
+  [data-look='premium'] .tona-card:active,
+  [data-look='premium'] .featured-card:active,
+  [data-look='premium'] .tab-bar a:active .tab-icon .icon {
+    transform: none;
   }
 
   [data-look='premium'] .map-hint { display: none; }

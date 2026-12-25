@@ -5,7 +5,7 @@
   background: var(--color-accent);
   border-color: #fff;
   box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 50%, transparent), 0 2px 6px rgb(0 0 0 / 0.35);
-  animation: tl-pulse 2.4s var(--ease) infinite;
+  animation: tlp-pulse 2.4s var(--ease) infinite;
 }
 
 [data-look='premium'] .pin-ring {
@@ -13,7 +13,7 @@
   border: 1.5px solid color-mix(in srgb, var(--color-accent) 70%, transparent);
 }
 
-@keyframes tl-pulse {
+@keyframes tlp-pulse {
   0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 50%, transparent), 0 2px 6px rgb(0 0 0 / 0.35); }
   70%, 100% { box-shadow: 0 0 0 14px transparent, 0 2px 6px rgb(0 0 0 / 0.35); }
 }

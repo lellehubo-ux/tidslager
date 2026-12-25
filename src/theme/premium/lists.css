@@ -1,71 +1,126 @@
-/* Lists. */
+/* Lists inside branches (DESIGN-V2 §5.1): the shared markup (.map-list, .mode-cards, .link-list) gets the
+   grouped inset-list look of a native settings list. Markup is shared with enkel and unchanged. */
 
-/* ---- Lists: Kartboken as a gallery where the rows have pictures ---- */
-
-[data-look='premium'] .map-list { gap: var(--space-3); }
-
-[data-look='premium'] .map-row {
-  gap: var(--space-4);
-  padding: var(--space-2);
-  border: 0;
+[data-look='premium'] .map-list,
+[data-look='premium'] main .mode-cards,
+[data-look='premium'] .link-list {
+  display: block;
+  margin: var(--space-3) 0 var(--space-5);
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+  border-radius: 16px;
   background: var(--color-surface-raised);
   box-shadow: var(--shadow-1);
-  transition: transform var(--duration-fast) var(--ease), box-shadow var(--duration-base) var(--ease);
 }
+
+[data-look='premium'] .map-list > li,
+[data-look='premium'] main .mode-cards > li,
+[data-look='premium'] .link-list > li {
+  position: relative;
+}
+
+[data-look='premium'] .map-list > li + li::before,
+[data-look='premium'] main .mode-cards > li + li::before,
+[data-look='premium'] .link-list > li + li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: var(--space-4);
+  right: 0;
+  height: 1px;
+  background: var(--color-line);
+}
+
+[data-look='premium'] .map-list > li:has(img) + li::before { left: 88px; }
+
+/* A row: 64 px thumbnail, year in gold, title, creator. */
+[data-look='premium'] .map-row,
+[data-look='premium'] main .mode-cards a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 56px;
+  padding: var(--space-2) var(--space-4) var(--space-2) 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--color-ink);
+  font-weight: 400;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--duration-press) ease-out;
+}
+
+[data-look='premium'] .map-row:active,
+[data-look='premium'] main .mode-cards a:active { background: color-mix(in srgb, var(--color-ink) 6%, transparent); }
 
 [data-look='premium'] .map-row img {
-  border-radius: calc(var(--radius) - 6px);
-  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06);
-  animation: tl-fade-in 320ms var(--ease) both;
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.05);
+  animation: tlp-fade-in 320ms var(--ease) both;
 }
+
+[data-look='premium'] .map-row-text { gap: 1px; }
 
 [data-look='premium'] .map-row-year {
-  font-size: 1.75rem;
+  color: var(--color-gold);
+  font-size: 1.5rem; /* 24 px: large text, so gold on white meets 3:1 */
   font-weight: 300;
-  letter-spacing: -0.01em;
-  line-height: 1.1;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
 }
 
-[data-look='premium'] .map-list:has(> li > .map-row > img) {
-  grid-template-columns: repeat(auto-fill, minmax(min(9rem, 100%), 1fr));
+[data-look='premium'] .map-row-title { font-weight: 500; line-height: 1.3; }
+[data-look='premium'] .map-row .meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+[data-look='premium'] .map-list.compact .map-row { min-height: 52px; }
+
+/* Sparat: the remove button sits at the end of its row. */
+[data-look='premium'] .map-list > li:has(> .saved-remove) { display: flex; align-items: center; }
+[data-look='premium'] .map-list > li > .map-row { flex: 1; min-width: 0; }
+
+[data-look='premium'] .saved-remove {
+  margin: 0 var(--space-2) 0 0;
+  padding: 0 var(--space-3);
+  background: transparent;
+  color: var(--color-ink-muted);
+  font-weight: 500;
 }
 
-[data-look='premium'] .map-list:has(> li > .map-row > img) .map-row {
-  flex-direction: column;
-  align-items: stretch;
-  height: 100%;
-  box-sizing: border-box;
-  padding-bottom: var(--space-3);
+[data-look='premium'] .decade-row { justify-content: space-between; }
+
+[data-look='premium'] .link-list > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-2);
+  min-height: 52px;
+  padding: var(--space-1) var(--space-4);
+  border-bottom: 0;
 }
 
-[data-look='premium'] .map-list:has(> li > .map-row > img) .map-row img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-}
+[data-look='premium'] .link-list .text-link { font-weight: 500; text-decoration: none; }
 
-[data-look='premium'] .map-list:has(> li > .map-row > img) .map-row-text { padding: 0 var(--space-2); gap: 2px; }
-[data-look='premium'] .map-list:has(> li > .map-row > img) .map-row-year { font-size: 1.375rem; }
-
-/* ---- Other surfaces ---- */
+[data-look='premium'] .vanished-item { border-top-color: color-mix(in srgb, var(--color-line) 70%, transparent); }
 
 [data-look='premium'] .place-card,
-[data-look='premium'] .attachment,
-[data-look='premium'] .mode-cards a {
+[data-look='premium'] .attachment {
   border: 0;
   background: var(--color-surface-raised);
   box-shadow: var(--shadow-1);
 }
 
 [data-look='premium'] .search-field input {
+  min-height: 44px;
   border: 0;
-  border-radius: var(--radius-small);
-  box-shadow: inset 0 0 0 1px var(--color-line);
-  background: var(--color-surface-raised);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--color-ink) 6%, transparent);
+  box-shadow: none;
 }
 
 [data-look='premium'] .search-field input:focus-visible { box-shadow: inset 0 0 0 2px var(--color-accent); }
-
-[data-look='premium'] .link-list li { border-bottom-color: color-mix(in srgb, var(--color-line) 70%, transparent); }
-
-[data-look='premium'] .vanished-item { border-top-color: color-mix(in srgb, var(--color-line) 70%, transparent); }

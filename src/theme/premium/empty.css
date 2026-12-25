@@ -1,6 +1,39 @@
-/* Error and draft notes. */
+/* Empty and error states (DESIGN-V2 §8), and calm draft notes. */
 
-/* Calm error and draft notes instead of red frames. */
+[data-look='premium'] .empty-state {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-3) var(--space-5);
+  text-align: center;
+}
+
+[data-look='premium'] .empty-figure { display: grid; justify-items: center; gap: var(--space-2); margin: 0 0 var(--space-2); }
+
+[data-look='premium'] .empty-image {
+  display: block;
+  overflow: hidden;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  box-shadow: 0 0 0 6px var(--color-surface), 0 0 0 7px var(--color-line);
+}
+
+[data-look='premium'] .empty-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.35) saturate(0.7);
+  opacity: 0.85;
+}
+
+[data-look='premium'] .empty-credit { color: var(--color-ink-muted); font-size: 0.75rem; }
+[data-look='premium'] .empty-icon { display: grid; color: var(--color-ink-muted); }
+[data-look='premium'] .empty-icon .icon { width: 48px; height: 48px; stroke-width: 1.25; }
+[data-look='premium'] .empty-title { margin: 0; font-size: 1.25rem; font-weight: 500; }
+[data-look='premium'] main .empty-text { max-width: 34ch; margin: 0 0 var(--space-3); color: var(--color-ink-muted); font-size: var(--type-meta); }
+
 [data-look='premium'] .image-error,
 [data-look='premium'] .draft-note {
   border: 0;

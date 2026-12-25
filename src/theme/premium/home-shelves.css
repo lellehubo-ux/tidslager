@@ -1,0 +1,133 @@
+/* Home shelves: Där du står, Ur kartboken (carousel), Tona split, Mitt Stockholm, colophon (DESIGN-V2 §3.3). */
+
+/* ---- Där du står ---- */
+
+[data-look='premium'] .here-card {
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-1);
+}
+
+[data-look='premium'] .here-image { display: block; aspect-ratio: 16 / 9; background: var(--color-map-table); }
+[data-look='premium'] .here-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-look='premium'] .here-body { padding: var(--space-4); }
+[data-look='premium'] .here-title { margin: 0; font-size: 1.25rem; font-weight: 500; line-height: 1.25; }
+[data-look='premium'] .here-body .action-row { margin: var(--space-3) 0 var(--space-2); }
+[data-look='premium'] .here-body .meta { margin: 0; }
+
+/* ---- Ur kartboken ---- */
+
+[data-look='premium'] .carousel-tools { display: none; }
+
+[data-look='premium'] .carousel {
+  display: grid;
+  grid-auto-columns: 9.5rem;
+  grid-auto-flow: column;
+  gap: 12px;
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 2px var(--gutter) var(--space-2);
+  overflow-x: auto;
+  list-style: none;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--gutter);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+[data-look='premium'] .carousel::-webkit-scrollbar { display: none; }
+[data-look='premium'] .carousel > li { scroll-snap-align: start; }
+
+[data-look='premium'] .carousel-card {
+  display: grid;
+  gap: 2px;
+  color: var(--color-ink);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-look='premium'] .carousel-image {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  margin-bottom: var(--space-2);
+  border-radius: 14px;
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.05);
+}
+
+[data-look='premium'] .carousel-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+[data-look='premium'] .carousel-year { color: var(--color-gold); font-size: 1.5rem; font-weight: 300; line-height: 1.1; }
+
+[data-look='premium'] .carousel-title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.3;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+[data-look='premium'] .carousel-creator { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---- Tona: two maps split on the diagonal ---- */
+
+[data-look='premium'] .tona-card { display: grid; gap: var(--space-3); color: var(--color-ink); text-decoration: none; }
+
+[data-look='premium'] .tona-split {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-card);
+  background: var(--color-map-table);
+  box-shadow: var(--shadow-1);
+}
+
+[data-look='premium'] .tona-split img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+[data-look='premium'] .tona-split .tona-left { clip-path: polygon(0 0, 58% 0, 42% 100%, 0 100%); }
+
+[data-look='premium'] .tona-split::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(20 17 14 / 0.75), transparent 55%);
+}
+
+[data-look='premium'] .tona-year {
+  position: absolute;
+  bottom: var(--space-3);
+  z-index: 1;
+  color: #fff;
+  font-size: var(--type-display);
+  font-weight: 300;
+  line-height: 1;
+}
+
+[data-look='premium'] .tona-year.is-left { left: var(--space-4); }
+[data-look='premium'] .tona-year.is-right { right: var(--space-4); }
+
+[data-look='premium'] .tona-lead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--color-ink-muted);
+}
+
+[data-look='premium'] .tona-lead .icon { width: 18px; height: 18px; }
+
+/* ---- Colophon ---- */
+
+[data-look='premium'] .colophon {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-5) 0 var(--space-3);
+  text-align: center;
+}
+
+[data-look='premium'] .colophon-rule { width: 48px; height: 1px; background: var(--color-gold); }
+[data-look='premium'] .colophon-wordmark .wordmark-rule { display: none; }
+[data-look='premium'] .colophon .meta { max-width: 36ch; margin: 0; }

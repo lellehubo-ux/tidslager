@@ -1,0 +1,57 @@
+/* Detail views, "Kartbordet och arket" (DESIGN-V2 §5.2): the text lies on a sheet of paper that slides a little
+   over the map table. It scrolls with the page; there is no gesture. */
+
+[data-look='premium'] .map-detail-map:has(> .zoom-view:last-child) + .map-detail-text,
+[data-look='premium'] .map-detail-map:has(> .catalog-image:last-child) + .map-detail-text {
+  position: relative;
+  z-index: 3;
+  margin: -20px calc(-1 * var(--gutter)) 0;
+  padding: 24px var(--gutter) 0;
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  background: var(--color-paper);
+}
+
+[data-look='premium'] .map-detail-map:has(> .zoom-view:last-child) + .map-detail-text::before,
+[data-look='premium'] .map-detail-map:has(> .catalog-image:last-child) + .map-detail-text::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 36px;
+  height: 4px;
+  margin-left: -18px;
+  border-radius: 2px;
+  background: var(--color-line);
+}
+
+/* The sheet overlaps the table by 20 px, so the controls sit above that edge. */
+[data-look='premium'] .map-detail-map .zoom-view:not(.is-fullscreen) .map-controls { bottom: calc(20px + var(--space-3)); }
+[data-look='premium'] .map-detail-map .zoom-view:not(.is-fullscreen) .map-actions { bottom: calc(20px + var(--space-3)); }
+
+[data-look='premium'] .map-detail-text { padding-top: var(--space-4); }
+[data-look='premium'] .map-detail-text h2 { margin: 0 0 var(--space-1); font-size: 1.5rem; font-weight: 500; line-height: 1.2; text-wrap: balance; }
+
+[data-look='premium'] .detail-year,
+[data-look='premium'] .meta.detail-year {
+  margin: 0 0 var(--space-3);
+  color: var(--color-gold);
+  font-size: 2rem;
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+[data-look='premium'] .har-position { padding-block: var(--space-3); }
+[data-look='premium'] .har-status { margin-top: var(--space-2); }
+
+/* ---- Source strip: creator, institution, licence, always visible ---- */
+
+[data-look='premium'] .source-strip { display: grid; gap: 2px; margin: var(--space-4) 0 0; }
+[data-look='premium'] .source-strip .src-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+[data-look='premium'] .source-strip dd { margin: 0; overflow-wrap: anywhere; }
+[data-look='premium'] .source-strip .src-creator { color: var(--color-ink); font-weight: 500; }
+[data-look='premium'] .source-strip .is-meta { color: var(--color-ink-muted); font-size: var(--type-meta); }
+
+[data-look='premium'] .facts { margin-top: var(--space-2); }
+[data-look='premium'] .facts-actions { margin-top: var(--space-4); }
+[data-look='premium'] .share-action .icon { width: 18px; height: 18px; }

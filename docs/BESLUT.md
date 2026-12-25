@@ -2,6 +2,26 @@
 
 Svar vid varje GRIND, nyast överst.
 
+## 2026-12-25 – Ny design för standard: en meny, startsida med hero, tydliga nivåer (provisoriskt, väntar på Lelle)
+- **Uppdraget:** Lelle 2026-12-25: samma meny syntes både till höger och nederst, ingen startsida med hero och premiumkänsla, oklart hur delarna hänger ihop. "Gör en mycket elegant och intuitiv UX/design för en premiumapp. Appen ska vara mobile native." Specen står i `docs/DESIGN-V2.md` (förslag 1 "Native first" som grund, med delar ur förslag 2 och 3).
+- **Byggt (gren `wf/design-v2`, ej sammanslagen):**
+  - *En enda meny:* flikraden Start, Här, Då och nu, Arkivet, Mitt Stockholm. Nederst på telefon, upptill på dator. Sidospalten och lägeskorten på startsidan är borta. Varje flik minns var man var under besöket; tryck på aktiv flik rullar upp eller går till flikens början.
+  - *Startsida:* Dagens tidsresa som bild kant till kant under statusraden, med upphov, institution, licens och länk till Stockholmskällan synliga direkt. Texten ligger på ett pappersark under. Sedan hyllor som visar vad flikarna innehåller: Där du står, Ur kartboken (tio kartor över seklerna), Tona mellan åren, Kartdetektiven, Mitt Stockholm, och en kolofon.
+  - *Tre nivåer:* läge (stor rubrik, "Börja här"-kort och lista "Mer i …"), gren (lägets ikon och namn ovanför rubriken, Tillbaka heter "‹ Här"), detalj (kartan på mörkt kartbord, texten på ett ark som glider över, Tillbaka heter "‹ Kartboken").
+  - *Källan:* upphov, institution och licens alltid synliga under varje karta; "Om källan" öppnar alla fält i ett ark. "Dela" via telefonens delningsmeny där den finns.
+  - *Tomma lägen* i åtta grenar och vid nätfel, med en katalogkarta och dess upphov. *Introduktion* i tre bilder första gången appen öppnas på startsidan (aldrig vid djuplänk).
+  - *Inbyggd känsla:* sidövergångar, tryckåterkoppling, kort vibration vid svar och Spara (bara installerad app), statusradens färg över heron. Allt av vid reducerad rörelse.
+  - *PWA:* `viewport-fit=cover`, Apple-metataggar, genvägar (Var är jag?, Kartboken, Tona mellan åren) bara i standard.
+  - *CSS:* `premium.css` (932 rader) är delad i `src/theme/premium/` (20 filer, alla under 200 rader). Ett test kräver att varje regel ligger under `[data-look='premium']`.
+- **enkel:** oförändrad. Inga ändringar i `index.css`, profilerna eller `tokens.looks.plain`. Byggd `index.html` och manifest är byte-identiska med före (bortsett från filhashar). Delade skärmar ändras med en rad var.
+- **Provisoriskt, väntar på Lelle:**
+  1. Fliknamnet **"Start"** (alternativ "I dag").
+  2. Kort fliknamn **"Mitt"** på smala telefoner under 424 px (alternativ: hela "Mitt Stockholm" i 10 px).
+  3. Kartor och listor visar **bara upphov** under miniatyren, som i dag; detaljsidan visar allt.
+  4. "Börja här"-grenar: Här → Kartan under fötterna, Då och nu → Tona mellan åren, Arkivet → Kartboken, Mitt Stockholm → Sparat (`src/nav/featured.ts`).
+  5. Årtal i guld i listor, större (24 px) för kontrastens skull.
+- **Inte gjort:** `fable-grindvakt` är inte körd (ska köras innan Lelle granskar). OSM-attributionen står kvar som förut under kartan, inte som glasbricka på kartan. Spårbarhet: byggt 2026-12-25 i `src/nav/`, `src/screens/home/`, `src/screens/mode/`, `src/screens/intro/`, `src/components/` och `src/theme/premium/`.
+
 ## 2026-12-25 – Utkast, provisoriska tolkningar och Fables frågor (Claude bedömde på Lelles uppdrag)
 - **Uppdraget:** Lelle 2026-12-25: "Bedöm själv och gå vidare" med punkterna 1–4 i HANDOVER (utkasten, tolkningarna, Fables frågor, UX). Allt nedan är Claudes bedömning på det uppdraget och kan ändras av Lelle.
 - **Utkasten:** en oberoende granskare jämförde varje mening mot postens `beskrivning` och `titel`. Alla tio höll. Godkända och flyttade till `content/forsvunnet/` (9) och `content/promenader/` (1) med `approved: true`. Ändringar, alla med källans ord:

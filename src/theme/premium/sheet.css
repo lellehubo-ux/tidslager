@@ -1,0 +1,81 @@
+/* Sheet (DESIGN-V2 §5.3): a bottom sheet on phones, a side panel on desktop. A native <dialog>. */
+
+[data-look='premium'] .sheet {
+  width: 100%;
+  max-width: 100%;
+  max-height: 88svh;
+  margin: auto 0 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  background: var(--color-surface-raised);
+  color: var(--color-ink);
+  transform: translateY(0);
+  transition: transform var(--duration-page) var(--ease-sheet), overlay var(--duration-page) allow-discrete,
+    display var(--duration-page) allow-discrete;
+}
+
+[data-look='premium'] .sheet:not([open]) { transform: translateY(100%); }
+
+@starting-style {
+  [data-look='premium'] .sheet[open] { transform: translateY(100%); }
+}
+
+[data-look='premium'] .sheet::backdrop { background: rgb(20 17 14 / 0.45); }
+
+[data-look='premium'] .sheet-inner {
+  display: flex;
+  flex-direction: column;
+  max-height: 88svh;
+  box-sizing: border-box;
+  padding: 0 var(--gutter) calc(var(--space-5) + var(--safe-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+[data-look='premium'] .sheet-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: 0 calc(-1 * var(--gutter)) var(--space-2);
+  padding: 18px var(--gutter) var(--space-2);
+  background: var(--color-surface-raised);
+}
+
+[data-look='premium'] .sheet-grabber {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 36px;
+  height: 4px;
+  margin-left: -18px;
+  border-radius: 2px;
+  background: var(--color-line);
+}
+
+[data-look='premium'] .sheet-title { margin: 0; font-size: 1.125rem; font-weight: 600; }
+[data-look='premium'] .sheet-close { min-height: 44px; margin-right: calc(-1 * var(--space-3)); }
+
+@media (min-width: 64rem) {
+  [data-look='premium'] .sheet {
+    width: 28rem;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0 0 0 auto;
+    border-radius: var(--radius-sheet) 0 0 var(--radius-sheet);
+  }
+
+  [data-look='premium'] .sheet:not([open]) { transform: translateX(100%); }
+  [data-look='premium'] .sheet-inner { max-height: 100dvh; height: 100%; }
+}
+
+@media (min-width: 64rem) {
+  @starting-style {
+    [data-look='premium'] .sheet[open] { transform: translateX(100%); }
+  }
+}

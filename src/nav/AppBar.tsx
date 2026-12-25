@@ -40,7 +40,10 @@ export function AppBar({ variant, title, back, routeKey }: Props) {
         {back && <BackButton to={back.to} label={back.label} />}
         {variant === 'home' && <Wordmark className="app-bar-wordmark" />}
         {variant === 'large' && <p className="app-bar-title" aria-hidden="true">{title}</p>}
-        {variant === 'inline' && <h1 className="app-bar-title">{title}</h1>}
+        {variant === 'inline' && (
+          // Back already names the branch ("‹ Kartboken"): the same word twice is noise, so the h1 stays for screen readers only.
+          <h1 className={back?.label === title ? 'visually-hidden' : 'app-bar-title'}>{title}</h1>
+        )}
       </div>
     </header>
   );

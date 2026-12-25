@@ -1,57 +1,30 @@
-/* Fact box. */
+/* Every source field, inside the "Om källan" sheet (DESIGN-V2 §5.2). Values are shown exactly as the source has them. */
 
-/* ---- Fact box ---- */
-
-[data-look='premium'] .facts {
-  margin-top: var(--space-5);
-  padding: var(--space-4);
-  border-radius: var(--radius);
-  background: var(--color-surface-raised);
-  box-shadow: var(--shadow-1);
-}
-
-[data-look='premium'] .facts-list {
+[data-look='premium'] .sheet .facts-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
-  gap: var(--space-3) var(--space-5);
+  gap: 0;
   margin: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--color-surface);
 }
+
+[data-look='premium'] .sheet .facts-list > div {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-3) var(--space-4);
+}
+
+[data-look='premium'] .sheet .facts-list > div + div { border-top: 1px solid var(--color-line); }
+
+[data-look='premium'] .facts dt { margin: 0; }
 
 [data-look='premium'] .facts dd {
-  margin: 2px 0 0;
+  margin: 0;
   overflow-wrap: anywhere;
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }
 
-[data-look='premium'] .facts-more {
-  margin-top: var(--space-4);
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--color-line);
-}
-
-[data-look='premium'] .facts-more summary {
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  cursor: pointer;
-  font-weight: 500;
-  color: var(--color-accent);
-}
-
-[data-look='premium'] .facts-more .facts-list { grid-template-columns: 1fr; margin-top: var(--space-2); }
-[data-look='premium'] .facts-more dd { font-size: 0.9375rem; color: var(--color-ink-muted); }
-
-[data-look='premium'] .facts-actions {
-  margin-top: var(--space-4);
-  gap: var(--space-2);
-}
-
-[data-look='premium'] .facts-actions .save-button,
-[data-look='premium'] .facts-actions .meta { margin: 0; }
-
-[data-look='premium'] .detail-year {
-  font-size: 2.25rem;
-  font-weight: 300;
-  letter-spacing: -0.01em;
-  line-height: 1.1;
-  color: var(--color-ink);
-}
+[data-look='premium'] .sheet .action-row:empty { display: none; }
+[data-look='premium'] .sheet .original-link { width: 100%; }
