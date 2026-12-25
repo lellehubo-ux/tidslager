@@ -32,9 +32,13 @@ export const IMPORT_SEGMENT = 'import';
 // The control point tool (step 9). Dev server only: `import.meta.env.DEV` is false in every build.
 export const GEOREF_TOOL_SEGMENT = 'georef';
 
+// Fråga (BESLUT 2026-12-25). Not a mode either; only with profile.features.chat.
+export const CHAT_SEGMENT = 'fraga';
+
 export type Screen =
   | { kind: 'home' }
   | { kind: 'import' }
+  | { kind: 'chat' }
   | { kind: 'georefTool'; mapId: string }
   | { kind: 'mode'; mode: ModeId }
   | { kind: 'branch'; mode: ModeId; branch: BranchId; rest: string[] };
@@ -43,6 +47,7 @@ export type Screen =
 export function resolveScreen(profile: Profile, segments: string[]): Screen {
   const [first, second] = segments;
   if (first === IMPORT_SEGMENT && profile.features.import) return { kind: 'import' };
+  if (first === CHAT_SEGMENT && profile.features.chat) return { kind: 'chat' };
   if (first === GEOREF_TOOL_SEGMENT && second && import.meta.env.DEV) return { kind: 'georefTool', mapId: second };
   if (!first || !(first in profile.modes)) return { kind: 'home' };
   const mode = first as ModeId;

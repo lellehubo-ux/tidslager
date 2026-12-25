@@ -3,7 +3,15 @@ import type { Profile } from '../types';
 
 const NAVIGATION = ['bottom-tabs', 'big-buttons'];
 const LOOKS = ['plain', 'premium'];
-const OPTIONAL_FEATURES = ['share', 'mapPins'];
+const OPTIONAL_FEATURES = ['share', 'mapPins', 'chat'];
+
+function isHttpUrl(value: string): boolean {
+  try {
+    return ['http:', 'https:'].includes(new URL(value).protocol);
+  } catch {
+    return false;
+  }
+}
 
 export function assertProfile(value: unknown): Profile {
   const p = value as Partial<Profile> | null;
@@ -26,5 +34,8 @@ export function assertProfile(value: unknown): Profile {
     throw new Error(`Profile ${p.id}: maxOriginalBytes must be a positive number`);
   }
   if (p.look !== undefined && !LOOKS.includes(p.look)) throw new Error(`Profile ${p.id}: unknown look "${p.look}"`);
+  if (p.chatEndpoint !== undefined && !(typeof p.chatEndpoint === 'string' && (p.chatEndpoint === '' || isHttpUrl(p.chatEndpoint)))) {
+    throw new Error(`Profile ${p.id}: chatEndpoint must be empty or an http(s) URL`);
+  }
   return p as Profile;
 }

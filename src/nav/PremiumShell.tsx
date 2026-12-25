@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
+import { AskFab } from '../chat/AskEntry';
 import { PageHeader } from '../components/PageHeader';
 import { FirstRun } from '../screens/intro/FirstRun';
 import { hasSeenIntro } from '../screens/intro/introSeen';
 import { AppBar, SentinelContext, TopSentinel, type AppBarVariant } from './AppBar';
 import { backLabel } from './backLabel';
+import { CHAT_SEGMENT, parsePath } from './routes';
 import { TabBar } from './TabBar';
 import { rememberRoute } from './tabMemory';
 import type { ScreenView } from './useScreen';
@@ -28,7 +30,11 @@ export function PremiumShell({ route, view }: { route: string[]; view: ScreenVie
 
   const variant = variantOf(view);
   // Mode roots are tab roots: the tab bar is the way back, so they get no Back.
-  const back = view.kind === 'mode' || view.back === undefined ? undefined : { to: view.back, label: backLabel(route) };
+  // Fråga can be opened from anywhere: its Back names the screen it was opened from.
+  const label = view.kind === 'chat' && view.back !== undefined ? backLabel([...parsePath(view.back), CHAT_SEGMENT]) : backLabel(route);
+  const back = view.kind === 'mode' || view.back === undefined ? undefined : { to: view.back, label };
+  // Fråga floats on the start screen and on mode and branch roots; details have "Fråga om den här".
+  const showAsk = view.kind === 'home' || view.kind === 'mode' || (view.kind === 'branch' && view.depth === 0);
 
   return (
     <SentinelContext.Provider value={sentinel}>
@@ -43,6 +49,7 @@ export function PremiumShell({ route, view }: { route: string[]; view: ScreenVie
           )}
           {view.screen}
         </main>
+        {showAsk && !showIntro && <AskFab />}
         {showIntro && <FirstRun onDone={() => setShowIntro(false)} />}
       </div>
     </SentinelContext.Provider>

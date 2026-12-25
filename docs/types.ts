@@ -219,8 +219,9 @@ export type BranchId =
 export type FeatureId = 'geolocation' | 'editOwnPlaces' | 'print' | 'import' | 'darkTheme' | 'externalLinksInNewTab';
 // Features added after enkel-v1.0 was frozen: optional, so profiles/enkel.json stays untouched; missing = off.
 // share: "Dela" on maps and pictures (UX review 24). mapPins: Mitt Stockholm lists catalogue maps whose
-// Stockholmskällan pin lies near an own place. Both standard only.
-export type OptionalFeatureId = 'share' | 'mapPins';
+// Stockholmskällan pin lies near an own place. chat: "Fråga", answers compiled by AI from catalogue (and optional web)
+// search results via server/chat (BESLUT 2026-12-25). All standard only.
+export type OptionalFeatureId = 'share' | 'mapPins' | 'chat';
 
 export interface Profile {
   id: 'standard' | 'enkel' | string;
@@ -237,6 +238,7 @@ export interface Profile {
   allowedLicences: string[] | 'all';
   defaultAreas: string[];      // area ids only, never streets or addresses
   look?: 'plain' | 'premium';  // visual style and richer layouts (UX review 2026-12-24); missing = plain (enkel)
+  chatEndpoint?: string;       // base URL of server/chat (no secret); empty or missing = Fråga shows a calm explanation
 }
 
 // ---- Private, imported on device into IndexedDB (private/*.json, gitignored) ----

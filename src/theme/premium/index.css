@@ -19,6 +19,8 @@
 @import './games.css';
 @import './empty.css';
 @import './intro.css';
+@import './chat.css';
+@import './chat-input.css';
 @import './theme-dark.css';
 @import './desktop.css';
 @import './motion.css';

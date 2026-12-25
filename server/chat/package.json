@@ -1,0 +1,19 @@
+{
+  "name": "tidslager-chat",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Chat backend for Tidslager: searches the public catalogue (and optionally the web) and presents what it finds.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "express": "^5.3.0"
+  }
+}

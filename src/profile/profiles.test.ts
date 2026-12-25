@@ -15,7 +15,7 @@ const BRANCH_IDS: BranchId[] = [
   'mina-gator', 'slakten', 'minnen', 'sparat',
 ];
 const FEATURE_IDS: FeatureId[] = ['geolocation', 'editOwnPlaces', 'print', 'import', 'darkTheme', 'externalLinksInNewTab'];
-const OPTIONAL_FEATURE_IDS: OptionalFeatureId[] = ['share', 'mapPins'];
+const OPTIONAL_FEATURE_IDS: OptionalFeatureId[] = ['share', 'mapPins', 'chat'];
 // Paths of the icon files in public/, without loading them.
 const PUBLIC_ICONS = Object.keys(import.meta.glob('../../public/*.{svg,png}'));
 const AREA_IDS = ['gamla-stan', 'sodermalm', 'ostermalm', 'city'];
@@ -94,6 +94,9 @@ describe('enkel profile (SPEC §2, §4)', () => {
     // Kartprickar in Mitt Stockholm need coordinates the gift recipient's file does not have.
     expect(enkel.features.mapPins).toBeUndefined();
     expect(standard.features.mapPins).toBe(true);
+    // Fråga needs a network service and an access code: standard only (BESLUT 2026-12-25).
+    expect(enkel.features.chat).toBeUndefined();
+    expect((enkel as { chatEndpoint?: string }).chatEndpoint).toBeUndefined();
   });
 
   it('is always light (GRIND 1)', () => {

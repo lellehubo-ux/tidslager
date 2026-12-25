@@ -1,6 +1,7 @@
 import { Suspense, lazy, type ReactNode } from 'react';
 import { t } from '../i18n/t';
 import { profile } from '../profile';
+import { loadSession } from '../chat/session';
 import { BranchScreen } from '../screens/BranchScreen';
 import { Home } from '../screens/Home';
 import { ImportScreen } from '../screens/ImportScreen';
@@ -11,6 +12,8 @@ import { backPath, resolveScreen, type Screen } from './routes';
 
 // Loaded only on the dev server; the build drops it because import.meta.env.DEV is false there.
 const GeorefTool = import.meta.env.DEV ? lazy(() => import('../screens/georef/GeorefTool')) : null;
+// Fråga is its own chunk: profiles without features.chat (enkel) never load it.
+const ChatScreen = lazy(async () => ({ default: (await import('../screens/chat/ChatScreen')).ChatScreen }));
 
 export interface ScreenView {
   kind: Screen['kind'];
@@ -30,6 +33,19 @@ export function screenFor(route: string[]): ScreenView {
   switch (resolved.kind) {
     case 'import':
       return { kind: 'import', title: t('import.title'), screen: <ImportScreen />, back: '/', depth: 0 };
+    case 'chat':
+      // Back leads to the screen Fråga was opened from.
+      return {
+        kind: 'chat',
+        title: t('chat.title'),
+        back: loadSession().returnTo,
+        depth: 0,
+        screen: (
+          <Suspense fallback={<p role="status">{t('data.loading')}</p>}>
+            <ChatScreen />
+          </Suspense>
+        ),
+      };
     case 'georefTool':
       return {
         kind: 'georefTool',

@@ -38,7 +38,8 @@
     "darkTheme": true,
     "externalLinksInNewTab": true,
     "share": true,
-    "mapPins": true
+    "mapPins": true,
+    "chat": true
   },
   "startScreen": "dagens",
   "textScale": 1,
@@ -50,5 +51,6 @@
     "ostermalm",
     "city"
   ],
-  "look": "premium"
+  "look": "premium",
+  "chatEndpoint": ""
 }

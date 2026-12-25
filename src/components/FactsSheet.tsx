@@ -1,4 +1,5 @@
 import { useCallback, useState, type ReactNode } from 'react';
+import { AskAction } from '../chat/AskEntry';
 import { t } from '../i18n/t';
 import { profile } from '../profile';
 import { SaveButton } from '../saved/SaveButton';
@@ -26,6 +27,7 @@ export function FactsBox({ item, original }: { item: FactsItem; original: ReactN
           {t('source.link')} <IconExternal />
         </a>
         <ShareAction item={item} />
+        <AskAction item={item} />
         <button type="button" className="action-button is-tertiary" onClick={() => setOpen(true)}>
           {t('facts.about')}
         </button>
