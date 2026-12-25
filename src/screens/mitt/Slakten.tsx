@@ -1,3 +1,4 @@
+import { BranchEmpty } from '../../components/BranchEmpty';
 import { useMemo, useState } from 'react';
 import { ItemLookup } from '../../components/ItemLookup';
 import { t, tCount } from '../../i18n/t';
@@ -18,7 +19,7 @@ export function Slakten({ rest }: { rest: string[] }) {
 
 function SlaktenBody({ persons, rest }: { persons: Person[]; rest: string[] }) {
   const [personId, target, itemId] = rest;
-  if (persons.length === 0) return <p>{t('slakten.empty')}</p>;
+  if (persons.length === 0) return <BranchEmpty branch="slakten" />;
   if (!personId) return <PersonList persons={persons} />;
   const person = persons.find((p) => p.id === personId);
   if (!person) return <p>{t('slakten.notFound')}</p>;

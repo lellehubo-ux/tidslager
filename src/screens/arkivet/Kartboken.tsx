@@ -1,3 +1,4 @@
+import { BranchEmpty } from '../../components/BranchEmpty';
 import { useMemo, useState } from 'react';
 import { areasIn, filterByArea, sortByYear } from '../../arkivet/maps';
 import { LoadState } from '../../data/LoadState';
@@ -55,7 +56,7 @@ function KartList({ items, base, intro }: { items: ListItem[]; base: string; int
         {t('kartboken.count', { count: shown.length })}
       </p>
       {shown.length === 0 ? (
-        <p>{t('kartboken.empty')}</p>
+        <BranchEmpty branch="kartboken" onShowAll={() => setArea(null)} />
       ) : (
         <ul className="map-list">
           {shown.map((item) => (

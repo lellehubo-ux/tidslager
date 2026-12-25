@@ -1,3 +1,4 @@
+import { BranchEmpty } from '../../components/BranchEmpty';
 import { t } from '../../i18n/t';
 import { useRestoreScroll } from '../../nav/screenMemory';
 import { unsave, useSaved } from '../../saved/savedStore';
@@ -10,7 +11,7 @@ export function Sparat() {
     <section>
       <p>{t('saved.intro')}</p>
       {saved.length === 0 ? (
-        <p>{t('saved.empty')}</p>
+        <BranchEmpty branch="sparat" />
       ) : (
         <ul className="map-list">
           {saved.map((s) => (

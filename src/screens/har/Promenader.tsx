@@ -1,3 +1,4 @@
+import { BranchEmpty } from '../../components/BranchEmpty';
 import { walks } from '../../content/promenader';
 import { t } from '../../i18n/t';
 import { useRestoreScroll } from '../../nav/screenMemory';
@@ -19,7 +20,7 @@ function WalkList() {
     <section>
       <p>{t('walk.intro')}</p>
       {walks.length === 0 ? (
-        <p>{t('walk.empty')}</p>
+        <BranchEmpty branch="promenader" />
       ) : (
         <ul className="link-list">
           {walks.map((walk) => (
