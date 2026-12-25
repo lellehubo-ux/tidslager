@@ -194,6 +194,8 @@ export type BranchId =
   | 'mina-gator' | 'slakten' | 'minnen' | 'sparat';
 
 export type FeatureId = 'geolocation' | 'editOwnPlaces' | 'print' | 'import' | 'darkTheme' | 'externalLinksInNewTab';
+// Features added after enkel-v1.0 was frozen: optional, so profiles/enkel.json stays untouched; missing = off.
+export type OptionalFeatureId = 'share';     // share: "Dela" on maps and pictures (UX review 24), standard only
 
 export interface Profile {
   id: 'standard' | 'enkel' | string;
@@ -202,7 +204,7 @@ export interface Profile {
   icon: string;                // base name of the icon files in public/: <icon>.svg, <icon>-180.png (apple-touch-icon), <icon>-192.png, <icon>-512.png
   modes: Partial<Record<ModeId, BranchId[]>>;
   homeButtons: Array<ModeId | BranchId>; // enkel: ['kartboken','tidslinje','kartmakarna','mitt-stockholm'], standard: []
-  features: Record<FeatureId, boolean>;  // enkel: editOwnPlaces false, geolocation false
+  features: Record<FeatureId, boolean> & Partial<Record<OptionalFeatureId, boolean>>; // enkel: editOwnPlaces false, geolocation false
   maxOriginalBytes?: number;   // originals larger than this get no open button (enkel: 20 MB, GRIND 4); undefined = no limit
   startScreen: 'dagens';
   textScale: number;           // 1 standard, 1.25 enkel

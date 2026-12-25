@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { canStepBack, land, normalize, type Tracked } from './historyStack';
+import { canStepBack, land, normalize, trackHistory, type Tracked } from './historyStack';
 
 const start: Tracked = { paths: [], idx: 0 };
 
@@ -53,5 +53,27 @@ describe('historyStack', () => {
     t = land(t, 1, '#/a');
     t = land(t, undefined, '#/a/c');
     expect(t.paths).toEqual(['', 'a', 'a/c']);
+  });
+});
+
+describe('trackHistory', () => {
+  it('turns off the browser scroll restoration, so only the screen memory sets the position (Fable GRIND 6)', () => {
+    const history = { state: null as unknown, scrollRestoration: 'auto', replaceState(state: unknown) { this.state = state; } };
+    const store = new Map<string, string>();
+    Object.assign(globalThis, {
+      window: {
+        history,
+        location: { hash: '#/arkivet/kartboken' },
+        sessionStorage: { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v) },
+        addEventListener: () => {},
+      },
+    });
+    try {
+      trackHistory();
+      expect(history.scrollRestoration).toBe('manual');
+      expect(history.state).toEqual({ tidslagerIdx: 0 });
+    } finally {
+      delete (globalThis as { window?: unknown }).window;
+    }
   });
 });

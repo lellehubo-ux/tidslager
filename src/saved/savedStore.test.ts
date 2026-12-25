@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { isSaved, save, unsave } from './savedStore';
 
 // Minimal browser stand-in: the tests run in Node without a DOM library.
@@ -18,6 +18,10 @@ const stored = () => JSON.parse(window.localStorage.getItem('tidslager.sparat') 
 
 describe('savedStore', () => {
   beforeEach(() => window.localStorage.clear());
+  // The stand-in is per test file in Vitest, but removing it keeps a later shared run clean.
+  afterAll(() => {
+    delete (globalThis as { window?: unknown }).window;
+  });
 
   it('saves newest first and moves a re-saved item to the top', () => {
     save(item(1));

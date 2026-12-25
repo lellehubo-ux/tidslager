@@ -32,3 +32,11 @@ export function nearbyMaps(
   }
   return found.sort((a, b) => a.metres - b.metres || a.item.id - b.item.id).slice(0, limit);
 }
+
+/**
+ * True when `hash` is the branch at `path` or a screen below it. På väg förbi keeps the last position only then
+ * (list -> map -> back); any other screen forgets it (SPEC §6). Exact segment match, so a sibling path never counts.
+ */
+export function staysInBranch(hash: string, path: string): boolean {
+  return hash === `#${path}` || hash.startsWith(`#${path}/`);
+}

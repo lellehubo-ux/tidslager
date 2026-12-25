@@ -2,6 +2,12 @@
 
 Svar vid varje GRIND, nyast överst.
 
+## 2026-12-25 – Funktioner kvar i standard: Promenader, Dela, Fable-rester
+- **Promenader (UX 17, resten):** tryck på en siffra på promenadkartan rullar stoppraden till kortet och markerar det (kort och siffra får `is-selected`, kortet `aria-current`). Tryck på ett kort centrerar kartan som förut och markerar det. Träffytan är 28 px runt siffran på skärmen, omräknad till kartpixlar vid varje zoom. Nyckeltalen "1 km fågelvägen · 7 stopp" visas bara när längden går att räkna ut ur den inpassade kartan; annars bara antal stopp. Bilder på stoppkorten är inte gjorda.
+- **Dela (UX 24):** knappen "Dela" på kartvyn och bildvyn. Delar titel, år som det står i `tid` (utelämnas när källan saknar år) och länken till posten i Stockholmskällan, aldrig appens egen adress, så inget om vägen dit (t.ex. Släkten) lämnar enheten. Telefonens delningsmeny om den finns, annars kopieras texten och länken med en synlig rad "Länken ... är kopierad". Går inget av dem visas länken som text. Ingen popup.
+- **Brytaren:** `features.share` (`true` i standard). Ny typ `OptionalFeatureId` för funktioner som kommit efter frysen: de får saknas i profilen och saknas = av, så `profiles/enkel.json` är orörd. `assertProfile` godtar bara `true`/`false` när fältet finns.
+- **Fable-rester:** `history.scrollRestoration = 'manual'` och På väg förbi-städningen runt `KartDetail` fanns redan; nu med test, och villkoret är en exakt segmentmatchning (`staysInBranch`). Gjort ur Kan vänta: långt tankstreck i promenadens titel och stoppnamn i `promenader:kontroll`, Tona räknar kartparen bara när filerna ändras (`useMemo`), `savedStore.test` städar sin `window`, Kartdetektiven nämnd i BYGGSEKVENS steg 9.
+
 ## 2026-12-25 – Ny design för standard: en meny, startsida med hero, tydliga nivåer (provisoriskt, väntar på Lelle)
 - **Uppdraget:** Lelle 2026-12-25: samma meny syntes både till höger och nederst, ingen startsida med hero och premiumkänsla, oklart hur delarna hänger ihop. "Gör en mycket elegant och intuitiv UX/design för en premiumapp. Appen ska vara mobile native." Specen står i `docs/DESIGN-V2.md` (förslag 1 "Native first" som grund, med delar ur förslag 2 och 3).
 - **Byggt (gren `wf/design-v2`, ej sammanslagen):**

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import standardJson from '../../profiles/standard.json';
 import enkelJson from '../../profiles/enkel.json';
-import type { BranchId, FeatureId, ModeId, Profile } from '../types';
+import type { BranchId, FeatureId, ModeId, OptionalFeatureId, Profile } from '../types';
 
 // JSON imports widen string literals, so the checks below verify the Profile shape at runtime.
 const standard = standardJson as Profile;
@@ -15,6 +15,7 @@ const BRANCH_IDS: BranchId[] = [
   'mina-gator', 'slakten', 'minnen', 'sparat',
 ];
 const FEATURE_IDS: FeatureId[] = ['geolocation', 'editOwnPlaces', 'print', 'import', 'darkTheme', 'externalLinksInNewTab'];
+const OPTIONAL_FEATURE_IDS: OptionalFeatureId[] = ['share'];
 // Paths of the icon files in public/, without loading them.
 const PUBLIC_ICONS = Object.keys(import.meta.glob('../../public/*.{svg,png}'));
 const AREA_IDS = ['gamla-stan', 'sodermalm', 'ostermalm', 'city'];
@@ -46,7 +47,8 @@ describe.each([
   });
 
   it('declares every feature flag as a boolean', () => {
-    expect(Object.keys(profile.features).sort()).toEqual([...FEATURE_IDS].sort());
+    const required = Object.keys(profile.features).filter((k) => !(OPTIONAL_FEATURE_IDS as string[]).includes(k));
+    expect(required.sort()).toEqual([...FEATURE_IDS].sort());
     for (const value of Object.values(profile.features)) expect(typeof value).toBe('boolean');
   });
 
@@ -93,6 +95,11 @@ describe('enkel profile (SPEC §2, §4)', () => {
 
   it('is always light (GRIND 1)', () => {
     expect(enkel.features.darkTheme).toBe(false);
+  });
+
+  it('has no Dela, while standard has it (UX review 24)', () => {
+    expect(enkel.features.share).toBeUndefined();
+    expect(standard.features.share).toBe(true);
   });
 
   it('opens external links in the same tab (GRIND 3)', () => {

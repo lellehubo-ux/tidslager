@@ -31,8 +31,11 @@ for (const { file, walk } of walks) {
   const image = existsSync(georefPath) ? JSON.parse(await readFile(georefPath, 'utf8')).image : null;
   if (!image) problems.push(`kartan ${walk.mapId} är inte inpassad (saknar ${georefPath})`);
   if (walk.approved !== false && walk.approved !== true) problems.push('approved saknas');
+  // Title and stop names are the app's own UI text: no long dash (hard rule 7).
+  if (walk.title.includes('—')) problems.push('titeln har långt tankstreck (—), använd –');
   walk.stops.forEach((stop, i) => {
     const tag = `stopp ${i + 1} (${stop.name})`;
+    if (stop.name.includes('—')) problems.push(`${tag}: namnet har långt tankstreck (—), använd –`);
     const post = posts.get(stop.itemId);
     if (!post) {
       problems.push(`${tag}: itemId ${stop.itemId} finns inte i råfilen`);

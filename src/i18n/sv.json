@@ -350,5 +350,10 @@
   "empty.kartboken.title": "Inga kartor här",
   "empty.tona.title": "Inga par ännu",
   "empty.error.title": "Det gick inte att hämta just nu",
-  "empty.error.text": "Kontrollera anslutningen och försök igen."
+  "empty.error.text": "Kontrollera anslutningen och försök igen.",
+  "walk.figures": "{km} km fågelvägen · {count} stopp",
+  "share.button": "Dela",
+  "share.text": "{title}, {year}",
+  "share.copied": "Länken till posten i Stockholmskällan är kopierad.",
+  "share.failed": "Det gick inte att dela härifrån. Länk till posten: {url}"
 }
