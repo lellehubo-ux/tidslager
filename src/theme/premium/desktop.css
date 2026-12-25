@@ -75,7 +75,7 @@
   [data-look='premium'] .hero-content { padding: 0 48px 48px; }
   /* A wide photo can be mid-grey behind the text block: darken the lower left, where the text sits. */
   [data-look='premium'] .hero::after {
-    background: var(--scrim-bottom), linear-gradient(to right, rgb(20 17 14 / 0.6), rgb(20 17 14 / 0.25) 45%, transparent 70%);
+    background: var(--scrim-bottom), linear-gradient(to right, rgb(9 13 17 / 0.6), rgb(9 13 17 / 0.25) 45%, transparent 70%);
   }
   [data-look='premium'] .hero-title { max-width: 14ch; font-size: calc(var(--type-display) * 1.2); }
   [data-look='premium'] .home-lead { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 48px; align-items: start; }

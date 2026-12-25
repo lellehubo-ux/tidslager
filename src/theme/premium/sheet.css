@@ -22,7 +22,7 @@
   [data-look='premium'] .sheet[open] { transform: translateY(100%); }
 }
 
-[data-look='premium'] .sheet::backdrop { background: rgb(20 17 14 / 0.45); }
+[data-look='premium'] .sheet::backdrop { background: rgb(9 13 17 / 0.45); }
 
 [data-look='premium'] .sheet-inner {
   display: flex;

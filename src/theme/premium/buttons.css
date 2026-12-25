@@ -55,8 +55,8 @@
 [data-look='premium'] .glass-button {
   min-height: 48px;
   margin-top: var(--space-4);
-  border: 1px solid rgb(255 250 243 / 0.28);
-  background: rgb(255 250 243 / 0.16);
+  border: 1px solid rgb(255 255 255 / 0.28);
+  background: rgb(255 255 255 / 0.16);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   color: var(--color-hero-ink);

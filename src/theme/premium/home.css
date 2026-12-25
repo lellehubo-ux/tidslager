@@ -22,7 +22,7 @@
 }
 
 [data-look='premium'] .hero.is-loading {
-  background: linear-gradient(110deg, #1d1915 30%, #2a241f 50%, #1d1915 70%) 0 0 / 300% 100%;
+  background: linear-gradient(110deg, #151b21 30%, #222b33 50%, #151b21 70%) 0 0 / 300% 100%;
   animation: tlp-shimmer 1.4s linear infinite;
 }
 
@@ -101,16 +101,16 @@
   height: 28px;
   margin-top: var(--space-3);
   border-radius: 6px;
-  background: rgb(255 250 243 / 0.12);
+  background: rgb(255 255 255 / 0.12);
 }
 
 [data-look='premium'] .hero-skeleton-bar.is-short { width: 40%; }
 
 [data-look='premium'] .hero-panel {
   padding: var(--space-4);
-  border: 1px solid rgb(255 250 243 / 0.2);
+  border: 1px solid rgb(255 255 255 / 0.2);
   border-radius: var(--radius-card);
-  background: rgb(255 250 243 / 0.12);
+  background: rgb(255 255 255 / 0.12);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }

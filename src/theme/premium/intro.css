@@ -23,7 +23,7 @@ html[data-look='premium'].intro-open { overflow: hidden; }
   top: calc(var(--safe-top) + 12px);
   right: max(var(--space-3), var(--safe-right));
   z-index: 3;
-  background: rgb(20 17 14 / 0.35);
+  background: rgb(9 13 17 / 0.35);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   color: var(--color-hero-ink);
@@ -64,7 +64,7 @@ html[data-look='premium'].intro-open { overflow: hidden; }
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--scrim-top), linear-gradient(to top, rgb(20 17 14 / 0.7), transparent 40%);
+  background: var(--scrim-top), linear-gradient(to top, rgb(9 13 17 / 0.7), transparent 40%);
 }
 
 [data-look='premium'] .intro-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
