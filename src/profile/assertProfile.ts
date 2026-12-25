@@ -3,7 +3,7 @@ import type { Profile } from '../types';
 
 const NAVIGATION = ['bottom-tabs', 'big-buttons'];
 const LOOKS = ['plain', 'premium'];
-const OPTIONAL_FEATURES = ['share'];
+const OPTIONAL_FEATURES = ['share', 'mapPins'];
 
 export function assertProfile(value: unknown): Profile {
   const p = value as Partial<Profile> | null;

@@ -195,7 +195,9 @@ export type BranchId =
 
 export type FeatureId = 'geolocation' | 'editOwnPlaces' | 'print' | 'import' | 'darkTheme' | 'externalLinksInNewTab';
 // Features added after enkel-v1.0 was frozen: optional, so profiles/enkel.json stays untouched; missing = off.
-export type OptionalFeatureId = 'share';     // share: "Dela" on maps and pictures (UX review 24), standard only
+// share: "Dela" on maps and pictures (UX review 24). mapPins: Mitt Stockholm lists catalogue maps whose
+// Stockholmskällan pin lies near an own place. Both standard only.
+export type OptionalFeatureId = 'share' | 'mapPins';
 
 export interface Profile {
   id: 'standard' | 'enkel' | string;
@@ -230,6 +232,8 @@ export interface MyPlace {
   parish?: string;             // församling
   years?: string;              // e.g. "1952–1960"
   note?: string;
+  lat?: number;                // WGS84, typed by hand, approximate; both or neither. Only compared on the device
+  lon?: number;                //   against catalogue pins, never sent, stored outside IndexedDB or logged
 }
 
 export interface FamilyFile {

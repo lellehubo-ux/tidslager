@@ -106,6 +106,19 @@ export function parseFamily(json: Loose): FamilyResult {
   };
 }
 
+// A coordinate typed by hand: a number or a text like "59,3176". Outside the range = not given.
+function coordinate(value: unknown, limit: number): number | undefined {
+  const parsed = typeof value === 'number' ? value : Number(text(value)?.replace(',', '.') ?? Number.NaN);
+  return Number.isFinite(parsed) && Math.abs(parsed) <= limit ? parsed : undefined;
+}
+
+// Both or neither: half a position would place the street somewhere else entirely.
+function position(raw: Loose): { lat?: number; lon?: number } {
+  const lat = coordinate(raw.lat, 90);
+  const lon = coordinate(raw.lon, 180);
+  return lat !== undefined && lon !== undefined ? { lat, lon } : {};
+}
+
 function myPlace(raw: unknown, index: number): MyPlace | undefined {
   if (!isObject(raw) || !text(raw.name)) return undefined;
   return compact<MyPlace>({
@@ -118,6 +131,7 @@ function myPlace(raw: unknown, index: number): MyPlace | undefined {
     parish: text(raw.parish),
     years: text(raw.years),
     note: text(raw.note),
+    ...position(raw),
   });
 }
 

@@ -8,6 +8,7 @@ import { KartDetail } from '../arkivet/KartDetail';
 import { MapRow } from '../arkivet/MapRow';
 import { CatalogueLoad, PrivateLoad } from './loaders';
 import { MINA_GATOR_PATH } from './paths';
+import { PlacePins } from './PlacePins';
 import { StreetAlbum } from './StreetAlbum';
 
 // Mina gator (SPEC §3): places only from the private import. mina-gator/<placeId>/<itemId>.
@@ -80,6 +81,7 @@ function PlaceView({ place, streets, maps }: { place: MyPlace; streets: StreetIn
           </ul>
         </section>
       )}
+      <PlacePins place={place} maps={maps} base={base} />
       <section>
         {street ? (
           <>

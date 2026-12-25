@@ -7,6 +7,10 @@ export interface NearbyMap {
   metres: number;
 }
 
+/** The near and wider radius for pins (På väg förbi and Mitt Stockholm, BESLUT 2026-12-23). */
+export const NEAR_M = 250;
+export const FAR_M = 1000;
+
 const EARTH_RADIUS_M = 6_371_000;
 
 /** Ground distance in metres (equirectangular, accurate to well under a metre at city scale). */

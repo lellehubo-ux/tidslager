@@ -36,7 +36,8 @@
     "import": true,
     "darkTheme": true,
     "externalLinksInNewTab": true,
-    "share": true
+    "share": true,
+    "mapPins": true
   },
   "startScreen": "dagens",
   "textScale": 1,

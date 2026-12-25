@@ -1,11 +1,13 @@
 {
-  "_hjälp": "Mall för Mina gator. En rad per plats; ta bort exemplet Exempelgatan (npm run slakt stoppar annars). Bara name krävs. kind: gata, adress, kvarter, byggnad eller plats. För en adress räcker name, till exempel Götgatan 12. years används för att välja kartor från tiden. Skriv inte namn på nu levande personer i note. Fält som börjar med _ läses inte.",
+  "_hjälp": "Mall för Mina gator. En rad per plats; ta bort exemplet Exempelgatan (npm run slakt stoppar annars). Bara name krävs. kind: gata, adress, kvarter, byggnad eller plats. För en adress räcker name, till exempel Götgatan 12. years används för att välja kartor från tiden. lat och lon (valfritt, till exempel 59.3176 och 18.0717, gärna avrundat) visar kartor som Stockholmskällan har markerat nära platsen, i Tidslager men inte i Kartor. Skriv inte namn på nu levande personer i note. Fält som börjar med _ läses inte.",
   "places": [
     {
       "kind": "gata",
       "name": "Exempelgatan",
       "years": "1952–1960",
       "parish": "",
+      "lat": "",
+      "lon": "",
       "note": ""
     }
   ]

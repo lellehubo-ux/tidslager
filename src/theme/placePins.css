@@ -1,0 +1,41 @@
+/* Kartprickar in Mitt Stockholm (PlacePins.tsx). Only profiles with features.mapPins render the section;
+   the plain look gets list spacing, the premium look a card per map. */
+
+.place-pins-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.place-pin-label {
+  font-size: 0.875rem;
+  font-style: italic;
+  color: var(--color-ink-muted);
+}
+
+.place-pin-facts { margin: 0.25rem 0.5rem 0; }
+
+[data-look='premium'] .place-pins-status { color: var(--color-ink-muted); }
+
+[data-look='premium'] .place-pins-list { gap: var(--space-3); }
+
+[data-look='premium'] .place-pin {
+  padding-bottom: var(--space-3);
+  border-radius: var(--radius);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-1);
+}
+
+[data-look='premium'] .place-pin .map-row {
+  background: transparent;
+  box-shadow: none;
+}
+
+[data-look='premium'] .place-pin-label {
+  padding-left: var(--space-2);
+  border-left: 2px solid var(--color-gold);
+}
+
+[data-look='premium'] .place-pin-facts { margin: 0 var(--space-3); }
