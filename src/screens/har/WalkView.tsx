@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import type { ReactZoomPanPinchContentRef } from 'react-zoom-pan-pinch';
 import { DetailCard } from '../../components/DetailCard';
 import { ItemFacts } from '../../components/ItemFacts';
@@ -9,12 +9,13 @@ import { LoadState } from '../../data/LoadState';
 import { useJson } from '../../data/useJson';
 import { placePin } from '../../georef/pin';
 import { fitTransform, type GeoTransform } from '../../georef/transform';
-import { distanceM } from '../../har/nearby';
 import { useFollowPosition } from '../../har/useFollowPosition';
+import { nearestStop, walkLengthKm } from '../../har/walk';
 import { t } from '../../i18n/t';
 import { profile } from '../../profile';
 import { premium } from '../../profile/look';
 import type { GeorefFile, MapDetail, Walk } from '../../types';
+import '../../theme/walk-share.css';
 
 // One walk: its map with numbered stops (and your own position if you ask), then each stop with picture and text.
 export function WalkView({ walk }: { walk: Walk }) {
@@ -31,15 +32,17 @@ export function WalkView({ walk }: { walk: Walk }) {
   );
 }
 
-/** Walking distance along the stops in order, straight lines between them, in km with one decimal. */
+/** Walking distance along the stops in order (straight lines), or null when the map is not fitted. */
 function lengthKm(walk: Walk, transform: GeoTransform | null): number | null {
   if (!transform) return null;
-  const points = walk.stops.map((s) => transform.toLatLon({ px: s.px, py: s.py }));
-  if (points.some((p) => p === null)) return null;
-  let metres = 0;
-  for (let i = 1; i < points.length; i++) metres += distanceM(points[i - 1]!, points[i]!);
-  return Math.round(metres / 100) / 10;
+  return walkLengthKm(walk.stops.map((s) => transform.toLatLon({ px: s.px, py: s.py })));
 }
+
+// A tap this close to a stop number on screen (in CSS px) counts as a tap on it; the number is about 26 px wide.
+const STOP_TAP_RADIUS = 28;
+
+const scrollBehavior = (): ScrollBehavior =>
+  window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
 function Walking({ walk, file, item }: { walk: Walk; file: GeorefFile; item: MapDetail }) {
   const transform = useMemo(() => {
@@ -60,20 +63,39 @@ function Walking({ walk, file, item }: { walk: Walk; file: GeorefFile; item: Map
   const active = following.step === 'locating' || following.step === 'found';
   const zoomRef = useRef<ReactZoomPanPinchContentRef | null>(null);
   const stopRefs = useRef<Array<HTMLSpanElement | null>>([]);
-  // Premium look: a stop card brings its number on the map into view.
+  const cardRefs = useRef<Array<HTMLElement | null>>([]);
+  const [selected, setSelected] = useState<number | null>(null);
+  // A stop card brings its number on the map into view (premium look).
   const showStop = (i: number) => {
+    setSelected(i);
     const el = stopRefs.current[i];
     if (el) void zoomRef.current?.zoomToElement(el, 3, 400);
   };
+  // A tap on a number on the map brings that stop's card into view and marks it: the card in the sideways row
+  // (premium look), otherwise the stop in the list below.
+  const onMapTap = (px: number, py: number, imagePxPerScreenPx: number) => {
+    const i = nearestStop(walk.stops, px, py, STOP_TAP_RADIUS * imagePxPerScreenPx);
+    if (i === null) return;
+    setSelected(i);
+    cardRefs.current[i]?.scrollIntoView({ behavior: scrollBehavior(), block: 'nearest', inline: 'center' });
+  };
+  const count = walk.stops.length;
 
   if (!item.zoom) return <p>{t('walk.noMapImage')}</p>;
   return (
     <article>
       <h2>{walk.title}</h2>
       {!walk.approved && <p className="draft-note">{t('home.dagens.draft')}</p>}
-      <p className="meta">
-        {km !== null ? t('walk.length', { km: String(km).replace('.', ','), count: walk.stops.length }) : t('walk.stops', { count: walk.stops.length })}
-      </p>
+      {premium ? (
+        // Key figures, the length only when it can be computed from the fitted map.
+        <p className="meta walk-figures">
+          {km !== null ? t('walk.figures', { km: String(km).replace('.', ','), count }) : t('walk.stops', { count })}
+        </p>
+      ) : (
+        <p className="meta">
+          {km !== null ? t('walk.length', { km: String(km).replace('.', ','), count }) : t('walk.stops', { count })}
+        </p>
+      )}
       {canLocate && (
         <div className="har-position">
           <button type="button" className="action-button is-primary" onClick={active ? stop : start}>
@@ -87,9 +109,10 @@ function Walking({ walk, file, item }: { walk: Walk; file: GeorefFile; item: Map
         </div>
       )}
       <PinnedMap zoom={item.zoom} width={width} height={height} alt={altText(item)} wrapperRef={zoomRef}
-        caption={<MapCaption items={[item]} />}>
+        caption={<MapCaption items={[item]} />} onImageTap={onMapTap}>
         {walk.stops.map((s, i) => (
-          <span key={s.name} ref={(el) => { stopRefs.current[i] = el; }} className="walk-stop"
+          <span key={s.name} ref={(el) => { stopRefs.current[i] = el; }}
+            className={selected === i ? 'walk-stop is-selected' : 'walk-stop'}
             style={pinStyle(s.px, s.py, width, height)} aria-hidden="true">
             {i + 1}
           </span>
@@ -105,7 +128,9 @@ function Walking({ walk, file, item }: { walk: Walk; file: GeorefFile; item: Map
         <ol className="stop-strip" aria-label={t('walk.stripLabel')}>
           {walk.stops.map((s, i) => (
             <li key={s.name}>
-              <button type="button" className="stop-card" onClick={() => showStop(i)}>
+              <button type="button" ref={(el) => { cardRefs.current[i] = el; }}
+                className={selected === i ? 'stop-card is-selected' : 'stop-card'}
+                aria-current={selected === i ? 'true' : undefined} onClick={() => showStop(i)}>
                 <span className="stop-number">{i + 1}</span>
                 <span>{s.name}</span>
               </button>
@@ -114,8 +139,9 @@ function Walking({ walk, file, item }: { walk: Walk; file: GeorefFile; item: Map
         </ol>
       )}
       <ol className="walk-list">
-        {walk.stops.map((s) => (
-          <li key={s.name}>
+        {walk.stops.map((s, i) => (
+          <li key={s.name} ref={premium ? undefined : (el) => { cardRefs.current[i] = el; }}
+            className={!premium && selected === i ? 'is-selected' : undefined}>
             <h3>{s.name}</h3>
             <p className="description">{s.text}</p>
             <DetailCard id={s.itemId} heading={false} />

@@ -10,8 +10,8 @@ interface Props {
   alt: string;
   /** Marks drawn on the image, positioned with pinStyle so they follow pan and zoom. */
   children?: ReactNode;
-  /** A tap (not a drag) on the image, in image pixels. */
-  onImageTap?: (px: number, py: number) => void;
+  /** A tap (not a drag) on the image, in image pixels; `imagePxPerScreenPx` converts a touch radius on screen. */
+  onImageTap?: (px: number, py: number, imagePxPerScreenPx: number) => void;
   wrapperRef?: React.Ref<ReactZoomPanPinchContentRef>;
   /** Source line for the full-screen map (premium look). */
   caption?: ReactNode;
@@ -36,7 +36,7 @@ export function PinnedMap({ zoom, width, height, alt, children, onImageTap, wrap
     down.current = null;
     if (!onImageTap || !start || Math.hypot(e.clientX - start.x, e.clientY - start.y) > TAP_SLOP_PX) return;
     const rect = e.currentTarget.getBoundingClientRect();
-    onImageTap(((e.clientX - rect.left) / rect.width) * width, ((e.clientY - rect.top) / rect.height) * height);
+    onImageTap(((e.clientX - rect.left) / rect.width) * width, ((e.clientY - rect.top) / rect.height) * height, width / rect.width);
   };
 
   return (

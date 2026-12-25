@@ -1,0 +1,15 @@
+/* Promenader (marked stop) and Dela. Premium look only, so the plain look keeps every rule it had.
+   Kept apart from premium.css so the restyle can move it freely. */
+
+[data-look='premium'] .walk-stop.is-selected {
+  box-shadow: 0 0 0 3px var(--color-gold), 0 2px 6px rgb(0 0 0 / 0.3);
+}
+
+[data-look='premium'] .stop-card.is-selected {
+  box-shadow: 0 0 0 2px var(--color-accent), var(--shadow-1);
+}
+
+[data-look='premium'] .share-status {
+  flex-basis: 100%;
+  overflow-wrap: anywhere;
+}
