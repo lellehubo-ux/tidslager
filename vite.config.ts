@@ -12,9 +12,13 @@ import { CATALOGUE_PATTERN, PRECACHED_CATALOGUE, SOURCE_IMAGE_PATTERN, ZOOM_IMAG
 export default defineConfig(({ mode }) => {
   const profileId = resolveProfileId(mode);
   const profilePath = fileURLToPath(new URL(`./profiles/${profileId}.json`, import.meta.url));
-  const profile = JSON.parse(readFileSync(profilePath, 'utf8')) as { appName: string; description: string; icon: string };
-  // Manifest colours come from the theme tokens, so the paper colour lives in one place.
-  const tokens = JSON.parse(readFileSync(new URL('./src/theme/tokens.json', import.meta.url), 'utf8')) as { light: { paper: string } };
+  const profile = JSON.parse(readFileSync(profilePath, 'utf8')) as { appName: string; description: string; icon: string; look?: 'plain' | 'premium' };
+  // Manifest colours come from the profile's look in the theme tokens, so the paper colour lives in one place.
+  // Android builds the splash screen from background_color, the icon and the name.
+  const tokens = JSON.parse(readFileSync(new URL('./src/theme/tokens.json', import.meta.url), 'utf8')) as {
+    looks: Record<'plain' | 'premium', { light: { paper: string } }>;
+  };
+  const paper = tokens.looks[profile.look ?? 'plain'].light.paper;
 
   return {
     // Relative base: the app is served from a repo sub-path on GitHub Pages and uses hash routes.
@@ -31,7 +35,7 @@ export default defineConfig(({ mode }) => {
       {
         name: 'profile-html-title',
         transformIndexHtml: (html: string) =>
-          html.replace('%APP_NAME%', profile.appName).replace('%APP_DESCRIPTION%', profile.description).replace('%APP_ICON%', profile.icon),
+          html.replace('%APP_NAME%', profile.appName).replace('%APP_DESCRIPTION%', profile.description).replaceAll('%APP_ICON%', profile.icon).replace('%THEME_COLOR%', paper),
       },
       VitePWA({
         registerType: 'autoUpdate',
@@ -45,12 +49,14 @@ export default defineConfig(({ mode }) => {
           lang: 'sv',
           start_url: '.',
           display: 'standalone',
-          background_color: tokens.light.paper,
-          theme_color: tokens.light.paper,
+          background_color: paper,
+          theme_color: paper,
           icons: [
             { src: `${profile.icon}.svg`, sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
             { src: `${profile.icon}-192.png`, sizes: '192x192', type: 'image/png', purpose: 'any' },
-            { src: `${profile.icon}-512.png`, sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+            { src: `${profile.icon}-512.png`, sizes: '512x512', type: 'image/png', purpose: 'any' },
+            // Both icons are full-bleed with the motif inside the safe zone, so the 512 file also serves as maskable.
+            { src: `${profile.icon}-512.png`, sizes: '512x512', type: 'image/png', purpose: 'maskable' },
           ],
         },
         workbox: {

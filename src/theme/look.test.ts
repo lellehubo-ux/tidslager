@@ -11,13 +11,13 @@ const standard = standardJson as Profile;
 describe('look (UX review 2026-12-24)', () => {
   it('keeps enkel on the plain tokens it had in enkel-v1.0', () => {
     expect(enkel.look).toBeUndefined();
-    expect(resolveColors(enkel, false)).toBe(tokens.light);
-    expect(resolveColors(enkel, true)).toBe(tokens.light);
+    expect(resolveColors(enkel, false)).toBe(tokens.looks.plain.light);
+    expect(resolveColors(enkel, true)).toBe(tokens.looks.plain.light);
   });
 
   it('gives standard the premium tokens, light and dark', () => {
     expect(standard.look).toBe('premium');
-    expect(resolveColors(standard, false)).toBe(tokens.premium.light);
-    expect(resolveColors(standard, true)).toBe(tokens.premium.dark);
+    expect(resolveColors(standard, false)).toBe(tokens.looks.premium.light);
+    expect(resolveColors(standard, true)).toBe(tokens.looks.premium.dark);
   });
 });

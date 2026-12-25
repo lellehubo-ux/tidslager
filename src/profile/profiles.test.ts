@@ -32,8 +32,8 @@ describe.each([
     expect(profile.appName.trim().length).toBeGreaterThan(0);
   });
 
-  it('has all three icon files in public/', () => {
-    for (const suffix of ['.svg', '-192.png', '-512.png']) {
+  it('has all four icon files in public/ (180 is the apple-touch-icon)', () => {
+    for (const suffix of ['.svg', '-180.png', '-192.png', '-512.png']) {
       expect(PUBLIC_ICONS).toContain(`../../public/${profile.icon}${suffix}`);
     }
   });

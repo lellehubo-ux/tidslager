@@ -16,10 +16,10 @@ export function contrast(a: string, b: string): number {
 }
 
 describe.each([
-  ['light', tokens.light],
-  ['dark', tokens.dark],
-  ['premium light', tokens.premium.light],
-  ['premium dark', tokens.premium.dark],
+  ['light', tokens.looks.plain.light],
+  ['dark', tokens.looks.plain.dark],
+  ['premium light', tokens.looks.premium.light],
+  ['premium dark', tokens.looks.premium.dark],
 ])('%s theme contrast (SPEC §4)', (_name, c) => {
   it('body text reaches AAA (7:1) on paper and surface', () => {
     expect(contrast(c.ink, c.paper)).toBeGreaterThanOrEqual(7);
@@ -38,8 +38,8 @@ describe.each([
 });
 
 describe.each([
-  ['premium light', tokens.premium.light],
-  ['premium dark', tokens.premium.dark],
+  ['premium light', tokens.looks.premium.light],
+  ['premium dark', tokens.looks.premium.dark],
 ])('%s extra tokens', (_name, c) => {
   it('body text reaches AAA on raised surfaces and success reaches AA', () => {
     expect(contrast(c.ink, c.surfaceRaised)).toBeGreaterThanOrEqual(7);

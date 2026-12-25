@@ -1,7 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Placeholder icon; the real icon is made in step 7. -->
-  <rect width="512" height="512" rx="96" fill="#f6f1e7"/>
-  <rect x="112" y="140" width="288" height="56" rx="12" fill="#2a2420" opacity="0.35"/>
-  <rect x="112" y="228" width="288" height="56" rx="12" fill="#2a2420" opacity="0.6"/>
-  <rect x="112" y="316" width="288" height="56" rx="12" fill="#2a2420"/>
+  <!-- Tidslager (standard): three map layers stacked in time, in the premium palette (tokens looks.premium.light).
+       Full-bleed paper, motif inside the maskable safe zone (circle r=205 around the centre). -->
+  <rect width="512" height="512" fill="#f4efe6"/>
+  <path d="M256 241 L406 316 L256 391 L106 316 Z" fill="#1f1a16"/>
+  <path d="M256 181 L406 256 L256 331 L106 256 Z" fill="#a8823a" stroke="#f4efe6" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M256 121 L406 196 L256 271 L106 196 Z" fill="#8c2f1b" stroke="#f4efe6" stroke-width="10" stroke-linejoin="round"/>
+  <!-- Streets on the top layer -->
+  <g stroke="#fbf8f2" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.85">
+    <path d="M196 166 L316 226"/>
+    <path d="M256 151 L196 181"/>
+    <path d="M316 166 L226 211"/>
+  </g>
 </svg>

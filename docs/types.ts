@@ -199,7 +199,7 @@ export interface Profile {
   id: 'standard' | 'enkel' | string;
   appName: string;
   description: string;         // manifest and <meta name="description">
-  icon: string;                // base name of the icon files in public/: <icon>.svg, <icon>-192.png, <icon>-512.png
+  icon: string;                // base name of the icon files in public/: <icon>.svg, <icon>-180.png (apple-touch-icon), <icon>-192.png, <icon>-512.png
   modes: Partial<Record<ModeId, BranchId[]>>;
   homeButtons: Array<ModeId | BranchId>; // enkel: ['kartboken','tidslinje','kartmakarna','mitt-stockholm'], standard: []
   features: Record<FeatureId, boolean>;  // enkel: editOwnPlaces false, geolocation false
