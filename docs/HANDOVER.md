@@ -1,12 +1,12 @@
 # Handover – Tidslager
 
-Uppdaterad 2026-12-24 efter nattens agentarbete (skriven ursprungligen 2026-11-29 inför kontobyte till lellehubo@gmail.com). Inga privata data i filen.
+Uppdaterad 2026-12-25 (premiumutseendet utlagt), tidigare 2026-12-24 efter nattens agentarbete (skriven ursprungligen 2026-11-29 inför kontobyte till lellehubo@gmail.com). Inga privata data i filen.
 
 ## Läge
 
 **enkel** är fryst sedan 2026-12-15 (tagg `enkel-v1.0` = `ad71cd2`, utlagd). Buggrättningar bara på grenen `enkel-1.x`.
 
-**standard** har fått steg 9 och resten av grenarna natten 2026-12-23/24 (allt pushat till main, **utlagt 2026-12-24 från `c7ae066`**):
+**standard** har fått steg 9 och resten av grenarna natten 2026-12-23/24 (allt pushat till main, **utlagt 2026-12-25 från `658af32`**, med premiumutseendet ur UX-översynen):
 - **Kartan under fötterna:** nål med egen position och osäkerhetsring på inpassade kartor: 1855 (26 m), 1909 översikt "Gustaf Adolfs torg" (5 m), 1909 "Staden inom broarna" (5 m). Kontrollpunkter i `public/data/georef/`, dolt verktyg `#/georef/<id>` på utvecklingsservern.
 - **Tona mellan åren:** 1855 över 1909 med reglage (två par).
 - **På väg förbi:** kartor som Stockholmskällan markerat nära där du går (`pins`, 361 kartor, hämtade med `npm run fetch:mappins`).
@@ -21,7 +21,7 @@ Uppdaterad 2026-12-24 efter nattens agentarbete (skriven ursprungligen 2026-11-2
 2. **Provisoriska tolkningar** (överst i BESLUT.md): På väg förbi, Sparat, Utskrift, Försvunnet, Promenader, Kartdetektiven. Ändra det som inte stämmer med vad du menade.
 3. **Fables frågor** (de två översta posterna i FABLE-GRANSKNING.md): punkter utan kartetikett (Oxenstierna m.fl.), rubriken "Klarakvarteren", vart Spara leder, kartprickar i Mitt Stockholm, promenadens bilder 1681–2011, kopior i Kartdetektiven.
 4. **Minnen** är inte byggd (Lelle 2026-12-24: ok att vänta). Privat data, du väljer format när det blir aktuellt.
-5. ~~Deploy av standard~~ klart 2026-12-24 (`c7ae066`). Prova på telefonen ute: Kartan under fötterna, På väg förbi, Promenader.
+5. ~~Deploy av standard~~ klart 2026-12-25 (`658af32`, premiumutseendet). Prova på telefonen ute: Kartan under fötterna, På väg förbi, Promenader.
 6. Brevet till staden om kartlagren väntar (GRIND 7 fråga 2).
 
 ### Kvar sedan tidigare
@@ -90,4 +90,4 @@ Läs CLAUDE.md först. Ett byggsteg per session. Vid varje GRIND: kör `fable-gr
 - Byggt: Kartdetektiven (gissa årtalet ur en kartdetalj, 328 spelbara kartor, bara standard) · Var: lellehubo-ux/tidslager/main (commit efter 7fd8ee4) · Version: 2026-12-24 · Nästa: Fable-granskning av natten, Minnen
 - Byggt: Fable-åtgärder för natten (Tona-ordning, Katarinahissen, På väg förbi glömmer position, Sparat, Utskrift), 1909 översiktsblad 31552 inpassat (5 m), mappen da-och-nu · Var: lellehubo-ux/tidslager/main (commit efter 34063c7) · Version: 2026-12-24 · Nästa: Lelle svarar på Fables fyra frågor och granskar utkasten
 - Byggt: Fable-åtgärder för Promenader och Kartdetektiven (daterad, förladdning, årtalsknappar, titel och år under promenadbilder, På väg förbi glömmer position), handover för morgonen · Var: lellehubo-ux/tidslager/main (commit efter 4c4bc8b) · Version: 2026-12-24 · Nästa: Lelle granskar utkast och provisoriska tolkningar, deploy standard
-- Byggt: premiumutseende för standard (UX-översynen punkt 1–21): profilfältet `look`, `src/theme/premium.css`, ZoomShell med helskärm, FeatureCards, faktaruta, desktop med sidospalt · Var: lellehubo-ux/tidslager/main (commit efter `780dcd1`) · Version: 2026-12-24 · Nästa: Lelle tittar, deploy -Only standard
+- Byggt: premiumutseende för standard (UX-översynen punkt 1–21): profilfältet `look`, `src/theme/premium.css`, ZoomShell med helskärm, FeatureCards, faktaruta, desktop med sidospalt · Var: lellehubo-ux/tidslager/main (commit efter `780dcd1`) · Version: 2026-12-24 · Utlagt 2026-12-25 · Nästa: Lelle tittar på telefon och desktop; UX-punkt 22–25 och rest av 17 och 20
