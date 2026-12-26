@@ -34,8 +34,8 @@ export function HomePremium() {
       <div className="home-pair">
         {thenNow.length > 0 && <ThenNowShelf cards={thenNow} />}
         {detective && <DetectiveShelf detective={detective} />}
+        {mine && <MineShelf mine={mine} />}
       </div>
-      {mine && <MineShelf mine={mine} />}
       <Colophon />
     </div>
   );

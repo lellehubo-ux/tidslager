@@ -69,29 +69,7 @@
   [data-look='premium'] main { padding-bottom: var(--space-8); }
   [data-look='premium'] .page-header { padding-top: var(--space-6); }
 
-  /* ---- Home ---- */
-  [data-look='premium'] .shell[data-screen='home'] main { padding-top: var(--space-5); }
-  [data-look='premium'] .hero { height: 72vh; margin: 0; border-radius: 28px; }
-  [data-look='premium'] .hero-content { padding: 0 48px 48px; }
-  /* A wide photo can be mid-grey behind the text block: darken the lower left, where the text sits. */
-  [data-look='premium'] .hero::after {
-    background: var(--scrim-bottom), linear-gradient(to right, rgb(14 15 16 / 0.6), rgb(14 15 16 / 0.25) 45%, transparent 70%);
-  }
-  [data-look='premium'] .hero-title { max-width: 14ch; font-size: calc(var(--type-display) * 1.2); }
-  [data-look='premium'] .home-lead { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 48px; align-items: start; }
-  [data-look='premium'] .home-lead > * + * { margin-top: 0; }
-  [data-look='premium'] .home-lead > .home-story { display: contents; }
-  [data-look='premium'] .home-lead .hero { grid-column: 1 / -1; grid-row: 1; }
-  [data-look='premium'] .story-paper { grid-column: 1; grid-row: 2; margin: 0; padding: 0; border-radius: 0; background: transparent; }
-  [data-look='premium'] .story-paper::before { display: none; }
-  [data-look='premium'] .home-lead > .shelf-here { grid-column: 2; grid-row: 2; margin-top: 0; }
-  [data-look='premium'] .home-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
-  [data-look='premium'] .home-pair > * + * { margin-top: 0; }
-  [data-look='premium'] .carousel { grid-auto-columns: calc((100% - 4 * 16px) / 5); gap: 16px; margin: 0; padding-inline: 0; }
-  [data-look='premium'] .shelf-mine { max-width: 36rem; }
-
-  /* ---- Mode screens: featured card left, list right ---- */
-  [data-look='premium'] .mode-overview { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 32px; align-items: start; }
+  /* Home: desktop-home.css. Mode screens: desktop-modes.css. */
 
   /* ---- Lists: two columns of rows ---- */
   [data-look='premium'] .map-list:has(> li > .map-row > img) {

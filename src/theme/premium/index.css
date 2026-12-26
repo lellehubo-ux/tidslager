@@ -23,4 +23,7 @@
 @import './chat-input.css';
 @import './theme-dark.css';
 @import './desktop.css';
+@import './layout.css';
+@import './desktop-home.css';
+@import './desktop-modes.css';
 @import './motion.css';

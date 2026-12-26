@@ -1,0 +1,93 @@
+/* Layout rhythm of the premium look (Lelle 2026-12-26: "assemble the pieces"): one 76rem container for the bars
+   and main, one section gap (48 px), 16 px between cards and a 40 px desktop column gap. Screen layouts are in
+   the desktop-*.css files; this file holds what every screen shares. */
+
+[data-look='premium'] {
+  --section-gap: var(--space-7);
+  --card-gap: var(--space-4);
+  --column-gap: 40px;
+  --content-max: 76rem;
+  --fab-height: 52px;
+}
+
+/* The page does not shift sideways when a screen grows a scrollbar. */
+html[data-look='premium'] { scrollbar-gutter: stable; }
+
+[data-look='premium'] main { max-width: var(--content-max); }
+[data-look='premium'] .app-bar-inner { max-width: var(--content-max); }
+
+/* ---- Section rhythm: replaces the plain look's 1.5em between sections ---- */
+
+[data-look='premium'] main section + section { margin-top: var(--section-gap); }
+
+/* Grids and stacks that set their own gaps. */
+[data-look='premium'] .mode-overview > section + section,
+[data-look='premium'] .home-pair > section + section,
+[data-look='premium'] .home-pair > .shelf,
+[data-look='premium'] .picture-chapter + .picture-chapter,
+[data-look='premium'] .intro-slide + .intro-slide { margin-top: 0; }
+[data-look='premium'] .chat-screen section + section,
+[data-look='premium'] .chat-answer section + section { margin-top: var(--space-3); }
+
+/* A heading after an intro paragraph starts a new section, not the next line. */
+[data-look='premium'] main > * > p + h2,
+[data-look='premium'] main section > p + h2 { margin-top: var(--space-6); }
+
+/* ---- Page header ---- */
+
+@media (max-width: 63.99rem) {
+  [data-look='premium'] .page-header { padding-bottom: var(--space-3); }
+}
+
+@media (min-width: 64rem) {
+  /* Icon inline with the title, a tighter block: 186 px became about 130 px. */
+  [data-look='premium'] .page-header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--space-3);
+    padding: var(--space-5) 0;
+  }
+
+  [data-look='premium'] .page-header > :not(.page-mode-icon) { grid-column: 1 / -1; }
+  [data-look='premium'] .page-header > .page-mode-icon + .large-title { grid-column: 2; }
+  [data-look='premium'] .page-mode-icon .icon { width: 32px; height: 32px; }
+  [data-look='premium'] .page-header .large-title { margin: 0 0 var(--space-1); }
+  [data-look='premium'] .page-header .page-lead { max-width: 60ch; margin: 0; }
+  [data-look='premium'] .page-header .tag { justify-self: start; margin-top: var(--space-2); }
+  [data-look='premium'] .app-bar[data-back='true'] + main .page-header { padding-top: var(--space-2); }
+
+  /* Subpages without a page header: the bar's title is a quiet breadcrumb, so it and the screen's own h2 do
+     not read as two titles 37 px apart. */
+  [data-look='premium'] .app-bar[data-variant='inline'] .app-bar-title {
+    color: var(--color-ink-muted);
+    font-size: var(--type-heading);
+    font-weight: 500;
+  }
+}
+
+/* ---- Floating Fråga: never over the last content ---- */
+
+[data-look='premium'] .shell:has(> .ask-fab) main {
+  padding-bottom: calc(var(--tab-height) + var(--safe-bottom) + var(--fab-height) + var(--space-6));
+}
+
+@media (min-width: 64rem) {
+  /* The top bar's content sits in the same 76rem box as main. */
+  [data-look='premium'] .tab-bar { padding-inline: max(var(--gutter), calc((100% - var(--content-max)) / 2 + var(--gutter))); }
+
+  /* Anchored to the content edge rather than the window corner. */
+  [data-look='premium'] .ask-fab { right: max(var(--space-6), calc((100% - var(--content-max)) / 2 + var(--gutter))); }
+  [data-look='premium'] .shell:has(> .ask-fab) main { padding-bottom: calc(var(--fab-height) + var(--space-6) + var(--space-7)); }
+}
+
+/* Wide windows (about 1520 px and up): the margin beside the content has room for the button, so it never
+   covers a card. Below that it stands at the content edge, and main's bottom padding keeps the end clear. */
+@media (min-width: 95rem) {
+  [data-look='premium'] .ask-fab {
+    right: max(var(--space-4), calc((100% - var(--content-max)) / 2 + var(--gutter) - 7rem - var(--space-4)));
+    justify-content: center;
+    width: 7rem;
+    padding: 0;
+  }
+}
