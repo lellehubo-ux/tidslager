@@ -4,6 +4,7 @@ import { Wordmark } from '../components/Wordmark';
 import { t, tOr } from '../i18n/t';
 import { profile } from '../profile';
 import { modeLabel } from './labels';
+import { resolveScreen } from './routes';
 import { isTabRoot, tabHref } from './tabMemory';
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -13,8 +14,9 @@ const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)'
 // the active tab again scrolls to the top, or goes back to the tab's root.
 export function TabBar({ route }: { route: string[] }) {
   const modes = Object.keys(profile.modes);
-  const first = route[0] ?? '';
-  const current = modes.includes(first) ? first : '';
+  // Start is current only on the start screen; Fråga, import and the georef tool are no tab, so none is marked.
+  const screen = resolveScreen(profile, route);
+  const current = screen.kind === 'home' ? '' : screen.kind === 'mode' || screen.kind === 'branch' ? screen.mode : undefined;
   const tabs = ['', ...modes];
 
   const onTap = (tab: string) => (event: MouseEvent<HTMLAnchorElement>) => {
