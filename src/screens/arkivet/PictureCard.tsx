@@ -1,5 +1,5 @@
 import { memo, useState } from 'react';
-import { BILDARKIVET_PATH, cardSrc, decadeOfRow } from '../../bildarkiv/pictures';
+import { BILDARKIVET_PATH, cardSrc, cardSrcSet, decadeOfRow, hasPresets, presetSrc } from '../../bildarkiv/pictures';
 import { t } from '../../i18n/t';
 import type { PictureIndex, PictureRow } from '../../types';
 
@@ -18,8 +18,16 @@ const thumbOf = (row: PictureRow, index: PictureIndex): string =>
 
 // One picture in the gallery: image first, year large, title, creator small (list cards carry only the creator,
 // as Kartboken rows do; the picture's own view shows the full credit). A link to that view.
+// The card is about 190 px wide (12rem from 40rem, half the screen on a phone).
+const CARD_SIZES = '(min-width: 40rem) 12rem, 50vw';
+
 export const PictureCard = memo(function PictureCard({ row, index }: { row: PictureRow; index: PictureIndex }) {
   const [broken, setBroken] = useState(false);
+  // A rendition that fails falls back to the original once before the card says the picture is missing.
+  const [plain, setPlain] = useState(false);
+  const thumb = thumbOf(row, index);
+  const sized = !plain && hasPresets(thumb);
+  const onError = () => (sized ? setPlain(true) : setBroken(true));
   return (
     <li>
       <a className="picture-card" href={`#${BILDARKIVET_PATH}/${decadeOfRow(row)}/${row[0]}`}>
@@ -27,7 +35,8 @@ export const PictureCard = memo(function PictureCard({ row, index }: { row: Pict
           {broken ? (
             <span className="picture-card-missing">{t('bildarkivet.imageMissing')}</span>
           ) : (
-            <img src={cardSrc(thumbOf(row, index))} alt="" loading="lazy" decoding="async" onError={() => setBroken(true)} />
+            <img src={sized ? presetSrc(thumb, 340) : cardSrc(thumb)} srcSet={sized ? cardSrcSet(thumb) : undefined}
+              sizes={sized ? CARD_SIZES : undefined} alt="" loading="lazy" decoding="async" onError={onError} />
           )}
         </span>
         <span className="picture-card-year">{rowYear(row)}</span>

@@ -4,8 +4,8 @@ import type { PictureIndex, PictureRow } from '../types';
 import type { Chapter } from './pictures';
 import { FIRST_CARDS, shownIn } from './galleryMemory';
 import {
-  EARLY_CHAPTER, areaBitOf, cardSrc, chapterCount, chapterKeyOf, chaptersOf, filterRows, queryWords,
-  searchChapters, toListItem,
+  CARD_PRESETS, EARLY_CHAPTER, areaBitOf, cardSrc, cardSrcSet, chapterCount, chapterKeyOf, chaptersOf, filterRows, queryWords,
+  presetSrc, searchChapters, toListItem,
 } from './pictures';
 
 const THUMB_BASE = 'https://stockholmskallan.stockholm.se/skblobs/';
@@ -92,6 +92,15 @@ describe('gallery cards', () => {
     expect(SOURCE_IMAGE_PATTERN.test(thumb)).toBe(true);
     expect(SOURCE_IMAGE_PATTERN.test(cardSrc(thumb))).toBe(false);
     expect(cardSrc('https://stockholmskallan.stockholm.se/a.jpg?v=2')).toBe('https://stockholmskallan.stockholm.se/a.jpg?v=2&galleri=1');
+  });
+
+  it('ask Stockholmskällan for a card-sized rendition, still marked for the service worker', () => {
+    const thumb = `${THUMB_BASE}3e/x.jpg`;
+    expect(presetSrc(thumb, 340)).toBe(`${THUMB_BASE}3e/x.jpg?preset=pl-340&galleri=1`);
+    expect(SOURCE_IMAGE_PATTERN.test(presetSrc(thumb, 340))).toBe(false);
+    expect(cardSrcSet(thumb)?.split(', ')).toHaveLength(CARD_PRESETS.length);
+    expect(cardSrcSet(thumb)).toContain('preset=pl-220&galleri=1 220w');
+    expect(cardSrcSet('https://example.se/a.jpg')).toBeUndefined();
   });
 
   it('show the first cards of a chapter, the remembered number later, never more than there are', () => {

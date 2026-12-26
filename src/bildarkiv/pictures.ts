@@ -114,3 +114,13 @@ export function toListItem(row: PictureRow, index: PictureIndex): ListItem {
  *  pictures never pushes the walk and saved pictures out of the small image cache. The source ignores the query. */
 export const GALLERY_MARK = 'galleri=1';
 export const cardSrc = (thumb: string): string => `${thumb}${thumb.includes('?') ? '&' : '?'}${GALLERY_MARK}`;
+
+/** Stockholmskällan serves its skblobs pictures in fixed widths through `?preset=pl-<width>` (checked 2026-12-26:
+ *  jpg, png and bmp answer; an unknown preset is a 404). A card shows about 190 px, so these replace originals of
+ *  several megabytes (6 MB became 52 kB for a 340 px card). Other hosts get no presets. */
+export const CARD_PRESETS = [220, 340, 446, 580] as const;
+const PRESET_HOST = /^https:\/\/stockholmskallan\.stockholm\.se\/skblobs\//;
+export const hasPresets = (thumb: string): boolean => PRESET_HOST.test(thumb);
+export const presetSrc = (thumb: string, width: number): string => cardSrc(`${thumb}${thumb.includes('?') ? '&' : '?'}preset=pl-${width}`);
+export const cardSrcSet = (thumb: string): string | undefined =>
+  hasPresets(thumb) ? CARD_PRESETS.map((width) => `${presetSrc(thumb, width)} ${width}w`).join(', ') : undefined;
