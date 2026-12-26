@@ -26,4 +26,6 @@
 @import './layout.css';
 @import './desktop-home.css';
 @import './desktop-modes.css';
+@import './desktop-lists.css';
+@import './detail-layout.css';
 @import './motion.css';

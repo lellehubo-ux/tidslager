@@ -1,0 +1,71 @@
+/* Opened pictures and maps (ItemView, KartDetail, ItemSeries): the stage fits its picture instead of a fixed
+   black box, photos lie straight on the paper (the dark table is for maps), and Föregående / Nästa sits once,
+   over the picture column on desktop. */
+
+/* ---- Stepper ---- */
+
+[data-look='premium'] main .item-stepper-position { max-width: none; }
+
+@media (max-width: 39.99rem) {
+  /* Phones: the two buttons share the line in equal halves. */
+  [data-look='premium'] .item-stepper .action-button { flex: 1 1 0; }
+}
+
+/* ---- Photos: on paper, as tall as they are ---- */
+
+[data-look='premium'] .map-detail-map > .catalog-image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(64svh, 125vw);
+  margin: 0 auto;
+  background: transparent;
+}
+
+/* No sheet sliding over a photo: the text simply follows it. */
+@media (max-width: 63.99rem) {
+  [data-look='premium'] .map-detail-map:has(> .catalog-image:last-child) + .map-detail-text {
+    margin-top: 0;
+    padding-top: var(--space-4);
+    border-radius: 0;
+    background: transparent;
+  }
+  [data-look='premium'] .map-detail-map:has(> .catalog-image:last-child) + .map-detail-text::before { display: none; }
+}
+
+/* ---- Maps: the table is only as tall as the map needs ---- */
+
+[data-look='premium'] .map-detail-map .zoom-view:not(.is-fullscreen):has(.zoom-content > .catalog-image) .zoom-frame {
+  height: auto !important;
+}
+[data-look='premium'] .map-detail-map .zoom-view:not(.is-fullscreen) .zoom-content:has(> .catalog-image) { height: auto !important; }
+/* A floor keeps room for the four round controls above a very wide map; the map is centred in it (contain). */
+[data-look='premium'] .map-detail-map .zoom-view:not(.is-fullscreen) .zoom-content > .catalog-image {
+  height: auto;
+  min-height: 15rem;
+  max-height: min(64svh, 125vw);
+}
+
+/* The credit keeps "(1807–1892)" and a bracketed link on one line. */
+[data-look='premium'] .map-caption a,
+[data-look='premium'] .source-strip a { white-space: nowrap; }
+
+@media (min-width: 64rem) {
+  /* One stepper, over the picture column; the copy under the text is for phones. */
+  [data-look='premium'] .item-series:has(.map-detail) > .item-stepper:first-child { max-width: calc(100% - 26rem - var(--space-6)); }
+  /* The text column rises beside the stepper, so the title starts level with it. */
+  [data-look='premium'] .item-series .map-detail-map:has(> .catalog-image, > .zoom-view) + .map-detail-text { margin-top: calc(-1 * (44px + 2 * var(--space-3))); }
+  [data-look='premium'] .item-series > .item-stepper:last-child { display: none; }
+
+  /* The picture fills the window below the bars without making the page scroll. */
+  [data-look='premium'] .map-detail { --stage-max: calc(100dvh - var(--topbar-height) - 68px - var(--space-5)); }
+  [data-look='premium'] .item-series .map-detail { --stage-max: calc(100dvh - var(--topbar-height) - 68px - 44px - 2 * var(--space-3) - var(--space-5)); }
+  [data-look='premium'] main:has(.map-detail) { padding-bottom: var(--space-5); }
+
+  [data-look='premium'] .map-detail-map > .catalog-image { max-height: var(--stage-max); border-radius: var(--radius); }
+  [data-look='premium'] .map-detail-map .zoom-view:not(.is-fullscreen) .zoom-content > .catalog-image { max-height: var(--stage-max); }
+  [data-look='premium'] .map-detail-map .zoom-view:not(.is-fullscreen):has(.zoom-content > .catalog-image) .zoom-frame {
+    height: auto !important;
+  }
+}

@@ -1,0 +1,50 @@
+/* Lists on wide screens (Kartboken, a map maker's page, Utskrift, street albums, På väg förbi, Tona, the
+   timeline's areas and decades, Försvunnet Stockholm, Kartmakarna). Rows with a picture take two equal columns
+   (three from 80rem); text rows take as many 16rem columns as fit, so a short row never runs 1200 px wide.
+   Hairlines come from each row's own 1 px shadow to the right and below; the list clips the outer ones, so an
+   odd last row leaves no grey hole. */
+
+/* "Fler kartmakare": a long name list reads in columns. */
+[data-look='premium'] .more-makers ul { columns: 2; column-gap: var(--space-5); }
+[data-look='premium'] .more-makers li { break-inside: avoid; }
+
+@media (min-width: 64rem) {
+  [data-look='premium'] .map-list:has(> li > .map-row > img),
+  [data-look='premium'] main .map-list:not(:has(img)),
+  [data-look='premium'] main .mode-cards,
+  [data-look='premium'] main .link-list {
+    display: grid;
+    gap: 0;
+  }
+
+  [data-look='premium'] .map-list:has(> li > .map-row > img) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  [data-look='premium'] main .map-list:not(:has(img)),
+  [data-look='premium'] main .mode-cards,
+  [data-look='premium'] main .link-list { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+
+  [data-look='premium'] .map-list:has(> li > .map-row > img) > li,
+  [data-look='premium'] main .map-list:not(:has(img)) > li,
+  [data-look='premium'] main .mode-cards > li,
+  [data-look='premium'] main .link-list > li {
+    min-width: 0;
+    box-shadow: 1px 1px 0 var(--color-line);
+  }
+
+  [data-look='premium'] .map-list:has(> li > .map-row > img) > li::before,
+  [data-look='premium'] main .map-list:not(:has(img)) > li::before,
+  [data-look='premium'] main .mode-cards > li::before,
+  [data-look='premium'] main .link-list > li::before { display: none; }
+
+  /* A row's text may shrink; the creator line ends in an ellipsis instead of widening its column. */
+  [data-look='premium'] .map-row-text { min-width: 0; }
+
+  /* The decade's count stays next to its label instead of 1100 px away. */
+  [data-look='premium'] main .mode-cards .decade-row { align-content: center; align-items: baseline; justify-content: flex-start; gap: var(--space-3); }
+
+  [data-look='premium'] .more-makers ul { columns: 4 14rem; }
+}
+
+@media (min-width: 80rem) {
+  [data-look='premium'] .map-list:has(> li > .map-row > img) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
