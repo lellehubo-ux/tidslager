@@ -46,7 +46,7 @@ function PlaceList() {
 
 function Place({ place }: { place: VanishedPlace }) {
   return (
-    <article>
+    <article className="vanished-place">
       <h2>{place.title}</h2>
       {!place.approved && <p className="draft-note">{t('home.dagens.draft')}</p>}
       <p className="description">{place.text}</p>

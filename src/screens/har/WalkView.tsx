@@ -117,36 +117,39 @@ function Walking({ walk, file, item }: { walk: Walk; file: GeorefFile; item: Map
           </p>
         </div>
       )}
-      <PinnedMap zoom={item.zoom} width={width} height={height} alt={altText(item)} wrapperRef={zoomRef}
-        caption={<MapCaption items={[item]} />} onImageTap={onMapTap}>
-        {walk.stops.map((s, i) => (
-          <span key={s.name} ref={(el) => { stopRefs.current[i] = el; }}
-            className={selected === i ? 'walk-stop is-selected' : 'walk-stop'}
-            style={pinStyle(s.px, s.py, width, height)} aria-hidden="true">
-            {i + 1}
-          </span>
-        ))}
-        {pin?.inside && (
-          <>
-            <span className="pin-ring" style={pinStyle(pin.px, pin.py, width, height, pin.radiusPx)} />
-            <span className="pin" role="img" aria-label={t('fotter.pin')} style={pinStyle(pin.px, pin.py, width, height)} />
-          </>
-        )}
-      </PinnedMap>
-      {premium && (
-        <ol className="stop-strip" aria-label={t('walk.stripLabel')}>
+      {/* The map and its stop cards stay together: one sticky column beside the stops on desktop (premium). */}
+      <div className="walk-map">
+        <PinnedMap zoom={item.zoom} width={width} height={height} alt={altText(item)} wrapperRef={zoomRef}
+          caption={<MapCaption items={[item]} />} onImageTap={onMapTap}>
           {walk.stops.map((s, i) => (
-            <li key={s.name}>
-              <button type="button" ref={(el) => { cardRefs.current[i] = el; }}
-                className={selected === i ? 'stop-card is-selected' : 'stop-card'}
-                aria-current={selected === i ? 'true' : undefined} onClick={() => showStop(i)}>
-                <span className="stop-number">{i + 1}</span>
-                <span>{s.name}</span>
-              </button>
-            </li>
+            <span key={s.name} ref={(el) => { stopRefs.current[i] = el; }}
+              className={selected === i ? 'walk-stop is-selected' : 'walk-stop'}
+              style={pinStyle(s.px, s.py, width, height)} aria-hidden="true">
+              {i + 1}
+            </span>
           ))}
-        </ol>
-      )}
+          {pin?.inside && (
+            <>
+              <span className="pin-ring" style={pinStyle(pin.px, pin.py, width, height, pin.radiusPx)} />
+              <span className="pin" role="img" aria-label={t('fotter.pin')} style={pinStyle(pin.px, pin.py, width, height)} />
+            </>
+          )}
+        </PinnedMap>
+        {premium && (
+          <ol className="stop-strip" aria-label={t('walk.stripLabel')}>
+            {walk.stops.map((s, i) => (
+              <li key={s.name}>
+                <button type="button" ref={(el) => { cardRefs.current[i] = el; }}
+                  className={selected === i ? 'stop-card is-selected' : 'stop-card'}
+                  aria-current={selected === i ? 'true' : undefined} onClick={() => showStop(i)}>
+                  <span className="stop-number">{i + 1}</span>
+                  <span>{s.name}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        )}
+      </div>
       {premium && <WalkStopSheet walk={walk} index={open} onClose={closeSheet} onGo={showStop} />}
       <ol className="walk-list">
         {walk.stops.map((s, i) => (

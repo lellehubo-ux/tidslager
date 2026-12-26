@@ -28,4 +28,6 @@
 @import './desktop-modes.css';
 @import './desktop-lists.css';
 @import './detail-layout.css';
+@import './pages-har.css';
+@import './pages-arkivet.css';
 @import './motion.css';

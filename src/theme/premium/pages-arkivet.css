@@ -1,0 +1,88 @@
+/* Arkivet and Mitt Stockholm subpages on wide screens: Bildarkivet, Kartdetektiven, Utskrift, the empty states,
+   and Fråga's answer text. Phones keep their one-column layouts; only Fråga's source cards are tightened there. */
+
+/* ---- Fråga ---- */
+
+[data-look='premium'] .chat-answer p { max-width: 65ch; }
+
+@media (max-width: 39.99rem) {
+  [data-look='premium'] .chat-source-card { gap: var(--space-2); padding: var(--space-2) var(--space-3); }
+  [data-look='premium'] .chat-answer .chat-source-body .meta { margin-bottom: var(--space-1); }
+  [data-look='premium'] .chat-source-links { gap: 0 var(--space-3); }
+}
+
+@media (min-width: 64rem) {
+  /* ---- Bildarkivet: chapters on the page grid, small ones side by side ---- */
+  [data-look='premium'] .bildarkiv {
+    --cols: 5;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    column-gap: var(--space-4);
+  }
+  [data-look='premium'] .bildarkiv > * { grid-column: 1 / -1; }
+  [data-look='premium'] .bildarkiv .picture-grid { grid-template-columns: repeat(var(--span, var(--cols)), minmax(0, 1fr)); column-gap: var(--space-4); }
+  [data-look='premium'] .bildarkiv > .picture-chapter:has(.picture-grid):not(:has(.picture-grid > li:nth-child(4))) { --span: 3; grid-column: span 3; }
+  [data-look='premium'] .bildarkiv > .picture-chapter:has(.picture-grid):not(:has(.picture-grid > li:nth-child(3))) { --span: 2; grid-column: span 2; }
+  [data-look='premium'] .bildarkiv .picture-chapter-title { justify-content: flex-start; }
+  [data-look='premium'] .picture-search { max-width: 40rem; }
+
+  /* The top bar is 64 px here, and the strip stays inside the content box. bildarkiv.css loads after this file
+     (the screen imports it), so these rules name .bildarkiv to win. */
+  [data-look='premium'] .bildarkiv .decade-strip { top: var(--topbar-height); margin-inline: 0; padding-inline: 0; }
+  [data-look='premium'] .bildarkiv .picture-chapter { scroll-margin-top: calc(var(--topbar-height) + var(--strip-height) + var(--space-2)); }
+
+  /* ---- Kartdetektiven: the detail left, the question right ---- */
+  [data-look='premium'] main section:has(> .detective-detail) {
+    display: grid;
+    grid-template-columns: minmax(0, 28rem) minmax(0, 30rem);
+    column-gap: var(--column-gap);
+    align-items: start;
+  }
+  [data-look='premium'] main section:has(> .detective-detail) > * { grid-column: 2; }
+  [data-look='premium'] main section:has(> .detective-detail) > p:first-child { grid-column: 1 / -1; }
+  [data-look='premium'] main section > .detective-detail { grid-column: 1; grid-row: 2 / span 4; margin: 0; }
+  [data-look='premium'] main section:has(> .detective-detail) > .meta:empty { display: none; }
+  [data-look='premium'] .detective-answer .catalog-image { max-height: 40dvh; }
+
+  /* ---- Segmented controls (2 to 4 options) keep a control's width ---- */
+  [data-look='premium'] .filter-chips[role='group']:not(:has(> :nth-child(5))) { max-width: 22rem; }
+
+  /* ---- Empty states: a left-aligned card under the left-aligned header ---- */
+  [data-look='premium'] main .empty-state {
+    justify-items: start;
+    max-width: 36rem;
+    padding: var(--space-5);
+    border-radius: var(--radius-card);
+    background: var(--color-surface-raised);
+    box-shadow: var(--shadow-1);
+    text-align: left;
+  }
+  /* Picture (or icon) left, the words and the action right. */
+  [data-look='premium'] main .empty-state:has(> .empty-figure, > .empty-icon) {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--space-5);
+    align-items: center;
+  }
+  [data-look='premium'] main .empty-state > * { grid-column: -2; }
+  [data-look='premium'] main .empty-state > :is(.empty-figure, .empty-icon) { grid-column: 1; grid-row: 1 / span 3; align-self: start; }
+  [data-look='premium'] main .empty-state > .empty-figure { width: 10rem; margin: 0; }
+  [data-look='premium'] main .empty-state > .empty-title { align-self: end; }
+  [data-look='premium'] main .empty-state > :is(a, button) { justify-self: start; }
+}
+
+@media (min-width: 80rem) {
+  [data-look='premium'] .bildarkiv { --cols: 6; }
+}
+
+/* ---- Utskrift: the controls left (sticky), the sheet right. Screen only, so the printout is untouched. ---- */
+@media screen and (min-width: 64rem) {
+  [data-look='premium'] article:has(> .print-controls) {
+    display: grid;
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+    column-gap: var(--column-gap);
+    align-items: start;
+  }
+  [data-look='premium'] article > .print-controls { position: sticky; top: calc(var(--topbar-height) + var(--space-4)); }
+  [data-look='premium'] article > .print-controls > p:first-child { margin-top: 0; }
+  [data-look='premium'] article:has(> .print-controls) > .print-sheet { margin: 0; }
+}

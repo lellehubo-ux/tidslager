@@ -1,0 +1,60 @@
+/* Här and Då och nu subpages: the Promenader list, a walk (WalkView.tsx) and a Försvunnet Stockholm place.
+   Desktop: the walk map stays in a sticky column beside the stops, and a place sets each picture beside its
+   text (7/5). Pinned maps lie on the paper; the dark table stays for the phone's edge-to-edge map. */
+
+/* A picture in a story keeps its own shape instead of a 540 px box. */
+[data-look='premium'] .vanished-item > .catalog-image {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(60dvh, 125vw);
+  background: transparent;
+}
+
+/* Promenader: a walk card keeps a card's width; a single walk is not stretched over the page. */
+[data-look='premium'] .walk-cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 26rem)); }
+
+@media (min-width: 64rem) {
+  /* ---- A walk: map left (sticky), stops right ---- */
+  [data-look='premium'] article:has(> .walk-map) {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--column-gap);
+    align-items: start;
+  }
+  [data-look='premium'] article:has(> .walk-map) > * { grid-column: 1 / -1; }
+  [data-look='premium'] article > .walk-map {
+    position: sticky;
+    top: calc(var(--topbar-height) + var(--space-4));
+    grid-column: 1;
+    margin-bottom: var(--section-gap);
+  }
+  [data-look='premium'] article:has(> .walk-map) > .walk-list { grid-column: 2; margin: 0; }
+  [data-look='premium'] .walk-map .stop-strip { flex-wrap: wrap; margin: var(--space-3) 0 0; padding: 0; overflow: visible; }
+  [data-look='premium'] .walk-list > li:first-child { margin-top: 0; }
+  [data-look='premium'] .walk-list > li + li { margin-top: var(--section-gap); }
+  [data-look='premium'] .walk-list h3 { margin-top: 0; }
+  [data-look='premium'] .walk-list .vanished-item { margin-top: var(--space-4); padding-top: 0; border-top: 0; }
+  [data-look='premium'] .walk-list .vanished-item > .catalog-image { max-height: 50dvh; }
+
+  /* ---- A vanished place: picture | text ---- */
+  [data-look='premium'] .vanished-place > .description { max-width: 62ch; }
+  [data-look='premium'] .vanished-place > .vanished-item,
+  [data-look='premium'] .vanished-place > section:has(> .zoom-view) {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--column-gap);
+    align-items: start;
+  }
+  [data-look='premium'] .vanished-place > .vanished-item > *,
+  [data-look='premium'] .vanished-place > section:has(> .zoom-view) > * { grid-column: 2; }
+  [data-look='premium'] .vanished-place > .vanished-item > :is(.catalog-image, .image-error),
+  [data-look='premium'] .vanished-place > section > .zoom-view { grid-column: 1; grid-row: 1 / span 6; }
+  [data-look='premium'] .vanished-place > .vanished-item > .catalog-image { max-height: 70dvh; margin: 0; }
+  [data-look='premium'] .vanished-place > .vanished-item > h3,
+  [data-look='premium'] .vanished-place > section > h3 { margin-top: 0; }
+
+  /* ---- Pinned maps beside text: no dark box around a portrait map ---- */
+  [data-look='premium'] :is(.walk-map, .vanished-place) .map-stage { margin: 0; background: transparent; }
+  [data-look='premium'] :is(.walk-map, .vanished-place) .zoom-view:not(.is-fullscreen) .zoom-frame { background: transparent; }
+}
