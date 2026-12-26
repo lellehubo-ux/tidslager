@@ -1,6 +1,6 @@
 /* Mode screens (ModeOverview.tsx): "Börja här" with one or two cards and "Mer i <mode>" as a grouped list.
-   One card: it takes the whole column and lies on its side on desktop. Two cards: side by side across the
-   page, "Mer i" below as tiles in the same two columns. Phones: a second card is a compact horizontal card. */
+   Desktop: one column of readable width, cards first and "Mer i" below. One card lies on its side; two cards
+   stand side by side. Phones: a second card is a compact horizontal card. */
 
 /* ---- Phones and tablets ---- */
 
@@ -24,40 +24,23 @@
 
 /* ---- Desktop ---- */
 
+/* One column of readable width under the page header: the cards first, "Mer i" straight below them. */
 @media (min-width: 64rem) {
-  [data-look='premium'] .mode-overview { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--section-gap) var(--column-gap); align-items: start; }
+  [data-look='premium'] .mode-overview { grid-template-columns: minmax(0, 1fr); max-width: 52rem; gap: var(--section-gap); }
 
-  /* One card: picture left, text right, as tall as the list beside it. */
+  /* One card: picture left, text right. */
   [data-look='premium'] .mode-featured:not(:has(.featured-item + .featured-item)) .featured-card {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
-  [data-look='premium'] .mode-featured:not(:has(.featured-item + .featured-item)) .featured-card-image { aspect-ratio: 4 / 3; }
+  [data-look='premium'] .mode-featured:not(:has(.featured-item + .featured-item)) .featured-card-image { aspect-ratio: 16 / 10; }
   [data-look='premium'] .mode-featured:not(:has(.featured-item + .featured-item)) .featured-card-body {
     align-content: center;
     padding: var(--space-5);
   }
   [data-look='premium'] .mode-featured:not(:has(.featured-item + .featured-item)) .featured-card-foot { margin-top: var(--space-4); }
 
-  /* Two cards: the full width, "Mer i" below. */
-  [data-look='premium'] .mode-overview:has(.featured-item + .featured-item) { grid-template-columns: minmax(0, 1fr); }
+  /* Two cards: side by side in the same column. */
   [data-look='premium'] .mode-featured:has(.featured-item + .featured-item) { column-gap: var(--column-gap); }
-  [data-look='premium'] .mode-featured:has(.featured-item + .featured-item) .featured-card-image { aspect-ratio: 2 / 1; }
-
-  [data-look='premium'] .mode-overview:has(.featured-item + .featured-item) .mode-more .inset-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--card-gap) var(--column-gap);
-    overflow: visible;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-  }
-  [data-look='premium'] .mode-overview:has(.featured-item + .featured-item) .mode-more .inset-list > li {
-    overflow: hidden;
-    border-radius: 16px;
-    background: var(--color-surface-raised);
-    box-shadow: var(--shadow-1);
-  }
-  [data-look='premium'] .mode-overview:has(.featured-item + .featured-item) .mode-more .inset-list > li::before { display: none; }
+  [data-look='premium'] .mode-featured:has(.featured-item + .featured-item) .featured-card-image { aspect-ratio: 16 / 10; }
 }
